@@ -1,0 +1,525 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+  assign pt = section.settings.pt | prepend: 'pt-'
+  assign pb = section.settings.pb | prepend: 'pb-'
+  assign mt = section.settings.mt | prepend: 'mt-'
+  assign mb = section.settings.mb | prepend: 'mb-'
+  assign bg_color = section.settings.bg_color
+%}
+
+<section
+  id="testimonials-{{ section.id }}"
+  class="testimonials position-relative overflow-hidden py-2 enter-view {{ pt }} {{ pb }} {{ mt }} {{ mb }}"
+  style="background-color: {{ bg_color }}"
+>
+  <div class="{{ section.settings.container }}">
+    <div class="mx-auto mb-7 mb-lg-9" style="max-width: {{ section.settings.max_width }}px">
+      <div class="splide-main splide" aria-label="Testimonials">
+        <div class="splide__track">
+          <ul class="splide__list list-unstyled">
+            {% for block in section.blocks %}
+              <li class="splide__slide text-center">
+                {% if block.settings.show_rating %}
+                  <div class="mb-4" aria-hidden="true" style="color: {{ block.settings.star_color }};">
+                    {% for num in (1..5) %}
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="24"
+                        fill="{{ block.settings.star_color }}"
+                        class="bi bi-star-fill"
+                        viewBox="0 0 16 16"
+                      >
+                        <path d="M3.612 15.443c-.386.198-.824-.149-.746-.592l.83-4.73L.173 6.765c-.329-.314-.158-.888.283-.95l4.898-.696L7.538.792c.197-.39.73-.39.927 0l2.184 4.327 4.898.696c.441.062.612.636.282.95l-3.522 3.356.83 4.73c.078.443-.36.79-.746.592L8 13.187l-4.389 2.256z"/>
+                      </svg>
+                    {% endfor %}
+                  </div>
+                {% endif %}
+                <h3
+                  class="mb-4 {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }}{% if section.settings.center_text_mobile %} text-center text-lg-start{% endif %}"
+                  style="color: {{ block.settings.title_color }};"
+                >
+                  {{ block.settings.title }}
+                </h3>
+
+                {% unless block.settings.author_name == blank %}
+                  <p
+                    class="testimonials-author-name fw-bold mb-0 {{ block.settings.author_font_size_mobile | prepend: 'fs-' }} {{ block.settings.author_font_size_desktop | prepend: 'fs-lg-' }}"
+                    style="color: {{ block.settings.author_color }};"
+                  >
+                    {{ block.settings.author_name }}
+                  </p>
+                {% endunless %}
+                {% unless block.settings.author_description == blank %}
+                  <div
+                    class="testimonials-author-description description rte mb-0 {{ block.settings.author_desc_font_size_mobile | prepend: 'fs-' }} {{ block.settings.author_desc_font_size_desktop | prepend: 'fs-lg-' }}"
+                    style="color: {{ block.settings.author_desc_color }};"
+                  >
+                    {{ block.settings.author_description }}
+                  </div>
+                {% endunless %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="mx-auto" style="max-width: 1200px">
+      <div class="splide-thumbs splide mx-n4">
+        <div class="splide__track">
+          <ul class="splide__list list-unstyled">
+            {% for block in section.blocks %}
+              <li class="splide__slide">
+                {% unless block.settings.img == blank %}
+                  {% assign img_size = block.settings.img_width | append: 'x' | append: block.settings.img_height %}
+                  <img
+                    class="testimonial-img img-fluid rounded-circle {{ section.settings.img_border }}"
+                    src="{{ block.settings.img | img_url: img_size, crop: 'center' }}"
+                    alt="{{ block.settings.img.alt }}"
+                    width="{{ block.settings.img_width }}"
+                    height="{{ block.settings.img_height }}"
+                    loading="lazy"
+                  >
+                {% endunless %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </div>
+    </div>
+    {% unless section.settings.btn_text == blank %}
+      <div class="text-center">
+        <a
+          class="btn btn-view-all px-6 mt-7 mt-lg-9 px-8 {{ section.settings.btn_color }}"
+          href="{{ section.settings.btn_url }}"
+        >
+          {{ section.settings.btn_text }}
+        </a>
+      </div>
+    {% endunless %}
+  </div>
+</section>
+
+<style>
+  .testimonials .splide-thumbs .testimonial-img {
+    border: none !important;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto;
+    transition: opacity 0.3s ease;
+  }
+
+  .testimonials .splide-thumbs .splide__slide {
+    opacity: 0.25;
+    transition: opacity 0.3s ease;
+    border: none !important;
+  }
+
+  .testimonials .splide-thumbs .splide__slide:hover,
+  .testimonials .splide-thumbs .splide__slide.is-active {
+    opacity: 1;
+  }
+</style>
+
+<script>
+const initCircleTestimonials = () => {
+  document.querySelectorAll('.testimonials').forEach(section => {
+    const main = section.querySelector('.splide-main');
+    const thumbs = section.querySelector('.splide-thumbs');
+    const slideCount = section.querySelectorAll('.splide-main .splide__slide').length;
+
+    if (!main || !thumbs) return;
+
+    const mainSplide = new Splide(main, {
+      type: slideCount <= 3 ? 'slide' : 'loop',
+      focus: slideCount <= 3 ? 'center' : false,
+      arrows: false,
+      pagination: false,
+      rewind: true,
+      perMove: 1,
+      autoplay: slideCount > 1,
+      interval: 3000,
+      perPage: 1,
+    });
+
+    const thumbsSplide = new Splide(thumbs, {
+      arrows: false,
+      pagination: false,
+      isNavigation: true,
+      perMove: 1,
+      focus: slideCount <= 3 ? 'center' : false,
+      perPage: slideCount <= 3 ? slideCount : 5,
+      gap: 24,
+      breakpoints: {
+        576: { perPage: Math.min(slideCount, 2), gap: 12 },
+        768: { perPage: Math.min(slideCount, 3), gap: 12 },
+        992: { perPage: Math.min(slideCount, 4), gap: 16 },
+        1200: { perPage: Math.min(slideCount, 5), gap: 24 },
+      }
+    });
+
+    mainSplide.sync(thumbsSplide);
+    mainSplide.mount();
+    thumbsSplide.mount();
+  });
+};
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCircleTestimonials);
+} else {
+  initCircleTestimonials();
+}
+
+document.addEventListener('shopify:section:load', function(e) {
+  if (e.target.querySelector('.testimonials')) {
+    initCircleTestimonials();
+  }
+});
+</script>
+
+
+                          
+
+{% schema %}
+{
+  "name": "Circle Testimonials",
+  "settings": [
+    {
+  "type": "select",
+  "id": "container",
+  "label": "Container Width",
+  "default": "container",
+  "options": [
+    { "value": "container", "label": "Standard" },
+    { "value": "container-fluid", "label": "Full Width" }
+  ]
+},
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#DEE4E4"
+    },
+    {
+      "type": "text",
+      "id": "max_width",
+      "label": "Max Width",
+      "default": "820"
+    },
+    {
+      "type": "text",
+      "id": "btn_text",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "btn_color",
+      "label": "Button Color",
+      "default": "btn-primary",
+      "options": [
+        { "value": "btn-primary", "label": "Primary" },
+        { "value": "btn-secondary", "label": "Secondary" },
+        { "value": "btn-dark", "label": "Dark" },
+        { "value": "btn-light", "label": "Light" },
+        { "value": "btn-white", "label": "White" },
+        { "value": "btn-outline-primary", "label": "Outline Primary" },
+        { "value": "btn-outline-secondary", "label": "Outline Secondary" },
+        { "value": "btn-outline-dark", "label": "Outline Dark" },
+        { "value": "btn-outline-light", "label": "Outline Light" },
+        { "value": "btn-outline-white", "label": "Outline White" }
+      ]
+    },
+    {
+  "type": "select",
+  "id": "img_border",
+  "label": "Image border",
+  "default": "rounded",
+  "options": [
+    { "value": "", "label": "Square" },
+    { "value": "rounded", "label": "Rounded" },
+    { "value": "img-thumbnail", "label": "Thumbnail" }
+  ]
+},
+    {
+      "type": "checkbox",
+      "id": "center_text_mobile",
+      "label": "Center text on mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Title font-size | mobile",
+      "min": 1,
+      "max": 12,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Title font-size | desktop",
+      "min": 1,
+      "max": 12,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description font-size | mobile",
+      "min": 1,
+      "max": 12,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "Description font-size | desktop",
+      "min": 1,
+      "max": 12,
+      "default": 2
+    },
+    {
+  "type": "checkbox",
+  "id": "access_members",
+  "label": "Visible to logged-in customers only",
+  "default": true
+},
+{
+  "type": "checkbox",
+  "id": "access_guests",
+  "label": "Visible to guests (not logged in)",
+  "default": true
+},
+    {
+  "type": "header",
+  "content": "Breakpoints",
+  "info": "Adjust items per row based on screen resolution"
+},
+{
+  "type": "checkbox",
+  "id": "breakpoint_xs_scroll",
+  "label": "Scroll on mobile",
+  "default": false,
+  "info": "Note: If enabled, the setting below \"Items per row / xs\" will not apply."
+},
+{
+  "type": "range",
+  "id": "breakpoint_xs",
+  "label": "Items per row / xs",
+  "info": "Screen width: less than 576px",
+  "min": 1,
+  "max": 3,
+  "step": 1,
+  "default": 1
+},
+{
+  "type": "range",
+  "id": "breakpoint_sm",
+  "label": "Items per row / sm",
+  "info": "Screen width: ≥576px",
+  "min": 1,
+  "max": 3,
+  "step": 1,
+  "default": 1
+},
+{
+  "type": "range",
+  "id": "breakpoint_md",
+  "label": "Items per row / md",
+  "info": "Screen width: ≥768px",
+  "min": 1,
+  "max": 4,
+  "step": 1,
+  "default": 2
+},
+{
+  "type": "range",
+  "id": "breakpoint_lg",
+  "label": "Items per row / lg",
+  "info": "Screen width: ≥992px",
+  "min": 1,
+  "max": 6,
+  "step": 1,
+  "default": 2
+},
+{
+  "type": "range",
+  "id": "breakpoint_xl",
+  "label": "Items per row / xl",
+  "info": "Screen width: ≥1200px",
+  "min": 1,
+  "max": 6,
+  "step": 1,
+  "default": 4
+},
+{
+  "type": "range",
+  "id": "breakpoint_xxl",
+  "label": "Items per row / xxl",
+  "info": "Screen width: ≥1400px",
+  "min": 1,
+  "max": 8,
+  "step": 1,
+  "default": 4
+},
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Padding top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mt",
+      "label": "Margin top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+
+  ],
+  "blocks": [
+    {
+      "type": "slide",
+      "name": "Slide",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "img",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "img_width",
+          "label": "Image width",
+          "default": "360"
+        },
+        {
+          "type": "text",
+          "id": "img_height",
+          "label": "Image height",
+          "default": "360"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_rating",
+          "label": "Show rating",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "author_name",
+          "label": "Author Name"
+        },
+        {
+          "type": "richtext",
+          "id": "author_description",
+          "label": "Author Description"
+        },
+        {
+  "type": "range",
+  "id": "author_font_size_mobile",
+  "label": "Author name font-size | mobile",
+  "min": 1,
+  "max": 12,
+  "default": 3
+},
+{
+  "type": "range",
+  "id": "author_font_size_desktop",
+  "label": "Author name font-size | desktop",
+  "min": 1,
+  "max": 12,
+  "default": 4
+},
+{
+  "type": "range",
+  "id": "author_desc_font_size_mobile",
+  "label": "Author description font-size | mobile",
+  "min": 1,
+  "max": 12,
+  "default": 2
+},
+{
+  "type": "range",
+  "id": "author_desc_font_size_desktop",
+  "label": "Author description font-size | desktop",
+  "min": 1,
+  "max": 12,
+  "default": 2
+},
+        {
+  "type": "color",
+  "id": "title_color",
+  "label": "Title Text Color",
+  "default": "#000000"
+},
+{
+  "type": "color",
+  "id": "author_color",
+  "label": "Author Name Color",
+  "default": "#000000"
+},
+{
+  "type": "color",
+  "id": "author_desc_color",
+  "label": "Author Description Color",
+  "default": "#000000"
+},
+{
+  "type": "color",
+  "id": "star_color",
+  "label": "Star Color",
+  "default": "#FFC107"
+},
+
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Circle Testimonials"
+    }
+  ]
+}
+{% endschema %}

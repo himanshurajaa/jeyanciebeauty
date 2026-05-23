@@ -1,0 +1,165 @@
+{%- assign display_properties = display_properties | split: ',' -%}
+{%- assign enable_accordion = enable_accordion -%}
+{%- assign property_count = 0 -%}
+{%- liquid
+  assign current_variant = line_item.variant
+  assign metafield_namespace = 'custom'
+  assign metafield_key = 'variant_cart_descriptions'
+  assign content = current_variant.metafields[metafield_namespace][metafield_key].value | split: ','
+-%}
+
+{%- unless line_item.properties == empty or show_additional_details != true -%}
+  <ul class="list-unstyled text-muted small mb-1">
+    {%- assign display_property_count = 0 -%}
+    {%- assign max_visible_properties = 5 -%}
+    {%- for property in line_item.properties -%}
+      {%- assign property_count = property_count | plus: 1 -%}
+      {%- assign first_character_in_key = property.first | slice: 0 -%}
+      {%- unless first_character_in_key == '_' -%}
+        {%- if display_properties != blank -%}
+          {%- if display_properties contains property.first -%}
+            <li>
+              {%- if property.last contains 'https' -%}
+                {{ property.first }}:
+                <a href="{{ property.last }}" target="_blank">View file</a>
+              {%- else -%}
+                {{ property.first }}: <span class="small text-muted">{{ property.last }}</span>
+              {%- endif -%}
+            </li>
+            {%- assign display_property_count = display_property_count | plus: 1 -%}
+          {%- endif -%}
+        {%- else -%}
+          {%- if forloop.index <= max_visible_properties or enable_accordion == false -%}
+            <li>
+              {%- if property.last contains 'https' -%}
+                {{ property.first }}:
+                <a href="{{ property.last }}" target="_blank">View file</a>
+              {%- else -%}
+                {{ property.first }}: <span class="small text-muted">{{ property.last }}</span>
+              {%- endif -%}
+            </li>
+            {%- assign display_property_count = display_property_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  </ul>
+
+  {%- if enable_accordion == true and display_property_count < property_count -%}
+    <div id="propertyCollapse-{{ line_item.id }}" class="collapse">
+      <ul class="list-unstyled text-muted small mb-1">
+        {%- for property in line_item.properties -%}
+          {%- assign first_character_in_key = property.first | slice: 0 -%}
+          {%- unless first_character_in_key == '_' -%}
+            {%- if display_properties != blank -%}
+              {%- unless display_properties contains property.first -%}
+                <li>
+                  {%- if property.last contains 'https' -%}
+                    {{ property.first }}:
+                    <a href="{{ property.last }}" target="_blank">View file</a>
+                  {%- else -%}
+                    {{ property.first }}:
+                    <span class="small text-muted">{{ property.last }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endunless -%}
+            {%- else -%}
+              {%- if forloop.index > max_visible_properties -%}
+                <li>
+                  {%- if property.last contains 'https' -%}
+                    {{ property.first }}:
+                    <a href="{{ property.last }}" target="_blank">View file</a>
+                  {%- else -%}
+                    {{ property.first }}:
+                    <span class="small text-muted">{{ property.last }}</span>
+                  {%- endif -%}
+                </li>
+              {%- endif -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <button
+      class="btn {{ property_btn_size }} {{ property_btn_color }} collapsed"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#propertyCollapse-{{ line_item.id }}"
+      aria-expanded="false"
+      aria-controls="propertyCollapse-{{ line_item.id }}"
+    >
+      View more
+    </button>
+  {%- endif -%}
+
+{%- else -%}
+  <ul class="list-unstyled text-muted small mb-1">
+    {%- assign metafield_display_count = 0 -%}
+    {%- assign max_visible_metafields = 5 -%}
+    {%- assign shown_metafields = '' -%}
+    {%- for line in content -%}
+      {%- if line contains ':' -%}
+        {%- assign label = line | split: ':' | first -%}
+        {%- assign metafield_value = line | split: ':' | last | replace: '[new_line]', '<br>' -%}
+      {%- else -%}
+        {%- assign label = line | replace: ':', '' -%}
+        {%- assign metafield_value = '' -%}
+      {%- endif -%}
+
+      {%- unless label == blank -%}
+        {%- if display_properties contains label -%}
+          <li>
+            <span>{{ label }}</span>:
+            <span class="small text-muted">{{ metafield_value }}</span>
+          </li>
+          {%- assign shown_metafields = shown_metafields | append: label | append: ',' -%}
+          {%- assign metafield_display_count = metafield_display_count | plus: 1 -%}
+        {%- else -%}
+          {%- if forloop.index <= max_visible_metafields or enable_accordion == false -%}
+            <li>
+              <span>{{ label }}</span>:
+              <span class="small text-muted">{{ metafield_value }}</span>
+            </li>
+            {%- assign shown_metafields = shown_metafields | append: label | append: ',' -%}
+            {%- assign metafield_display_count = metafield_display_count | plus: 1 -%}
+          {%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endfor -%}
+  </ul>
+
+  {%- if enable_accordion == true and metafield_display_count < content.size -%}
+    <div id="metafieldCollapse-{{ line_item.id }}" class="collapse">
+      <ul class="list-unstyled text-muted small mb-1">
+        {%- for line in content -%}
+          {%- if line contains ':' -%}
+            {%- assign has_colon = true -%}
+            {%- assign label = line | split: ':' | first -%}
+            {%- assign metafield_value = line | split: ':' | last | replace: '[new_line]', '<br>' -%}
+          {%- else -%}
+            {%- assign has_colon = false -%}
+            {%- assign label = line | replace: ':', '' -%}
+            {%- assign metafield_value = '' -%}
+          {%- endif -%}
+          {%- unless shown_metafields contains label -%}
+            <li>
+              <span>{{ label }}</span>
+              {%- unless has_colon == false -%}:{%- endunless -%}
+              <span class="small text-muted">{{ metafield_value }}</span>
+            </li>
+          {%- endunless -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+    <button
+      class="btn {{ property_btn_size }} {{ property_btn_color }} collapsed"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#metafieldCollapse-{{ line_item.id }}"
+      aria-expanded="false"
+      aria-controls="metafieldCollapse-{{ line_item.id }}"
+    >
+      View more
+    </button>
+  {%- endif -%}
+{%- endunless -%}

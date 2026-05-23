@@ -1,0 +1,954 @@
+{% liquid 
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+    assign bg_color = section.settings.bg_color
+  
+     if customer
+      assign show_section = section.settings.access_members
+    else
+      assign show_section = section.settings.access_guests
+    endif
+  
+      assign visibility = ''
+  
+    if section.settings.visibility_xs == false
+      assign visibility = 'd-none'
+    endif
+  
+    if section.settings.visibility_md
+      assign visibility = ' d-md-block' | prepend: visibility
+    else
+      assign visibility = ' d-md-none' | prepend: visibility
+    endif
+  
+    if section.settings.visibility_lg
+      assign visibility = ' d-lg-block' | prepend: visibility
+    else
+      assign visibility = ' d-lg-none' | prepend: visibility
+    endif
+    
+  %}
+  
+  
+  {% if show_section %}
+  <div class="media-w-progress-icons {{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ visibility }} {{ section.settings.desktop_layout }}" 
+       style="background: {% if section.settings.background_type == 'gradient' %}{{ section.settings.background_gradient }}{% else %}{{ section.settings.background_color }}{% endif %};">
+  <div class="{{ section.settings.container }} px-4 px-md-8" {% if section.settings.container == 'container-fluid' %}style="max-width: {{ section.settings.max_width }}px;"{% endif %}>
+    <div class="media-w-progress-icons__container">
+        <div class="media-w-progress-icons__body">
+          <div class="media-w-progress-icons__content">
+            {% if section.settings.heading != blank %}
+              <div class="media-w-progress-icons__heading text-center">
+                <h2 class="fs-{{ section.settings.heading_size_mobile }} fs-md-{{ section.settings.heading_size_desktop }}">
+                  {{ section.settings.heading }}
+                </h2>
+              </div>
+            {% endif %}
+            
+            {% if section.settings.subheading != blank %}
+              <div class="media-w-progress-icons__subheading text-center">
+                <p class="fs-{{ section.settings.subheading_size_mobile }} fs-md-{{ section.settings.subheading_size_desktop }}">
+                  {{ section.settings.subheading }}
+                </p>
+              </div>
+            {% endif %}
+  
+            <div class="media-w-progress-icons__images-mobile">     
+              {% for block in section.blocks %}
+                <div class="media-w-progress-icons__image {% if forloop.first %}active{% endif %}" data-id="{{ block.id }}">
+  {% if block.settings.image != blank %}
+    <img src="{{ block.settings.image | img_url: 'master' }}"
+         width="{{ block.settings.image | image_url: width: 600 }}"
+         height="{{ block.settings.image | image_url: height: 600 }}"
+         alt="{{ block.settings.image_alt }}"
+         loading="lazy"
+         class="img-fluid rounded {{ section.settings.img_border }}">
+  {% endif %}
+                </div>            
+              {% endfor %}
+            </div>    
+  
+  <div class="media-w-progress-icons__tabs {{ section.settings.tabs_border_radius }}" 
+       style="background-color: {{ section.settings.tabs_bg_color }}; padding: {{ section.settings.tabs_padding }}rem;">
+    {% for block in section.blocks %}
+                <div class="media-w-progress-icons__tab {% if forloop.first %}active{% endif %}" id="{{ block.id }}">
+                 <svg class="media-w-progress-icons__progress-circle" viewBox="0 0 100 100" data-id="{{ block.id }}">
+    <circle class="media-w-progress-icons__circle-bg" cx="50" cy="50" r="45"></circle>
+    <circle class="media-w-progress-icons__circle-progress" cx="50" cy="50" r="45"></circle>
+  </svg>{% if block.settings.icon != blank %}
+    <img src="{{ block.settings.icon | img_url: 'master' }}"
+         width="{{ block.settings.icon | image_url: width: 40 }}"
+         height="{{ block.settings.icon | image_url: height: 40 }}"
+         alt="{{ block.settings.icon_alt }}"
+         loading="lazy"
+         class="media-w-progress-icons__icon">
+  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+  
+        <div class="media-w-progress-icons__tab-titles">
+    <div class="tab-titles-container">
+      {% for block in section.blocks %}
+        <div class="media-w-progress-icons__tab-title {% if forloop.first %}active{% endif %}" data-id="{{ block.id }}">
+          {{ block.settings.tab_title }}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  
+            <div class="media-w-progress-icons__text-body">
+              {% for block in section.blocks %}
+                <div class="media-w-progress-icons__text-content {% if forloop.first %}active{% endif %}" data-id="{{ block.id }}">
+                 <p class="media-w-progress-icons__title fs-{{ block.settings.title_size_mobile }} fs-md-{{ block.settings.title_size_desktop }}" 
+     style="color: {{ block.settings.title_color }}">
+    {{ block.settings.title }}
+  </p>
+  <div class="media-w-progress-icons__description fs-{{ block.settings.description_size_mobile }} fs-md-{{ block.settings.description_size_desktop }}"
+       style="color: {{ block.settings.description_color }}">
+    {{ block.settings.description }}
+  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+  
+          <div class="media-w-progress-icons__images">     
+            {% for block in section.blocks %}
+              <div class="media-w-progress-icons__image {% if forloop.first %}active{% endif %}" data-id="{{ block.id }}">
+           {% if block.settings.image != blank %}
+    <img src="{{ block.settings.image | img_url: 'master' }}"
+         width="{{ block.settings.image | image_url: width: 600 }}"
+         height="{{ block.settings.image | image_url: height: 600 }}"
+         alt="{{ block.settings.image_alt }}"
+         loading="lazy"
+         class="img-fluid rounded {{ section.settings.img_border }}">
+  {% endif %}
+              </div>            
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endif %}
+  
+  
+  <style>
+    .tab-titles-container {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+  
+    .media-w-progress-icons__tabs {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 2rem 0;
+    position: relative;
+    width: 100%;
+  }
+  
+  @media (max-width: 991px) {
+    .media-w-progress-icons__tabs {
+      padding: 2rem !important; /* Override desktop padding on mobile */
+    }
+  }
+  
+  /* Optional: Add a transition for hover effect */
+  .media-w-progress-icons__tabs {
+    transition: background-color 0.3s ease;
+  }
+  
+  @media (max-width: 991px) {
+    .tab-titles-container {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 0 1rem;
+      flex-wrap: wrap;
+    }
+    
+    .media-w-progress-icons__tab-title {
+      text-align: center;
+      flex: 0 0 auto;
+    }
+  }
+  .media-w-progress-icons {
+    position: relative;
+    width: 100%;
+    padding: 4rem 0;
+  }
+  
+  .media-w-progress-icons__container {
+    max-width: 1440px;
+    margin: 0 auto;
+  }
+  
+  .media-w-progress-icons__body {
+    display: flex;
+    gap: 4rem;
+    align-items: center;
+  }
+  
+  .media-w-progress-icons.media-left .media-w-progress-icons__body {
+    flex-direction: row-reverse;
+  }
+  
+  .media-w-progress-icons__content {
+    flex: 1;
+    max-width: 600px;
+  }
+  
+  .media-w-progress-icons__heading {
+    margin-bottom: 1rem;
+  }
+  
+  .media-w-progress-icons__subheading {
+    margin-bottom: 2rem;
+    opacity: 0.8;
+  }
+  
+  .media-w-progress-icons__images-mobile {
+    display: none;
+    margin-bottom: 2rem;
+  }
+  
+  .media-w-progress-icons__tabs {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin: 2rem 0;
+  }
+  
+  .media-w-progress-icons__tab {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  
+  
+  .media-w-progress-icons__progress-circle {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+  }
+  
+  .media-w-progress-icons__circle-bg {
+    stroke: {{ section.settings.circle_inactive_color }};
+    stroke-width: 5;
+    fill: none;
+  }
+  
+  .media-w-progress-icons__circle-progress {
+    stroke: {{ section.settings.circle_active_color }};
+    stroke-width: 5;
+    fill: none;
+    stroke-dasharray: 283;
+    stroke-dashoffset: 283;
+    transform-origin: center;
+  }
+  
+  .media-w-progress-icons__tab.active .media-w-progress-icons__circle-progress {
+    transition: stroke-dashoffset {{ section.settings.rotate_interval }}ms linear;
+    stroke-dashoffset: 0;
+  }
+  
+  .media-w-progress-icons__icon {
+    width: 40%;
+    height: 40%;
+    z-index: 1;
+    position: relative;
+  }
+  
+  .media-w-progress-icons__tab-titles {
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+  
+  .media-w-progress-icons__tab-title {
+    font-weight: 600;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+  
+  .media-w-progress-icons__tab-title.active {
+    opacity: 1;
+  }
+  
+  .media-w-progress-icons__text-body {
+    min-height: 150px;
+    position: relative;
+  }
+  
+  .media-w-progress-icons__text-content {
+    position: absolute;
+    width: 100%;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    text-align: center;
+  }
+  
+  @media (max-width: 991px) {
+    .media-w-progress-icons__text-content {
+      top: 0; /* Remove any top spacing */
+      padding-top: 0; /* Remove top padding */
+      margin-top: 0; /* Remove top margin */
+    }
+    
+    .media-w-progress-icons__text-content.active {
+      position: relative; /* This can help with spacing issues */
+    }
+  }
+  .media-w-progress-icons__text-content.active {
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .media-w-progress-icons__title {
+    margin-bottom: 1rem;
+  }
+  
+  .media-w-progress-icons__description {
+    opacity: 0.8;
+  }
+  
+  .media-w-progress-icons__images {
+    flex: 1;
+    max-width: 600px;
+  }
+  
+  .media-w-progress-icons__image {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  
+  .media-w-progress-icons__image.active {
+    display: block;
+    opacity: 1;
+  }
+  
+  .media-w-progress-icons__image img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+  }
+  
+  @media (max-width: 991px) {
+    .media-w-progress-icons__tab {
+      width: 60px;
+      height: 60px;
+    }
+  
+    .media-w-progress-icons.media-left .media-w-progress-icons__body {
+      flex-direction: column;
+    }
+  
+    .media-w-progress-icons__content {
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+    }
+  
+    .media-w-progress-icons__images {
+      display: none;
+    }
+  
+    .media-w-progress-icons__images-mobile {
+      display: block;
+    }
+  
+    .container-fluid {
+      padding-left: 1rem;
+      padding-right: 1rem;
+    }
+  }
+  
+  @media (min-width: 768px) {
+    .container-fluid {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+  
+    @media (max-width: 991px) {
+    .media-w-progress-icons__content {
+      max-width: 540px;
+      margin: 0 auto;
+      width: 100%;
+      
+    }
+  
+    .media-w-progress-icons__tabs,
+    .media-w-progress-icons__tab-titles {
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 0 1rem;
+    }
+  }
+    .media-w-progress-icons__heading h2 {
+    color: {{ section.settings.heading_color }};
+  }
+  
+  .media-w-progress-icons__subheading p {
+    color: {{ section.settings.subheading_color }};
+  }
+  
+  .media-w-progress-icons__title {
+    color: {{ block.settings.title_color }};
+  }
+  
+  .media-w-progress-icons__description {
+    color: {{ block.settings.description_color }};
+  }
+  
+    .media-w-progress-icons__tab {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;  /* Makes the background circular */
+    background-color: {{ section.settings.tab_bg_color }}; /* Adds the background color */
+    transition: background-color 0.3s ease;
+  }
+  </style>
+  
+  
+  
+  <script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const tabs = Array.from(document.querySelectorAll('.media-w-progress-icons__tab'));
+    const tabTitles = document.querySelectorAll('.media-w-progress-icons__tab-title');
+    const texts = document.querySelectorAll('.media-w-progress-icons__text-content');
+    const images = document.querySelectorAll('.media-w-progress-icons__image');
+    let currentIndex = 0;
+    let isAnimating = false;
+    let autoRotateTimer = null;
+  
+    function animateProgress(tab) {
+      return new Promise((resolve) => {
+        const circle = tab.querySelector('.media-w-progress-icons__circle-progress');
+        
+        // Reset the progress
+        circle.style.transition = 'none';
+        circle.style.strokeDashoffset = '283';
+        
+        // Force reflow
+        circle.getBoundingClientRect();
+        
+        // Start animation
+        circle.style.transition = `stroke-dashoffset {{ section.settings.rotate_interval }}ms linear`;
+        circle.style.strokeDashoffset = '0';
+        
+        setTimeout(() => {
+          resolve();
+        }, {{ section.settings.rotate_interval | default: 5000 }});
+      });
+    }
+  
+    async function switchTab(index, isAutoRotate = false) {
+      if (isAnimating) return;
+      isAnimating = true;
+  
+      // Clear existing timer
+      if (autoRotateTimer) {
+        clearTimeout(autoRotateTimer);
+      }
+  
+      // Reset all tabs first
+      tabs.forEach(tab => {
+        const circle = tab.querySelector('.media-w-progress-icons__circle-progress');
+        circle.style.transition = 'none';
+        circle.style.strokeDashoffset = '283';
+        tab.classList.remove('active');
+      });
+  
+      // Get current tab and update UI
+      const currentTab = tabs[index];
+      const currentId = currentTab.id;
+  
+      // Update UI elements
+      tabTitles.forEach(title => title.classList.remove('active'));
+      texts.forEach(text => text.classList.remove('active'));
+      images.forEach(image => image.classList.remove('active'));
+  
+      currentTab.classList.add('active');
+      document.querySelector(`.media-w-progress-icons__tab-title[data-id="${currentId}"]`)?.classList.add('active');
+      document.querySelector(`.media-w-progress-icons__text-content[data-id="${currentId}"]`)?.classList.add('active');
+      document.querySelectorAll(`.media-w-progress-icons__image[data-id="${currentId}"]`).forEach(img => img.classList.add('active'));
+  
+      // Animate progress
+      await animateProgress(currentTab);
+      
+      isAnimating = false;
+  
+      // Set up next rotation if enabled
+      if ({{ section.settings.auto_rotate | default: false }} && !isAnimating) {
+        const nextIndex = (index + 1) % tabs.length;
+        autoRotateTimer = setTimeout(() => {
+          switchTab(nextIndex, true);
+        }, 50);
+      }
+    }
+  
+    // Initialize first tab
+    if (tabs.length > 0) {
+      switchTab(0, true);
+    }
+  
+    // Click handlers
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        if (!isAnimating) {
+          currentIndex = index;
+          switchTab(index);
+        }
+      });
+    });
+  
+    // Hover pause functionality
+    const tabsContainer = document.querySelector('.media-w-progress-icons__tabs');
+    if (tabsContainer) {
+      tabsContainer.addEventListener('mouseenter', () => {
+        if (autoRotateTimer) {
+          clearTimeout(autoRotateTimer);
+        }
+      });
+  
+      tabsContainer.addEventListener('mouseleave', () => {
+        if (!isAnimating && {{ section.settings.auto_rotate | default: false }}) {
+          switchTab(currentIndex, true);
+        }
+      });
+    }
+  });
+  </script>
+  
+  
+  {% schema %}
+  {
+    "name": "Media with Progress Icons",
+    "settings": [
+      {
+        "type": "text",
+        "id": "heading",
+        "label": "Heading",
+        "default": "Experience Audio Excellence"
+      },
+        {
+        "type": "select",
+        "id": "container",
+        "label": "Container type",
+        "options": [
+          {
+            "value": "container-fluid",
+            "label": "Full width"
+          },
+          {
+            "value": "container",
+            "label": "Fixed width"
+          }
+        ],
+        "default": "container-fluid"
+      },
+      {
+        "type": "color",
+        "id": "tabs_bg_color",
+        "label": "Tabs Background Color",
+        "default": "#f0f7f0"
+      },
+      {
+        "type": "select",
+        "id": "tabs_border_radius",
+        "label": "Tabs Container Shape",
+        "options": [
+          {
+            "value": "",
+            "label": "Square"
+          },
+          {
+            "value": "rounded-2",
+            "label": "Slightly Rounded"
+          },
+          {
+            "value": "rounded-4",
+            "label": "More Rounded"
+          },
+          {
+            "value": "rounded-pill",
+            "label": "Pill Shape"
+          }
+        ],
+        "default": "rounded-4"
+      },
+      {
+        "type": "range",
+        "id": "tabs_padding",
+        "min": 2,
+        "max": 8,
+        "step": 1,
+        "unit": "rem",
+        "label": "Tabs Padding",
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "max_width",
+        "min": 1200,
+        "max": 1920,
+        "step": 10,
+        "label": "Max width (px)",
+        "default": 1440
+      },
+      {
+        "type": "select",
+        "id": "img_border",
+        "label": "Image border",
+        "default": "",
+        "options": [
+          { "value": "", "label": "Square" },
+          { "value": "rounded", "label": "Rounded" },
+          { "value": "img-thumbnail", "label": "Thumbnail" }
+        ]
+      },
+       {
+        "type": "color",
+        "id": "heading_color",
+        "label": "Heading Color",
+        "default": "#000000"
+      },
+      {
+        "type": "color",
+        "id": "subheading_color",
+        "label": "Subheading Color",
+        "default": "#666666"
+      },
+      
+      {
+        "type": "range",
+        "id": "heading_size_mobile",
+        "label": "Heading Size Mobile",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "heading_size_desktop",
+        "label": "Heading Size Desktop",
+        "min": 1,
+       "max": 12,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "text",
+        "id": "subheading",
+        "label": "Subheading",
+        "default": "Unmatched features for every listening need"
+      },
+      {
+        "type": "range",
+        "id": "subheading_size_mobile",
+        "label": "Subheading Size Mobile",
+        "min": 1,
+       "max": 12,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "subheading_size_desktop",
+        "label": "Subheading Size Desktop",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "select",
+        "id": "desktop_layout",
+        "label": "Desktop Layout",
+        "options": [
+          {
+            "value": "media-right",
+            "label": "Media Right"
+          },
+          {
+            "value": "media-left",
+            "label": "Media Left"
+          }
+        ],
+        "default": "media-right"
+      },
+     {
+    "type": "color_background",
+    "id": "background",
+    "label": "Background",
+    "default": "linear-gradient(#ffffff, #ffffff)"
+  },
+  {
+    "type": "select",
+    "id": "background_type",
+    "label": "Background Type",
+    "options": [
+      {
+        "value": "color",
+        "label": "Color"
+      },
+      {
+        "value": "gradient",
+        "label": "Gradient"
+      }
+    ],
+    "default": "color"
+  },
+  {
+    "type": "color",
+    "id": "background_color",
+    "label": "Background Color",
+    "default": "#ffffff"
+  },
+  {
+    "type": "color_background",
+    "id": "background_gradient",
+    "label": "Background Gradient",
+    "default": "linear-gradient(#ffffff, #f7f7f7)"
+  },
+      {
+        "type": "color",
+        "id": "circle_inactive_color",
+        "label": "Circle Inactive Color",
+        "default": "#e9ecef"
+      },
+      {
+        "type": "color",
+        "id": "circle_active_color",
+        "label": "Circle Active Color",
+        "default": "#0d6efd"
+      },
+      {
+        "type": "checkbox",
+        "id": "auto_rotate",
+        "label": "Auto-rotate tabs",
+        "default": true
+      },
+      {
+        "type": "range",
+        "id": "rotate_interval",
+        "label": "Rotation interval (ms)",
+        "min": 2000,
+        "max": 8000,
+        "step": 500,
+        "default": 5000
+      },
+       {
+        "type": "header",
+        "content": "Access"
+      },
+      {
+        "type": "checkbox",
+        "id": "access_guests",
+        "label": "Guests",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "access_members",
+        "label": "Members",
+        "default": true
+      },
+      {
+              "type": "header",
+              "content": "Visibility",
+              "info": "Show/hide this section based on the screen resolution"
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_xs",
+              "label": "Show on mobile",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_md",
+              "label": "Show on tablet",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_lg",
+              "label": "Show on desktop",
+              "default": true
+          },
+      {
+        "type": "header",
+        "content": "Spacing",
+        "info": "Based on Bootstrap spacing utility classes [Learn more](https://getbootstrap.com/docs/5.0/utilities/spacing/)"
+      },
+      {
+        "type": "range",
+        "id": "pt",
+        "label": "Padding top",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "pb",
+        "label": "Padding bottom",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "range",
+        "id": "mt",
+        "label": "Margin top",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "mb",
+        "label": "Margin bottom",
+        "min": 0,
+        "max": 12,
+        "step": 1,
+        "default": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "feature",
+        "name": "Feature",
+         "limit": 5,
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "icon",
+            "label": "Icon"
+          },
+          {
+            "type": "text",
+            "id": "icon_alt",
+            "label": "Icon Alt Text"
+          },
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Feature Image"
+          },
+          {
+            "type": "text",
+            "id": "image_alt",
+            "label": "Image Alt Text"
+          },
+          {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Feature Title"
+          },
+           {
+            "type": "color",
+            "id": "title_color",
+            "label": "Title Color",
+            "default": "#000000"
+          },
+          {
+            "type": "color",
+            "id": "description_color",
+            "label": "Description Color",
+            "default": "#666666"
+          },
+          {
+            "type": "range",
+            "id": "title_size_mobile",
+            "label": "Title Size Mobile",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 2
+          },
+          {
+            "type": "range",
+            "id": "title_size_desktop",
+            "label": "Title Size Desktop",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 3
+          },
+          {
+            "type": "richtext",
+            "id": "description",
+            "label": "Description",
+            "default": "<p>Feature description goes here</p>"
+          },
+          {
+            "type": "range",
+            "id": "description_size_mobile",
+            "label": "Description Size Mobile",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 1
+          },
+          {
+            "type": "range",
+            "id": "description_size_desktop",
+            "label": "Description Size Desktop",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 2
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Media with Progress Icons",
+        "blocks": [
+          {
+            "type": "feature"
+          },
+          {
+            "type": "feature"
+          },
+          {
+            "type": "feature"
+          },
+          {
+            "type": "feature"
+          }
+        ]
+      }
+    ]
+  }
+  {% endschema %}

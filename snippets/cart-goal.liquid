@@ -1,0 +1,141 @@
+{% comment %}
+---------------------------------------------------------
+Copyright © 2024 Ecomify Theme. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+---------------------------------------------------------
+{% endcomment %}
+
+
+
+
+{% liquid
+  assign custom_threshold_handle = 'impeccable-skin-night-serum'
+  assign override_threshold = 25
+  assign custom_threshold_applied = false
+
+  for line_item in cart.items
+    if line_item.product.handle == custom_threshold_handle
+      assign custom_threshold_applied = true
+    endif
+  endfor
+%}
+
+
+
+
+{% if settings.cart_goal_enable and cart.item_count > 0 and settings.cart_goal_1_value contains cart.currency.iso_code %}
+    {% liquid
+        if settings.cart_goal_2_value != blank
+            assign no_of_tiers = 2
+        else
+            assign no_of_tiers = 1
+        endif
+
+        assign goal_1_value_list = settings.cart_goal_1_value | split: ','
+        assign goal_2_value_list = settings.cart_goal_2_value | split: ','
+
+
+       for item in goal_1_value_list
+  if item contains cart.currency.iso_code
+    assign goal_1_value = item | split: ':' | last | strip
+  endif
+endfor
+
+if custom_threshold_applied
+  assign goal_1_value = override_threshold
+endif
+
+
+       
+
+        for item in goal_2_value_list
+            if item contains cart.currency.iso_code
+                assign goal_2_value = item | split: ':' | last | strip
+                assign goal_2_diff = goal_2_value | minus: goal_1_value
+            endif
+        endfor
+
+        assign goal_1_value_with_cents = goal_1_value | times: 100
+        assign goal_2_value_with_cents = goal_2_value | times: 100
+
+        if goal_2_value
+            assign divider = 50.00
+        else
+            assign divider = 100.00
+        endif
+
+        if cart.total_price < goal_1_value_with_cents
+            assign percentage = cart.total_price | divided_by: goal_1_value | times: divider | divided_by: 100
+            assign goal_remaining_money = goal_1_value_with_cents | minus: cart.total_price | money
+            assign desc = settings.cart_goal_1_desc | replace: '[amount]', goal_remaining_money
+        elsif cart.total_price < goal_2_value_with_cents
+            assign percentage = cart.total_price | minus: goal_1_value_with_cents | divided_by: goal_2_diff | times: divider | divided_by: 100 | plus: 50
+            assign goal_remaining_money = goal_2_value_with_cents | minus: cart.total_price | money
+            assign desc = settings.cart_goal_2_desc | replace: '[amount]', goal_remaining_money
+            assign goal_completed = 1
+        else
+            assign percentage = 100
+            assign desc = settings.cart_goal_desc_completed
+            assign goal_completed = 2
+        endif
+
+        assign cart_total_price = cart.total_price
+
+        if settings.cart_goal_free_product
+            for line_item in cart.items
+                if line_item.product.handle == settings.cart_goal_free_product.handle
+                    assign cart_total_price = cart_total_price | minus: line_item.final_line_price
+                endif
+            endfor
+        endif   
+    %}
+
+    <div 
+        id="cart-goal" 
+        class="cart-goal text-center mb-5"
+        data-goal-completed="{{ goal_completed | default: 0 }}"
+        data-free-product-handle="{{ settings.cart_goal_free_product.handle }}"
+        data-free-product-variant-id="{{ settings.cart_goal_free_product.first_available_variant.id }}">
+        <div class="rte small mb-3 {{ color | prepend: 'text-' }}">
+            {{ desc }}
+        </div>
+        <div class="progress" style="height: .5rem;">
+            <div 
+                class="progress-bar progress-bar progress-bar-animated progress-bar-striped {{ settings.cart_goal_color | prepend: 'text-' }}" 
+                role="progressbar" 
+                aria-valuenow="{{ cart_total_price | money }}" 
+                aria-valuemin="0"
+                aria-valuemax="{{ goal_value_2_with_cents | money }}"
+                data-width="{{ percentage }}%"
+                style="width: 0%;">
+            </div>
+            <ul class="cart-goal-icons" aria-label="Offerings">
+                {% for n in (1..no_of_tiers) %}
+                  {% liquid 
+                    case n
+                      when 1
+                        assign icon = settings.cart_goal_1_icon
+                      when 2
+                        assign icon = settings.cart_goal_2_icon
+                    endcase
+                  %}
+                  <li class="{% if forloop.index <= goal_completed %}active{% endif %}">
+                    <div>
+                        {% if icon == 'bi-truck' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5v-7zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456zM12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12v4zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2zm9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/>
+                            </svg>
+                        {% elsif icon == 'bi-gift' %}
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-gift" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="M3 2.5a2.5 2.5 0 0 1 5 0 2.5 2.5 0 0 1 5 0v.006c0 .07 0 .27-.038.494H15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1v7.5a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 1 14.5V7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h2.038A2.968 2.968 0 0 1 3 2.506V2.5zm1.068.5H7v-.5a1.5 1.5 0 1 0-3 0c0 .085.002.274.045.43a.522.522 0 0 0 .023.07zM9 3h2.932a.56.56 0 0 0 .023-.07c.043-.156.045-.345.045-.43a1.5 1.5 0 0 0-3 0V3zM1 4v2h6V4H1zm8 0v2h6V4H9zm5 3H9v8h4.5a.5.5 0 0 0 .5-.5V7zm-7 8V7H2v7.5a.5.5 0 0 0 .5.5H7z"/>
+                            </svg>
+                        {% endif %}
+                    </div>
+                  </li>
+                {% endfor %}
+              </ul>
+        </div>
+    </div>
+{% endif %}

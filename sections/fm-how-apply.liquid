@@ -1,0 +1,276 @@
+{% style %}
+  .apply-{{ section.id }}{
+    padding-top:{{section.settings.padding-top | append:'px'}};
+    padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+    margin-top:{{section.settings.margin-top | append:'px'}};
+    margin-bottom:{{section.settings.margin-bottom | append:'px'}};
+  }
+  .apply-{{ section.id }} .section-header {
+        text-align: center;
+    }
+    .apply-{{ section.id }} p.tag_text {
+        font-family: Halant;
+        font-weight: 500;
+        font-size: 14px;
+        line-height: 1.2;
+        letter-spacing: 2.42px;
+        text-align: center;
+        text-transform: uppercase;
+        color: #222222;
+        margin-bottom: 8px;
+    }
+    .apply-{{ section.id }} .content p {
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: 0px;
+        text-align: center;
+        color: #000000;
+        font-size: 14px;
+    }
+    .apply-{{ section.id }} .section-header h2 {
+        font-family: DM Sans;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 1.2;
+        letter-spacing: -0.48px;
+        text-align: center;
+        color: #2A1F18;
+        margin-bottom: 40px;
+    }
+    .apply-icon img {
+        width: 25px;
+    }
+    .apply-{{ section.id }} .apply-icon {
+        display: inline-block;
+        border: 1px solid #E2D5C8;
+        padding: 16px;
+        background: #FFFFFF;
+        border-radius: 30px;
+    }
+    .apply-{{ section.id }} h3.apply-title {
+        font-family: Halant;
+        font-weight: 600;
+        font-size: 18px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        color: #2A1F18;
+        margin-top: 15px;
+        margin-bottom: 18px;
+    }
+    .apply-{{ section.id }} .apply-text p {
+        font-weight: 300;
+        font-size: 14px;
+        letter-spacing: 0%;
+        line-height: 1.5;
+        margin: 0px;
+    }
+    .apply-{{ section.id }} .apply-wrapper {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+    }
+    .apply-{{ section.id }} .apply-card {
+        width: calc(20% - 10px);
+        text-align: center;
+        border: 1px solid #E2D5C8;
+        background-color: #F4F4F4;
+        padding: 35px 12px 17px;
+        position: relative;
+    }
+    .apply-{{ section.id }} .apply-number {
+        position: absolute;
+        font-family: DM Sans;
+        font-weight: 400;
+        font-size: 32px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        color: #222222;
+        right: 17px;
+        top: 13px;
+    }
+  @media(max-width:1199px){
+  .apply-{{ section.id }}{
+      padding-top:{{section.settings.padding-top | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+      margin-top:{{section.settings.margin-top | times: 0.5 | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom | times: 0.5 | append:'px'}};
+  }
+  .apply-{{ section.id }} .section-header h2 {
+    font-size: 30px;
+    margin-bottom: 25px;
+  }
+  .apply-{{ section.id }} .apply-wrapper {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    .apply-{{ section.id }} .apply-card {
+      width: calc(33.33% - 10px);
+    }
+  }
+  @media(max-width:750px){
+  .apply-{{ section.id }}{
+      padding-top:{{section.settings.padding-top-mob | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom-mob | append:'px'}};
+      margin-top:{{section.settings.margin-top-mob | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom-mob | append:'px'}};
+  }
+  .apply-{{ section.id }} .section-header h2 {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+  .apply-{{ section.id }} .content p, .apply-{{ section.id }} p.tag_text{
+    font-size: 12px;
+  }
+  .apply-{{ section.id }} p.tag_text{
+    margin-bottom: 4px;
+  }
+  .apply-{{ section.id }} .apply-wrapper {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+    }
+    .apply-{{ section.id }} .apply-number{
+        font-size: 25px;
+    }
+    .apply-{{ section.id }} .apply-card {
+      width: calc(50% - 5px);
+    }
+    .apply-{{ section.id }} .apply-card.full-width {
+        width: 100%;
+    }
+    .apply-{{ section.id }} h3.apply-title{
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+  }
+{% endstyle %}
+
+{% assign apply = product.metafields.custom.how_to_apply.value %}
+
+{% if apply != blank %}
+  <section class="apply-{{ section.id }} gradient isolate">
+    <div class="container">
+      <div class="section-header">
+        <p class="tag_text">{{ apply.tag_text }}</p>
+        <div class="content">{{ apply.subheading | metafield_tag }}</div>
+        <h2>{{ apply.heading }}</h2>
+      </div>
+      <div class="apply-wrapper">       
+        {% for item in apply.items.value %} 
+          {% assign is_odd = forloop.length | modulo: 2 %}       
+          <div class="apply-card {% if forloop.last and is_odd != 0 %}full-width{% endif %}">
+            <div class="apply-number">
+              {{ forloop.index }}
+            </div>
+            {% if item.image.value != blank %}
+              <div class="apply-icon">
+                <img
+                  src="{{ item.image.value | image_url }}"
+                  alt="{{ item.title }}"
+                  loading="lazy" width="auto" height="auto"
+                >
+              </div>
+            {% endif %}
+            <h3 class="apply-title">
+              {{ item.title }}
+            </h3>
+            <div class="apply-text">
+              {{ item.content | metafield_tag }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+
+{% schema %}
+{
+  "name": "How To Apply",
+  "settings": [
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom",
+      "id": "padding-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top",
+      "id": "margin-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom",
+      "id": "margin-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing Settings"
+    },
+    {
+      "type": "range",
+      "label": "Padding top Mobile",
+      "id": "padding-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom Mobile",
+      "id": "padding-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top Mobile",
+      "id": "margin-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom Mobile",
+      "id": "margin-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "How To Apply"
+    }
+  ]
+}
+{% endschema %}

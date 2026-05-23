@@ -1,0 +1,228 @@
+{% style %}
+   .FM-faq-{{ section.id }}{
+        padding-top: {{ section.settings.padding_top | append:"px" }};
+        padding-bottom: {{ section.settings.padding_bottom | append:"px" }};
+        margin-top: {{ section.settings.margin_top  | append:"px" }};
+        margin-bottom: {{ section.settings.margin_bottom | append:"px" }};
+        background: {{ section.settings.section_bg }};
+    }
+   .FM-faq-{{ section.id }} .faq-title {
+        font-family: DM Sans;
+        font-weight: 700;
+        font-size: 40px;
+        text-align: center;
+   }
+   .FM-faq-{{ section.id }} .faq_content_wrapper{
+       flex: 1
+   }
+   .FM-faq-{{ section.id }} .faq-search{
+        max-width: 400px;
+        background-color: #F2F6FA;
+        border-radius: 50px;
+   }
+   .FM-faq-{{ section.id }} .faq-item {
+       /* margin-bottom: 20px; */
+       padding:15px 0
+   }
+   .FM-faq-{{ section.id }} .faq-item:nth-of-type(even){
+       background:#F4F4F4
+   }
+   
+   .FM-faq-{{ section.id }} .faq-question {
+       font-family: Halant;
+       font-size: 18px;
+       font-weight: 600;
+       padding-bottom: 8px;
+       color: #000000;
+   }
+   .FM-faq-{{ section.id }} .faq-item-container{
+       margin-top:44px;
+   }
+
+   .FM-faq-{{ section.id }} .faq-answer a{
+     text-decoration:underline;
+     text-underline-offset: 4px;
+   }
+  .FM-faq-{{ section.id }} .faq-answer p, .FM-faq-{{ section.id }} .faq-answer li{
+      color: #000000;
+      font-family: DM Sans;
+      font-weight: 300;
+      font-size: 16px;
+      line-height: 22.1px;;
+  }
+   .FM-faq-{{ section.id }} .faq-item.active .faq-answer {
+       opacity: 1;
+       margin-top:12px;
+   }
+    .FM-faq-{{ section.id }} .faq-number {
+        color: #D6C8BB;
+        font-size: 40px;
+        text-transform: capitalize;
+        font-family: DM Sans;
+        font-weight: 600;
+        padding-bottom:10px
+    }
+  @media(max-width:1199px){
+    .FM-faq-{{ section.id }} .faq-title {
+       font-size:30px;
+    }
+    .FM-faq-{{ section.id }} .faq_main_section {
+        align-items: baseline;
+        gap: 20px;
+    }
+    .FM-faq-{{ section.id }} .faq_content_wrapper{
+       width:100%;
+    }
+     .FM-faq-{{ section.id }} .faq-question {
+       font-size:16px;
+    }
+    .FM-faq-{{ section.id }} .faq-answer p, .FM-faq-{{ section.id }} .faq-answer li{
+      font-size:14px;
+    }
+  }
+
+
+   @media(max-width:750px){
+     .FM-faq-{{ section.id }}{
+        padding-top: {{ section.settings.padding_top | times:0.5 | append:"px" }};
+        padding-bottom: {{ section.settings.padding_bottom | times:0.5 | append:"px" }};
+        margin-top: {{ section.settings.margin_top | times:0.5 | append:"px" }};
+        margin-bottom: {{ section.settings.margin_bottom | times:0.5 | append:"px" }};
+    }
+    .FM-faq-{{ section.id }} .faq-title {
+       font-size:24px;
+    }
+
+     .FM-faq-{{ section.id }} .faq-question {
+       font-size:18px;
+    }
+    .FM-faq-{{ section.id }} .faq-answer p, .FM-faq-{{ section.id }} .faq-answer li{
+        font-size:14px;
+    }
+    .FM-faq-{{ section.id }} .faq-answer{
+        margin-top: 0;
+        width: 100%;
+    }
+    .FM-faq-{{ section.id }} .faq-item {
+        padding: 14px 0px ;
+     }
+     .FM-faq-{{ section.id }} .faq-icon{
+        width: 15px;
+        height: 15px;
+     }
+     .FM-faq-{{ section.id }} .faq-item .faq-icon {
+        background-size: 10px;
+     }
+     .FM-faq-{{ section.id }} .faq-item-container{
+       margin-top:30px;
+     }
+     .FM-faq-{{ section.id }} .faq-number {
+       font-size: 30px;
+     }
+     .FM-faq-{{ section.id }} .faq-search::placeholder {
+      font-size: 12px;
+    }
+    
+    
+  }
+{% endstyle %}
+
+
+{% assign faq = product.metafields.custom.fm_product_page_faq.value %}
+
+
+{%  if faq != blank %}
+
+<section class="FM-faq-{{ section.id }} faq-section color-{{ section.settings.color_scheme }} gradient">
+  <div class="">
+    <div class="faq_main_section flex justify-between align-center flex-column-tab align-left-mob">
+      <div class="faq_content_wrapper">
+        <h2 class="faq-title ">{{ faq.add_main_title }}</h2>
+      </div>
+    </div>
+
+    <div class="faq-item-container">
+      {% for item in faq.add_faq_items.value %}
+        <div class="faq-item ">
+          <div class="faq_content container">
+            <div class="">
+              <div class="faq-number"> {{ forloop.index | prepend: '0' | slice: -2, 2 }} </div>
+              <div class="faq-question">
+                {{ item.add_question }}
+              </div>
+            </div>
+            <div class="faq-answer">
+            {{ item.add_answer | metafield_tag  }}
+          </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endif %}
+
+
+
+{% schema %}
+{
+  "name": "FM-faq",
+  "settings": [
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Background",
+    },
+    {
+      "type": "header",
+      "content": "Spacings"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Padding Bottom",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Top",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "margin_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px",
+      "label": "Margin Bottom",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "FM-faq"
+    }
+  ]
+}
+{% endschema %}

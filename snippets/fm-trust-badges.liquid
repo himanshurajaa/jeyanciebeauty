@@ -1,0 +1,63 @@
+<style>
+    .fm_trust_{{ block.id }}{
+    display: flex;
+    border: 1px solid black;
+    }
+    .fm_trust_{{ block.id }} .each_text p{
+    font-size:10px;
+    margin-bottom:0;
+    }
+    .fm_trust_{{ block.id }} .each_text strong{
+    font-size:11px;
+    }
+    .fm_trust_{{ block.id }} .each_text p:not(:last-child){
+        margin-bottom:4px;
+    }
+    .fm_trust_{{ block.id }} .each{
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 16px;
+    width:100%;
+    }
+    .fm_trust_{{ block.id }} .each_1, 
+    .fm_trust_{{ block.id }} .each_2{
+    border-right: 1px solid black;
+    }
+    
+    @media(max-width:800px){
+        .fm_trust_{{ block.id }} {
+            flex-direction: column;
+        }
+        .fm_trust_{{ block.id }} .each {
+            padding: 12px;
+            justify-content:center;
+        }
+        .fm_trust_{{ block.id }} .each_1, 
+        .fm_trust_{{ block.id }} .each_2 {
+            border-right: none;
+            border-bottom: 1px solid black;
+        }
+    }
+</style>
+
+<div class="fm_trust_{{ block.id }}">
+    {% if block.settings.fm-trust-heading-1 != blank %}
+    <div class="each each_1">
+        {% if block.settings.fm-trust-review-1 %}<img width="17" src="{{ block.settings.fm-trust-review-1 | image_url }}">{% endif %}
+        <div class="each_text">{{ block.settings.fm-trust-heading-1 }}</div>
+    </div>
+    {% endif %}
+    {% if block.settings.fm-trust-heading-2 != blank %}
+    <div class="each each_2">
+        {% if block.settings.fm-trust-review-2 %}<img width="17" src="{{ block.settings.fm-trust-review-2 | image_url }}">{% endif %}
+        <div class="each_text">{{ block.settings.fm-trust-heading-2 }}</div>
+    </div>
+    {% endif %}
+    {% if block.settings.fm-trust-heading-3 != blank %}
+    <div class="each each_3">
+        {% if block.settings.fm-trust-review-3 %}<img width="17" src="{{ block.settings.fm-trust-review-3 | image_url }}">{% endif %}
+        <div class="each_text">{{ block.settings.fm-trust-heading-3 }}</div>
+    </div>
+    {% endif %}
+</div>

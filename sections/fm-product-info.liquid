@@ -1,0 +1,230 @@
+{% style %}
+  .info-{{ section.id }}{
+    padding-top:{{section.settings.padding-top | append:'px'}};
+    padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+    margin-top:{{section.settings.margin-top | append:'px'}};
+    margin-bottom:{{section.settings.margin-bottom | append:'px'}};
+    background-color: {{ section.settings.bg }};
+    color: #FFFFFF;
+  }
+  /* .info-{{ section.id }} .container {
+        max-width: 1250px;
+    } */
+  .info-{{ section.id }} .info-wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+  .info-{{ section.id }} .quantity {
+        font-family: DM Sans;
+        font-weight: 600;
+        font-size: 44px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        text-align: center;
+    }
+    .info-{{ section.id }} h4 {
+        font-family: DM Sans;
+        font-weight: 700;
+        font-size: 12px;
+        line-height: 1.2;
+        letter-spacing: 1.54px;
+        text-align: center;
+        text-transform: uppercase;
+        margin: 15px 0px 10px;
+    }
+    .info-{{ section.id }} .subtitle {
+        font-family: DM Sans;
+        font-weight: 300;
+        font-size: 12px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        text-align: center;
+    }
+  @media(max-width:1199px){
+  .info-{{ section.id }}{
+      padding-top:{{section.settings.padding-top | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+      margin-top:{{section.settings.margin-top | times: 0.5 | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom | times: 0.5 | append:'px'}};
+  }
+  .info-{{ section.id }} .quantity {
+        font-size: 30px;
+    }
+  }
+  @media(max-width:750px){
+  .info-{{ section.id }}{
+      padding-top:{{section.settings.padding-top-mob | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom-mob | append:'px'}};
+      margin-top:{{section.settings.margin-top-mob | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom-mob | append:'px'}};
+  }
+  .info-{{ section.id }} .info-inner {
+        width: calc(50% - 10px);
+    }
+    .info-{{ section.id }} .quantity {
+        font-size: 25px;
+    }
+    .info-{{ section.id }} h4{
+        font-size: 10px;
+    }
+    .info-{{ section.id }} .subtitle{
+        font-size: 10px;
+    }
+  }
+{% endstyle %}
+
+{% assign info = product.metafields.custom.fm_product_info.value %}
+
+{% if info != blank %}
+<section class="info-{{ section.id }} gradient isolate">
+    <div class="container">
+        <div class="info-wrapper">
+            {% comment %} <div class="info-inner">
+                <div class="quantity">{{ product.metafields.reviews.rating_count }}</div>
+                <h4>{{ info.review_text }}</h4>
+                <div class="subtitle">{{ info.review_subtext }}</div>
+            </div>
+            <div class="info-inner">
+                <div class="quantity">{{ product.metafields.reviews.rating.value }}</div>
+                <h4>{{ info.rating_text }}</h4>
+                <div class="subtitle">{{ info.rating_subtext }}</div>
+            </div> {% endcomment %}
+            {% for item in info.items.value %}
+                <div class="info-inner">
+                    {% if item.quantity != blank %}
+                      <div class="quantity">{{ item.quantity }}</div>
+                    {% elsif forloop.index == 1 %}
+                      <div class="quantity">{{ product.metafields.reviews.rating_count }}</div>
+                    {% elsif forloop.index == 2 %}
+                      <div class="quantity">{{ product.metafields.reviews.rating.value }}</div>
+                    {% endif %}
+                    <h4>{{ item.title }}</h4>
+                    <div class="subtitle">{{ item.subtitle }}</div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Product Info",
+  "settings": [
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom",
+      "id": "padding-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top",
+      "id": "margin-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom",
+      "id": "margin-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing Settings"
+    },
+    {
+      "type": "range",
+      "label": "Padding top Mobile",
+      "id": "padding-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom Mobile",
+      "id": "padding-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top Mobile",
+      "id": "margin-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom Mobile",
+      "id": "margin-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "label": "Review text",
+      "id": "review_text",
+      "default": "5-Star Reviews"
+    },
+    {
+      "type": "text",
+      "label": "Review Subtext",
+      "id": "review_subtext",
+      "default": "Verified purchases"
+    },
+    {
+      "type": "text",
+      "label": "Rating text",
+      "id": "rating_text",
+      "default": "Average Rating"
+    },
+    {
+      "type": "text",
+      "label": "Rating Subtext",
+      "id": "rating_subtext",
+      "default": "Out of 5.0"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#222222"
+    },
+  ],
+  "presets": [
+    {
+      "name": "Product Info"
+    }
+  ]
+}
+{% endschema %}

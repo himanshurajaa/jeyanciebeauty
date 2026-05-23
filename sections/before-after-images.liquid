@@ -1,0 +1,976 @@
+{% comment %}
+---------------------------------------------------------
+Copyright © 2024 Ecomify Theme. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+---------------------------------------------------------
+{% endcomment %}
+
+{% liquid 
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+
+    assign bg_color = section.settings.bg_color
+
+    if section.settings.bg_gradient
+        assign bg_color = bg_color | append: ' bg-gradient'
+    endif
+
+    if section.settings.breakpoint_xs_scroll
+        assign row_xs = 'xs-scroll'
+    else
+        assign row_xs = section.settings.breakpoint_xs | prepend: 'row-cols-'
+    endif
+
+    assign row_sm = section.settings.breakpoint_sm | prepend: 'row-cols-sm-'
+    assign row_md = section.settings.breakpoint_md | prepend: 'row-cols-md-'
+    assign row_lg = section.settings.breakpoint_lg | prepend: 'row-cols-lg-'
+    assign row_xl = section.settings.breakpoint_xl | prepend: 'row-cols-xl-'
+    assign row_xxl = section.settings.breakpoint_xxl | prepend: 'row-cols-xxl-'
+
+    if customer
+        assign show_section = section.settings.access_members
+    else
+        assign show_section = section.settings.access_guests
+    endif
+
+    if bg_color == 'bg-dark' or bg_color contains 'dark'
+        assign text_color_class = 'text-light'
+        assign inverted = true
+    else
+        assign text_color_class = 'text-dark'
+        assign inverted = false
+    endif
+%}
+
+{% if show_section %}
+    <div class="before-after-images-section {{ bg_color }}" 
+         {% if section.settings.custom_bg_color != blank and section.settings.bg_color == '' %}
+             style="background-color: {{ section.settings.custom_bg_color }};"
+         {% endif %}>
+        <div class="
+            {% if section.settings.container_type == 'container' %}
+                container
+            {% else %}
+                container-fluid
+            {% endif %}
+            {{ pt }} {{ pb }} {{ mt }} {{ mb }}
+        ">
+            <!-- Section Header -->
+            {% if section.settings.main_title != blank or section.settings.subtitle != blank %}
+                <div class="text-center mb-5">
+                    {% if section.settings.main_title != blank %}
+                        <h2 class="
+                            {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} 
+                            {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }}
+                            {{ text_color_class }}
+                            {% if section.settings.title_center_mobile %}text-center{% endif %}
+                            {% if section.settings.title_center_mobile == false %}text-lg-start{% endif %}
+                            mb-3
+                        ">
+                            {{ section.settings.main_title }}
+                        </h2>
+                    {% endif %}
+                    
+                    {% if section.settings.subtitle != blank %}
+                        <p class="
+                            {{ section.settings.description_font_size_mobile | prepend: 'fs-' }} 
+                            {{ section.settings.description_font_size_desktop | prepend: 'fs-lg-' }}
+                            {{ text_color_class }}
+                            {% if section.settings.subtitle_center_mobile %}text-center{% endif %}
+                            {% if section.settings.subtitle_center_mobile == false %}text-lg-start{% endif %}
+                            mb-0
+                        ">
+                            {{ section.settings.subtitle }}
+                        </p>
+                    {% endif %}
+                </div>
+            {% endif %}
+
+            <!-- Before/After Images Grid -->
+            <div class="row g-4 {{ row_xs }} {{ row_sm }} {{ row_md }} {{ row_lg }} {{ row_xl }} {{ row_xxl }}">
+                {% for block in section.blocks %}
+                    <div class="col">
+                        <div class="before-after-card position-relative" data-before-after-id="{{ forloop.index }}">
+                            {% if block.settings.video_1 != blank or block.settings.video_2 != blank %}
+                                <!-- Video Content -->
+                                <div class="before-after-videos-wrapper position-relative {{ block.settings.img_border }}">
+                                    <div class="before-after-videos-container 
+                                        {% if block.settings.aspect_ratio == 'portrait' %}aspect-ratio-portrait{% endif %}
+                                        {% if block.settings.aspect_ratio == 'landscape' %}aspect-ratio-landscape{% endif %}
+                                        {% if block.settings.aspect_ratio == 'square' %}aspect-ratio-square{% endif %}
+                                    ">
+                                        {% if block.settings.video_1 != blank %}
+                                            <div class="before-after-video before-video active">
+                                                {{- block.settings.video_1 | video_tag: 
+                                                    class: 'w-100 h-100 rounded', 
+                                                    autoplay: block.settings.autoplay_before, 
+                                                    loop: block.settings.loop_before, 
+                                                    muted: block.settings.muted_before, 
+                                                    controls: block.settings.controls_before 
+                                                -}}
+                                            </div>
+                                        {% endif %}
+                                        {% if block.settings.video_2 != blank %}
+                                            <div class="before-after-video after-video">
+                                                {{- block.settings.video_2 | video_tag: 
+                                                    class: 'w-100 h-100 rounded', 
+                                                    autoplay: block.settings.autoplay_after, 
+                                                    loop: block.settings.loop_after, 
+                                                    muted: block.settings.muted_after, 
+                                                    controls: block.settings.controls_after 
+                                                -}}
+                                            </div>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                            {% else %}
+                                <div class="before-after-images-wrapper position-relative {{ block.settings.img_border }}">
+                                    {% if block.settings.before_image != blank and block.settings.after_image != blank %}
+                                        <div class="before-after-images-container 
+                                            {% if block.settings.aspect_ratio == 'portrait' %}aspect-ratio-portrait{% endif %}
+                                            {% if block.settings.aspect_ratio == 'landscape' %}aspect-ratio-landscape{% endif %}
+                                            {% if block.settings.aspect_ratio == 'square' %}aspect-ratio-square{% endif %}
+                                        ">
+                                            <div class="before-after-image before-image active">
+                                                <img src="{{ block.settings.before_image | img_url: '800x800' }}" 
+                                                     alt="{{ block.settings.before_image.alt | default: 'Before image' }}"
+                                                     loading="lazy">
+                                            </div>
+                                            <div class="before-after-image after-image">
+                                                <img src="{{ block.settings.after_image | img_url: '800x800' }}" 
+                                                     alt="{{ block.settings.after_image.alt | default: 'After image' }}"
+                                                     loading="lazy">
+                                            </div>
+                                        </div>
+                                    {% endif %}
+                                </div>
+                            {% endif %}
+
+                            <!-- Duration Badge -->
+                            {% if block.settings.duration != blank %}
+                                <div class="duration-badge position-absolute top-0 start-0 m-3">
+                                    <span class="badge bg-dark text-light pill rounded ">
+                                        {{ block.settings.duration }}
+                                    </span>
+                                </div>
+                            {% endif %}
+
+                            <!-- Before After Title -->
+                            {% if block.settings.before_after_title != blank %}
+                                {% assign title_position_class = '' %}
+                                {% if block.settings.overlay_title_position == 'top' %}
+                                    {% assign title_position_class = 'overlay-title-top' %}
+                                {% elsif block.settings.overlay_title_position == 'bottom' %}
+                                    {% assign title_position_class = 'overlay-title-bottom' %}
+                                {% else %}
+                                    {% assign title_position_class = 'overlay-title-middle' %}
+                                {% endif %}
+                                
+                                <div class="before-after-overlay-title position-absolute {{ title_position_class }}">
+                                    <div class="d-flex justify-content-center">
+                                        <h3 class="text-white h5 mb-0 bg-primary bg-opacity-75 px-3 py-2 rounded">{{ block.settings.before_after_title }}</h3>
+                                    </div>
+                                </div>
+                            {% endif %}
+
+
+                                         <!-- Before/After Toggle Pills -->
+                            <div class="before-after-toggles position-absolute bottom-0 start-0 end-0 p-3 rounded">
+                                <div class="before-after-pills d-flex pill bg-white overflow-hidden rounded">
+                                    <button class="before-pill flex-fill text-center py-2 px-3 border-0 active rounded" data-toggle="before">
+                                        {{ block.settings.before_text | default: 'Before' }}
+                                    </button>
+                                    <button class="after-pill flex-fill text-center py-2 px-3 border-0 rounded" data-toggle="after">
+                                        {{ block.settings.after_text | default: 'After' }}
+                                    </button>
+                                    <div class="pill-indicator"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+          
+
+            <!-- Bottom Section -->
+            {% if section.settings.bottom_title != blank %}
+                <div class="text-center mt-5">
+                    <h2 class="
+                        {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} 
+                        {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }}
+                        {{ text_color_class }}
+                        {% if section.settings.bottom_title_center_mobile %}text-center{% endif %}
+                        {% if section.settings.bottom_title_center_mobile == false %}text-lg-start{% endif %}
+                    ">
+                        {{ section.settings.bottom_title }}
+                    </h2>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- XS Scroll CSS -->
+    {% if section.settings.breakpoint_xs_scroll %}
+        <style>
+            @media (max-width: 575.98px) {
+                .before-after-images-section .xs-scroll {
+                    display: flex !important;
+                    overflow-x: auto;
+                    overflow-y: hidden;
+                    scroll-snap-type: x mandatory;
+                    -webkit-overflow-scrolling: touch;
+                    scrollbar-width: none;
+                    -ms-overflow-style: none;
+                    gap: 1rem;
+                    flex-wrap: nowrap !important;
+                    width: 100%;
+                    padding-bottom: 10px;
+                    margin-bottom: -10px;
+                }
+                
+                .before-after-images-section .xs-scroll::-webkit-scrollbar {
+                    display: none;
+                }
+                
+                .before-after-images-section .xs-scroll > .col {
+                    flex: 0 0 auto !important;
+                    width: 85% !important;
+                    scroll-snap-align: center;
+                    max-width: none !important;
+                    margin-right: 0 !important;
+                }
+                
+                .before-after-images-section .xs-scroll > .col:last-child {
+                    margin-right: 1rem !important;
+                }
+                
+                /* Override all Bootstrap column classes */
+                .before-after-images-section .xs-scroll[class*="row-cols-"] > .col {
+                    width: 85% !important;
+                    flex: 0 0 auto !important;
+                    max-width: none !important;
+                }
+                
+                /* Ensure proper mobile behavior */
+                .before-after-images-section .xs-scroll {
+                    -webkit-overflow-scrolling: touch;
+                    scroll-behavior: smooth;
+                }
+                
+                /* Fix for containers */
+                .before-after-images-section .container,
+                .before-after-images-section .container-fluid {
+                    overflow: visible;
+                }
+            }
+        </style>
+    {% endif %}
+
+    <!-- Section CSS -->
+    <style>
+        .before-after-images-section .before-after-card {
+            overflow: hidden;
+        }
+
+        .before-after-images-section .before-after-images-wrapper {
+            position: relative;
+            background: var(--bs-gray-100);
+            overflow: hidden;
+        }
+
+        .before-after-images-section .before-after-images-wrapper.rounded {
+            border-radius: var(--bs-border-radius) !important;
+        }
+
+        .before-after-images-section .before-after-images-wrapper.img-thumbnail {
+            border: var(--bs-border-width) solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius);
+            padding: var(--bs-border-width);
+        }
+
+        .before-after-images-section .before-after-images-container,
+        .before-after-images-section .before-after-videos-container {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .before-after-images-section .aspect-ratio-square {
+            aspect-ratio: 1 / 1;
+        }
+
+        .before-after-images-section .aspect-ratio-landscape {
+            aspect-ratio: 16 / 9;
+        }
+
+        .before-after-images-section .aspect-ratio-portrait {
+            aspect-ratio: 3 / 4;
+        }
+
+        .before-after-images-section .before-after-image,
+        .before-after-images-section .before-after-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .before-after-images-section .before-after-image.active,
+        .before-after-images-section .before-after-video.active {
+            opacity: 1;
+        }
+
+        .before-after-images-section .before-after-image:first-child,
+        .before-after-images-section .before-after-video:first-child {
+            position: relative;
+        }
+
+        .before-after-images-section .before-after-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .before-after-images-section .before-after-video video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .before-after-images-section .before-after-videos-wrapper {
+            position: relative;
+            background: var(--bs-gray-100);
+            overflow: hidden;
+        }
+
+        .before-after-images-section .before-after-videos-wrapper.rounded {
+            border-radius: var(--bs-border-radius) !important;
+        }
+
+        .before-after-images-section .before-after-videos-wrapper.img-thumbnail {
+            border: var(--bs-border-width) solid var(--bs-border-color);
+            border-radius: var(--bs-border-radius);
+            padding: var(--bs-border-width);
+        }
+
+        .before-after-images-section .duration-badge {
+            z-index: 10;
+        }
+
+        .before-after-images-section .before-after-overlay-title {
+            z-index: 15;
+            pointer-events: none;
+        }
+        
+        .before-after-images-section .before-after-overlay-title h3 {
+            pointer-events: auto;
+            white-space: nowrap;
+            text-align: center;
+        }
+
+        /* Top positioning */
+        .before-after-images-section .overlay-title-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        /* Middle positioning */
+        .before-after-images-section .overlay-title-middle {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        /* Bottom positioning - above the toggle pills */
+        .before-after-images-section .overlay-title-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem 1rem 5rem 1rem; /* Extra bottom padding to avoid toggle pills */
+            text-align: center;
+        }
+        
+        @media (max-width: 767.98px) {
+            .before-after-images-section .before-after-overlay-title h3 {
+                font-size: 0.9rem;
+                padding: 0.5rem 1rem;
+            }
+            
+            /* Adjust bottom spacing on mobile */
+            .before-after-images-section .overlay-title-bottom {
+                padding: 1rem 1rem 4rem 1rem;
+            }
+        }
+
+        .before-after-images-section .before-after-toggles {
+            z-index: 9;
+        }
+
+        .before-after-images-section .before-after-pills {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .before-after-images-section .before-after-pills button {
+            position: relative;
+            z-index: 2;
+            background: transparent;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            border-radius: 20px;
+        }
+
+        .before-after-images-section .before-after-pills button.active {
+            color: #000;
+        }
+
+        .before-after-images-section .pill-indicator {
+            position: absolute;
+            top: 4px;
+            left: 4px;
+            bottom: 4px;
+            width: calc(50% - 4px);
+            background: white;
+            border-radius: 20px;
+            transition: transform 0.3s ease;
+            z-index: 1;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .before-after-images-section .before-after-pills[data-active="after"] .pill-indicator {
+            transform: translateX(calc(100% + 4px));
+        }
+
+        .before-after-images-section .video-wrapper {
+            background: var(--bs-gray-100);
+        }
+
+        @media (min-width: 768px) {
+            .before-after-images-section .before-after-toggles {
+                padding: 2rem;
+            }
+        }
+    </style>
+
+    <!-- JavaScript for Before/After Toggle and Theme Editor -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeBeforeAfterSection();
+        });
+
+        // Reinitialize when theme editor changes
+        document.addEventListener('shopify:section:load', function(event) {
+            if (event.target.querySelector('.before-after-images-section')) {
+                initializeBeforeAfterSection();
+            }
+        });
+
+        function initializeBeforeAfterSection() {
+            // Handle before/after toggle clicks
+            const beforeAfterCards = document.querySelectorAll('.before-after-card');
+            
+            beforeAfterCards.forEach(function(card) {
+                const beforeBtn = card.querySelector('[data-toggle="before"]');
+                const afterBtn = card.querySelector('[data-toggle="after"]');
+                const beforeElement = card.querySelector('.before-image, .before-video');
+                const afterElement = card.querySelector('.after-image, .after-video');
+                const pillsContainer = card.querySelector('.before-after-pills');
+                
+                if (beforeBtn && afterBtn && beforeElement && afterElement && pillsContainer) {
+                    beforeBtn.addEventListener('click', function() {
+                        // Show before element
+                        beforeElement.classList.add('active');
+                        afterElement.classList.remove('active');
+                        
+                        // Update button states
+                        beforeBtn.classList.add('active');
+                        afterBtn.classList.remove('active');
+                        
+                        // Update pill indicator
+                        pillsContainer.setAttribute('data-active', 'before');
+                    });
+                    
+                    afterBtn.addEventListener('click', function() {
+                        // Show after element
+                        beforeElement.classList.remove('active');
+                        afterElement.classList.add('active');
+                        
+                        // Update button states
+                        afterBtn.classList.add('active');
+                        beforeBtn.classList.remove('active');
+                        
+                        // Update pill indicator
+                        pillsContainer.setAttribute('data-active', 'after');
+                    });
+                }
+            });
+        }
+    </script>
+{% endif %}
+
+{% schema %}
+{
+    "name": "Before/After Images",
+    "settings": [
+        {
+            "type": "header",
+            "content": "Section Settings"
+        },
+        {
+            "type": "text",
+            "id": "main_title",
+            "label": "Main title",
+            "default": "Visible results in weeks"
+        },
+        {
+            "type": "text",
+            "id": "subtitle", 
+            "label": "Subtitle",
+            "default": "subtitle"
+        },
+        {
+            "type": "text",
+            "id": "bottom_title",
+            "label": "Bottom title",
+            "default": "Results from our community"
+        },
+        {
+            "type": "header",
+            "content": "Font Sizes"
+        },
+        {
+            "type": "range",
+            "id": "title_font_size_mobile",
+            "label": "Title font-size | mobile",
+            "min": 1,
+            "max": 12,
+            "default": 6
+        },
+        {
+            "type": "range",
+            "id": "title_font_size_desktop",
+            "label": "Title font-size | desktop",
+            "min": 1,
+            "max": 12,
+            "default": 8
+        },
+        {
+            "type": "range",
+            "id": "description_font_size_mobile",
+            "label": "Description font-size | mobile",
+            "min": 1,
+            "max": 12,
+            "default": 2
+        },
+        {
+            "type": "range",
+            "id": "description_font_size_desktop",
+            "label": "Description font-size | desktop",
+            "min": 1,
+            "max": 12,
+            "default": 2
+        },
+        {
+            "type": "header",
+            "content": "Text Alignment"
+        },
+        {
+            "type": "checkbox",
+            "id": "title_center_mobile",
+            "label": "Center title on mobile",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "subtitle_center_mobile",
+            "label": "Center subtitle on mobile",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "bottom_title_center_mobile",
+            "label": "Center bottom title on mobile",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Layout Settings"
+        },
+        {
+            "type": "select",
+            "id": "container_type",
+            "label": "Container type",
+            "default": "container",
+            "options": [
+                { "value": "container", "label": "Container" },
+                { "value": "container-fluid", "label": "Full width" }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Breakpoints",
+            "info": "Adjust items per row based on screen resolution"
+        },
+        {
+            "type": "checkbox",
+            "id": "breakpoint_xs_scroll",
+            "label": "Scroll on mobile",
+            "default": false,
+            "info": "Note: If enabled, the setting below \"Items per row / xs\" will not apply."
+        },
+        {
+            "type": "range",
+            "id": "breakpoint_xs",
+            "label": "Items per row / xs",
+            "info": "Screen width: less than 576px",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "default": 1
+        },
+        {
+            "type": "range",
+            "id": "breakpoint_sm",
+            "label": "Items per row / sm",
+            "info": "Screen width: ≥576px",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "default": 1
+        },
+        {
+            "type": "range",
+            "id": "breakpoint_md",
+            "label": "Items per row / md",
+            "info": "Screen width: ≥768px",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "default": 2
+        },
+        {
+            "type": "range",
+            "id": "breakpoint_lg",
+            "label": "Items per row / lg",
+            "info": "Screen width: ≥992px",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 2
+        },
+        {
+            "type": "range",
+            "id": "breakpoint_xl",
+            "label": "Items per row / xl",
+            "info": "Screen width: ≥1200px",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 4
+        },
+        {
+            "type": "range",
+            "id": "breakpoint_xxl",
+            "label": "Items per row / xxl",
+            "info": "Screen width: ≥1400px",
+            "min": 1,
+            "max": 8,
+            "step": 1,
+            "default": 4
+        },
+        {
+            "type": "header",
+            "content": "Background"
+        },
+        {
+            "type": "select",
+            "id": "bg_color",
+            "label": "Background color",
+            "default": "",
+            "options": [
+                { "value": "", "label": "Default" },
+                { "value": "bg-primary", "label": "Primary" },
+                { "value": "bg-secondary", "label": "Secondary" },
+                { "value": "bg-success", "label": "Success" },
+                { "value": "bg-danger", "label": "Danger" },
+                { "value": "bg-warning", "label": "Warning" },
+                { "value": "bg-info", "label": "Info" },
+                { "value": "bg-light", "label": "Light" },
+                { "value": "bg-dark", "label": "Dark" },
+                { "value": "bg-white", "label": "White" },
+                { "value": "bg-transparent", "label": "Transparent" }
+            ]
+        },
+        {
+            "type": "color",
+            "id": "custom_bg_color",
+            "label": "Custom background color",
+            "default": "#ffffff"
+        },
+        {
+            "type": "checkbox",
+            "id": "bg_gradient",
+            "label": "Background gradient",
+            "default": false
+        },
+        {
+            "type": "header",
+            "content": "Spacing"
+        },
+        {
+            "type": "range",
+            "id": "pt",
+            "label": "Padding top",
+            "min": 0,
+            "max": 20,
+            "default": 5
+        },
+        {
+            "type": "range",
+            "id": "pb",
+            "label": "Padding bottom",
+            "min": 0,
+            "max": 20,
+            "default": 5
+        },
+        {
+            "type": "range",
+            "id": "mt",
+            "label": "Margin top",
+            "min": 0,
+            "max": 20,
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "mb",
+            "label": "Margin bottom",
+            "min": 0,
+            "max": 20,
+            "default": 0
+        },
+        {
+            "type": "header",
+            "content": "Access Settings"
+        },
+        {
+            "type": "checkbox",
+            "id": "access_members",
+            "label": "Show for members",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "access_guests",
+            "label": "Show for guests",
+            "default": true
+        }
+    ],
+    "blocks": [
+        {
+            "type": "before_after_item",
+            "name": "Before/After Item",
+            "settings": [
+                {
+                    "type": "header",
+                    "content": "Images"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "before_image",
+                    "label": "Before image"
+                },
+                {
+                    "type": "image_picker",
+                    "id": "after_image",
+                    "label": "After image"
+                },
+                {
+                    "type": "select",
+                    "id": "aspect_ratio",
+                    "label": "Image aspect ratio",
+                    "default": "auto",
+                    "options": [
+                        { "value": "auto", "label": "Auto (Original)" },
+                        { "value": "square", "label": "Square (1:1)" },
+                        { "value": "landscape", "label": "Landscape (16:9)" },
+                        { "value": "portrait", "label": "Portrait (3:4)" }
+                    ]
+                },
+                {
+                    "type": "select",
+                    "id": "img_border",
+                    "label": "Image border",
+                    "default": "rounded",
+                    "options": [
+                        { "value": "", "label": "Square" },
+                        { "value": "rounded", "label": "Rounded" },
+                        { "value": "img-thumbnail", "label": "Thumbnail" }
+                    ]
+                },
+                {
+                    "type": "header",
+                    "content": "Video Settings"
+                },
+                {
+                    "type": "video",
+                    "id": "video_1",
+                    "label": "Before Video"
+                },
+                {
+                    "type": "video",
+                    "id": "video_2",
+                    "label": "After Video"
+                },
+                {
+                    "type": "header",
+                    "content": "Before Video Controls"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "autoplay_before",
+                    "label": "Before Video Autoplay",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "loop_before",
+                    "label": "Before Video Loop",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "muted_before",
+                    "label": "Before Video Muted",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "controls_before",
+                    "label": "Before Video Controls",
+                    "default": true
+                },
+                {
+                    "type": "header",
+                    "content": "After Video Controls"
+                },
+                {
+                    "type": "checkbox",
+                    "id": "autoplay_after",
+                    "label": "After Video Autoplay",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "loop_after",
+                    "label": "After Video Loop",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "muted_after",
+                    "label": "After Video Muted",
+                    "default": true
+                },
+                {
+                    "type": "checkbox",
+                    "id": "controls_after",
+                    "label": "After Video Controls",
+                    "default": true
+                },
+                {
+                    "type": "header",
+                    "content": "Content"
+                },
+                {
+                    "type": "text",
+                    "id": "duration",
+                    "label": "Duration badge",
+                    "default": "4 weeks",
+                    "placeholder": "e.g., 4 weeks, 2 months"
+                },
+                {
+                    "type": "text",
+                    "id": "before_after_title",
+                    "label": "Overlay title",
+                    "default": "before_after_title",
+                    "placeholder": "e.g., Hair transformation, Skin care results"
+                },
+                {
+                    "type": "select",
+                    "id": "overlay_title_position",
+                    "label": "Overlay title position",
+                    "default": "middle",
+                    "options": [
+                        { "value": "top", "label": "Top" },
+                        { "value": "middle", "label": "Middle" },
+                        { "value": "bottom", "label": "Bottom (above toggles)" }
+                    ]
+                },
+                {
+                    "type": "text",
+                    "id": "before_text",
+                    "label": "Before button text",
+                    "default": "Before"
+                },
+                {
+                    "type": "text",
+                    "id": "after_text",
+                    "label": "After button text",
+                    "default": "After"
+                }
+            ]
+        }
+    ],
+    "presets": [
+        {
+            "name": "Before/After Images",
+            "blocks": [
+                {
+                    "type": "before_after_item",
+                    "settings": {
+                        "duration": "4 weeks",
+                        "before_after_title": "before_after_title"
+                    }
+                },
+                {
+                    "type": "before_after_item",
+                    "settings": {
+                        "duration": "4 weeks",
+                        "before_after_title": "before_after_title"
+                    }
+                },
+                {
+                    "type": "before_after_item",
+                    "settings": {
+                        "duration": "2 weeks",
+                        "before_after_title": "before_after_title"
+                    }
+                },
+                {
+                    "type": "before_after_item",
+                    "settings": {
+                        "duration": "6 weeks",
+                        "before_after_title": "before_after_title"
+                    }
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}

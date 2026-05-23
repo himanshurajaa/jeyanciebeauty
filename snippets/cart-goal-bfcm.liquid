@@ -1,0 +1,63 @@
+{% if settings.enable_cart_goal_bfcm %}
+    {% liquid
+        # Create array of active tiers
+        assign active_tiers = ''
+        assign max_goal = 0
+        
+        # Check each tier and add to active_tiers if amount and discount are set
+        for i in (1..4)
+            assign amount_setting = 'tier' | append: i | append: '_amount'
+            assign discount_setting = 'tier' | append: i | append: '_discount'
+            
+            if settings[amount_setting] != blank and settings[discount_setting] != blank
+                assign tier = amount_setting | append: ':' | append: settings[amount_setting] | append: ',' | append: discount_setting | append: ':' | append: settings[discount_setting]
+                assign active_tiers = active_tiers | append: tier | append: '|'
+                
+                # Track highest amount for max_goal
+                if settings[amount_setting] > max_goal
+                    assign max_goal = settings[amount_setting]
+                endif
+            endif
+        endfor
+        
+        # Convert to array
+        assign active_tiers = active_tiers | split: '|'
+    %}
+    
+    <div class="promo-progress cart-goal-bfcm mx-n5 mt-n5 mb-3 text-white">
+        {% unless show_title == false %}
+            <div class="bg-dark px-5 py-3">
+                <h2 class="title h6 mb-0 text-uppercase text-center small">
+                    {{ settings.cart_goal_bfcm_title }}
+                </h2>
+            </div>
+        {% endunless %}
+        <div class="bg-primary pt-2 pb-3 px-5">
+            <div class="progress-wrapper mx-auto" style="max-width: 460px" aria-hidden="true">
+                <p class="progress-text mb-2 text-center" data-cart-progress-text> 
+                    Calculating...
+                </p>
+                <div class="position-relative">
+                    <div class="progress my-4 rounded">
+                       <div 
+                  class="tier-progress-bar progress-bar progress-bar-striped progress-bar-animated rounded" 
+                 role="progressbar" 
+                data-cart-goal-progress-bar
+               aria-valuenow="{{ cart.total_price }}"  
+                            aria-valuemin="0" 
+                            aria-valuemax="{{ max_goal | times: 100 }}"
+                            style="width: 0">
+                        </div>
+                    </div>
+                    <ul class="progress-tiers">
+                        {% for tier in active_tiers %}
+                            {% assign tier_data = tier | split: ',' %}
+                            {% assign discount = tier_data[1] | split: ':' | last %}
+                            <li data-tier="{{ forloop.index }}">{{ discount }}%<br>OFF</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}

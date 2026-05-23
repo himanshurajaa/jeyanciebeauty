@@ -1,0 +1,12 @@
+<div class="product-progress-block" style="margin-top: {{ block.settings.mt }}px; margin-bottom: {{ block.settings.mb }}px;">
+    <div class="progress-circle-wrapper">
+      <div class="product-progress-circle" 
+           style="--progress-border-color: {{ block.settings.progress_border_color }}; --circle-size: {{ block.settings.progress_circle_size }}px; --border-thickness: {{ block.settings.progress_circle_border_thickness }}px;" 
+           data-percentage="{{ block.settings.percentage }}">
+        <div class="progress-value">0%</div>
+      </div>
+      <p class="progress-circle-text">
+        {{ block.settings.description }}
+      </p>
+    </div>
+  </div>

@@ -1,0 +1,584 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+  assign pt = section.settings.pt | prepend: 'pt-'
+  assign pb = section.settings.pb | prepend: 'pb-'
+  assign mt = section.settings.mt | prepend: 'mt-'
+  assign mb = section.settings.mb | prepend: 'mb-'
+
+  assign bg_color = section.settings.bg_color
+
+  if section.settings.bg_gradient
+    assign bg_color = bg_color | append: ' bg-gradient'
+  endif
+
+  if customer
+    assign show_section = section.settings.access_members
+  else
+    assign show_section = section.settings.access_guests
+  endif
+%}
+
+{% unless section.settings.bg_image_desktop == blank %}
+  <style>
+    @media (min-width: 768px) {
+      #image-with-icons-benefits-{{ section.id }} {
+        background-image: url({{ section.settings.bg_image_desktop | img_url: '1600x' }});
+        background-size: cover;
+        background-attachment: fixed;
+      }
+    }
+  </style>
+{% endunless %}
+
+{% unless section.settings.bg_image_mobile == blank %}
+  <style>
+    @media (max-width: 767px) {
+      #image-with-icons-benefits-{{ section.id }} {
+        background-image: url({{ section.settings.bg_image_mobile | img_url: '800x' }});
+        background-size: cover;
+        background-attachment: scroll;
+      }
+    }
+  </style>
+{% endunless %}
+
+<section
+  id="image-with-icons-benefits-{{ section.id }}"
+  class="{{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ bg_color }} position-relative"
+>
+  <div class="container">
+    {% if section.settings.center_image %}
+      <div
+        class="position-absolute top-50 start-50 translate-middle z-1 d-none d-lg-block"
+        style="width: {{ section.settings.center_image_width }}px; height: {{ section.settings.center_image_height }}px;"
+      >
+        {% assign center_image = section.settings.center_image %}
+        {% if center_image.content_type contains 'svg' %}
+          <div class="d-inline-block position-relative w-100 pb-100 overflow-hidden">
+            {{
+              center_image
+              | file_img_url: 'master'
+              | img_tag: section.settings.center_image_alt, 'position-absolute top-0 start-0 w-100 h-100'
+            }}
+          </div>
+        {% else %}
+          <img
+            src="{{ center_image | img_url: '400x' }}"
+            alt="{{ section.settings.center_image_alt }}"
+            width="{{ section.settings.center_image_width }}"
+            height="{{ section.settings.center_image_height }}"
+            class="img-fluid {{ section.settings.center_img_border }}"
+            loading="lazy"
+          >
+        {% endif %}
+      </div>
+      <div
+        class="position-absolute top-0 start-50 translate-middle z-1 d-lg-none"
+        style="width: calc({{ section.settings.center_image_width }}px * 0.75); height: calc({{ section.settings.center_image_height }}px * 0.75);"
+      >
+        {% assign center_image = section.settings.center_image %}
+        {% if center_image.content_type contains 'svg' %}
+          <div class="d-inline-block position-relative w-100 pb-100 overflow-hidden">
+            {{
+              center_image
+              | file_img_url: 'master'
+              | img_tag: section.settings.center_image_alt, 'position-absolute top-0 start-0 w-100 h-100'
+            }}
+          </div>
+        {% else %}
+          <img
+            src="{{ center_image | img_url: '400x' }}"
+            alt="{{ section.settings.center_image_alt }}"
+            width="{{ section.settings.center_image_width }}"
+            height="{{ section.settings.center_image_height }}"
+            class="img-fluid {{ section.settings.center_img_border }}"
+            loading="lazy"
+          >
+        {% endif %}
+      </div>
+    {% endif %}
+    <div class="row align-items-center {{ section.settings.media_align }}">
+      <div class="col-12">
+        <h2 class="{{ section.settings.main_title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.main_title_font_size_desktop | prepend: 'fs-lg-' }} mb-3 text-md-start text-center">
+          {{ section.settings.main_title }}
+        </h2>
+      </div>
+
+      <div class="col-12 col-md-6 order-1 order-md-1">
+        <div>
+          {% if section.settings.video_mobile or section.settings.video_desktop %}
+            <div class="ratio {{ section.settings.video_ratio }}">
+              <div class="d-lg-none">
+                <video
+                  class="carousel-item-video lazy-video rounded"
+                  {% if section.settings.video_autoplay %}
+                    autoplay
+                  {% endif %}
+                  {% if section.settings.video_loop %}
+                    loop
+                  {% endif %}
+                  playsinline
+                  preload="metadata"
+                  {% if section.settings.video_muted %}
+                    muted
+                  {% endif %}
+                  controls
+                  aria-label="{{ section.settings.video_mobile.alt }}"
+                  poster="{{ section.settings.video_mobile.preview_image | image_url: width: 960 }}"
+                  style="height: {% if section.settings.video_mobile_height > 0 %}{{ section.settings.video_mobile_height }}px;{% else %}auto;{% endif %}; opacity: {{ section.settings.video_mobile_opacity }};"
+                >
+                  {% for source in section.settings.video_mobile.sources %}
+                    <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {% endfor %}
+                  {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+                  <img
+                    src="{{ section.settings.video_mobile.preview_image | image_url: width: 960 }}"
+                    width="960"
+                    height="{{ 960 | divided_by: section.settings.video_mobile.preview_image.aspect_ratio | round }}"
+                    alt="{{ section.settings.video_mobile.preview_image.alt }}"
+                    loading="{% if section.settings.lazyload %}lazy{% else %}eager{% endif %}"
+                    fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}"
+                  >
+                  {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
+                </video>
+              </div>
+              <div class="d-none d-lg-block">
+                <video
+                  class="carousel-item-video lazy-video rounded"
+                  {% if section.settings.video_autoplay %}
+                    autoplay
+                  {% endif %}
+                  {% if section.settings.video_loop %}
+                    loop
+                  {% endif %}
+                  playsinline
+                  preload="metadata"
+                  {% if section.settings.video_muted %}
+                    muted
+                  {% endif %}
+                  controls
+                  aria-label="{{ section.settings.video_desktop.alt }}"
+                  poster="{{ section.settings.video_desktop.preview_image | image_url: width: 1920 }}"
+                  style="height: {% if section.settings.video_desktop_height > 0 %}{{ section.settings.video_desktop_height }}px;{% else %}auto;{% endif %}; opacity: {{ section.settings.video_desktop_opacity }};"
+                  fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}"
+                >
+                  {% for source in section.settings.video_desktop.sources %}
+                    <source data-src="{{ source.url }}" type="{{ source.mime_type }}">
+                  {% endfor %}
+                  {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+                  <img
+                    src="{{ section.settings.video_desktop.preview_image | image_url: width: 1920 }}"
+                    width="1920"
+                    height="{{ 1920 | divided_by: section.settings.video_desktop.preview_image.aspect_ratio | round }}"
+                    alt="{{ section.settings.video_desktop.preview_image.alt }}"
+                    loading="{% if section.settings.lazyload %}lazy{% else %}eager{% endif %}"
+                  >
+                  {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
+                </video>
+              </div>
+            </div>
+          {% else %}
+            <img
+              class="d-none d-lg-block img-fluid {{ section.settings.img_border }}"
+              src="{{ section.settings.image_desktop | img_url: 'master' }}"
+              alt="{{ section.settings.image_alt }}"
+            >
+            <img
+              class="d-lg-none img-fluid {{ section.settings.img_border }}"
+              src="{{ section.settings.image_mobile | img_url: 'master' }}"
+              alt="{{ section.settings.image_alt }}"
+            >
+          {% endif %}
+        </div>
+      </div>
+      <div class="col-12 col-md-6 order-2 order-md-2">
+        <div class="text-{{ section.settings.text_align_mobile }}">
+          <p
+            class="{{ section.settings.subtitle_font_size_mobile | prepend: 'fs-' }} {{ section.settings.subtitle_font_size_desktop | prepend: 'fs-lg-' }} mt-3 mt-md-0"
+            style="color: {{ section.settings.subtitle_color }}"
+          >
+            {{ section.settings.title }}
+          </p>
+          <div class="row mt-4 text-center justify-content-center">
+            {% assign block_count = section.blocks.size %}
+            {% for block in section.blocks %}
+              <div class="col-6 col-md-3 d-flex flex-column align-items-center gap-2 {% if block_count == 3 %} mx-auto {% endif %}">
+                <img
+                  src="{{ block.settings.icon | img_url: 'master' }}"
+                  alt="{{ block.settings.icon_alt }}"
+                  class="img-fluid rounded"
+                  style="width: 50px; height: 50px;"
+                >
+                <p
+                  class="{{ block.settings.icon_text_size_mobile | prepend: 'fs-' }} {{ block.settings.icon_text_size_desktop | prepend: 'fs-lg-' }}"
+                  style="color: {{ block.settings.icon_text_color }}"
+                >
+                  {{ block.settings.icon_text }}
+                </p>
+              </div>
+            {% endfor %}
+          </div>
+          {% if section.settings.button_text != blank %}
+            <a
+              href="{{ section.settings.button_url }}"
+              class="btn btn-primary mt-4"
+            >
+              <span>{{ section.settings.button_text }}</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Image with Icons Benefits",
+  "settings": [
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "bg-white text-body",
+      "options": [
+        { "group": "Light", "value": "bg-white text-body", "label": "White" },
+        { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+        { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+        { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+        { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" },
+        { "group": "Dark", "value": "bg-brand-gradient text-white", "label": "Brand gradient" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Background image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background image (Mobile)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Feature Image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Feature Image (Mobile)"
+    },
+    {
+      "type": "select",
+      "id": "img_border",
+      "label": "Image border",
+      "default": "",
+      "options": [
+        { "value": "", "label": "Square" },
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "img-thumbnail", "label": "Thumbnail" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Center Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "center_image",
+      "label": "Center Image"
+    },
+    {
+      "type": "text",
+      "id": "center_image_alt",
+      "label": "Center Image Alt Text"
+    },
+    {
+      "type": "select",
+      "id": "center_img_border",
+      "label": "Center Image border",
+      "default": "",
+      "options": [
+        { "value": "", "label": "Square" },
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "img-thumbnail", "label": "Thumbnail" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Center Image Size"
+    },
+    {
+      "type": "range",
+      "id": "center_image_width",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Width",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "center_image_height",
+      "min": 40,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "label": "Height",
+      "default": 120
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Feature Image Alt Text"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Subtitle",
+      "default": "Take your e-commerce game to the next level with Ecomify™ - where convenience and innovation come together."
+    },
+    {
+      "type": "color",
+      "id": "subtitle_color",
+      "label": "Subtitle color",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_mobile",
+      "label": "Subtitle font-size | mobile",
+      "min": 1,
+      "max": 12,
+      "default": 3
+    },
+    {
+      "type": "range",
+      "id": "subtitle_font_size_desktop",
+      "label": "Subtitle font-size | desktop",
+      "min": 1,
+      "max": 12,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "text_align_mobile",
+      "label": "Text alignment on mobile",
+      "default": "center",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "center", "label": "Center" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Learn More"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "select",
+      "id": "media_align",
+      "label": "Media alignment",
+      "info": "Note: On mobile, Media will always be on top and text on the bottom",
+      "default": "flex-md-row",
+      "options": [
+        { "value": "flex-md-row", "label": "Left" },
+        { "value": "flex-md-row-reverse", "label": "Right" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing",
+      "info": "Based on Bootstrap spacing utility classes [Learn more](https://getbootstrap.com/docs/5.0/utilities/spacing/)"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Padding top",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mt",
+      "label": "Margin top",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "checkbox",
+      "id": "lazyload",
+      "label": "Lazy load",
+      "default": false
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Video Mobile"
+    },
+    {
+      "type": "video",
+      "id": "video_desktop",
+      "label": "Video Desktop"
+    },
+    {
+      "type": "checkbox",
+      "id": "video_autoplay",
+      "label": "Autoplay",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_loop",
+      "label": "Loop",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_muted",
+      "label": "Muted",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "video_controls",
+      "label": "Controls",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "video_ratio",
+      "label": "Video ratio",
+      "default": "ratio-16x9",
+      "options": [
+        { "value": "ratio-1x1", "label": "1x1" },
+        { "value": "ratio-4x3", "label": "4x3" },
+        { "value": "ratio-16x9", "label": "16x9" },
+        { "value": "ratio-21x9", "label": "21x9" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "video_border",
+      "label": "Video border",
+      "default": "",
+      "options": [
+        { "value": "", "label": "Square" },
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "img-thumbnail", "label": "Thumbnail" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Access"
+    },
+    {
+      "type": "checkbox",
+      "id": "access_guests",
+      "label": "Guests",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "access_members",
+      "label": "Members",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "icon",
+      "name": "Icon",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "icon",
+          "label": "Icon Image"
+        },
+        {
+          "type": "text",
+          "id": "icon_alt",
+          "label": "Icon Alt Text"
+        },
+        {
+          "type": "text",
+          "id": "icon_text",
+          "label": "Icon Text",
+          "default": "100% Premium"
+        },
+        {
+          "type": "color",
+          "id": "icon_text_color",
+          "label": "Icon text color",
+          "default": "#000000"
+        },
+        {
+          "type": "range",
+          "id": "icon_text_size_mobile",
+          "label": "Icon Text font-size | mobile",
+          "min": 1,
+          "max": 12,
+          "default": 1
+        },
+        {
+          "type": "range",
+          "id": "icon_text_size_desktop",
+          "label": "Icon Text font-size | desktop",
+          "min": 1,
+          "max": 12,
+          "default": 1
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image with Icons Benefits",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}

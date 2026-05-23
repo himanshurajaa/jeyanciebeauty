@@ -1,0 +1,58 @@
+# jeyanciebeauty.com - Optimized robots.txt for Shopify beauty store
+
+# Allow major search engine bots
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Slurp
+User-agent: DuckDuckBot
+User-agent: Yandex
+Allow: /
+
+# Social media bots for previews
+User-agent: facebookexternalhit
+User-agent: Facebot
+User-agent: Twitterbot
+User-agent: LinkedInBot
+User-agent: Pinterest
+User-agent: Instagram
+Allow: /
+
+# Block non-SEO and sensitive pages
+User-agent: *
+Disallow: /cart
+Disallow: /checkout
+Disallow: /checkouts/
+Disallow: /orders
+Disallow: /carts
+Disallow: /account
+Disallow: /*/policies/
+Disallow: /preview_theme_id
+Disallow: /preview_script_id
+Disallow: /.well-known/shopify/monorail
+Disallow: /cdn/wpm/*.js
+Disallow: /apple-app-site-association
+
+# Allow collections, products, blogs, pages
+Allow: /collections
+Allow: /collections/
+Allow: /products
+Allow: /products/
+Allow: /blogs
+Allow: /blogs/
+Allow: /pages
+Allow: /pages/
+
+# Optional: block internal search if low value
+Disallow: /search
+
+# Sitemap
+Sitemap: https://jeyanciebeauty.com/sitemap.xml
+
+# Block aggressive SEO bots
+User-agent: AhrefsBot
+User-agent: MJ12bot
+User-agent: BLEXBot
+User-agent: DotBot
+Disallow: /
+User-agent: SemrushBot
+Allow: /

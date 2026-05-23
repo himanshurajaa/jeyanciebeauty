@@ -1,0 +1,538 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+  
+    assign bg_color = section.settings.bg_color
+  
+    if section.settings.bg_gradient
+      assign bg_color = bg_color | append: ' bg-gradient'
+    endif
+  
+    if customer
+      assign show_section = section.settings.access_members
+    else
+      assign show_section = section.settings.access_guests
+    endif
+     assign visibility = ''
+  
+      if section.settings.visibility_xs == false
+          assign visibility = 'd-none'
+      endif
+  
+      if section.settings.visibility_md
+          assign visibility = ' d-md-block' | prepend: visibility
+      else
+          assign visibility = ' d-md-none' | prepend: visibility
+      endif
+  
+      if section.settings.visibility_lg
+          assign visibility = ' d-lg-block' | prepend: visibility
+      else
+          assign visibility = ' d-lg-none' | prepend: visibility
+      endif
+      
+  %}
+  
+  {% unless section.settings.bg_image_desktop == blank %}
+    <style>
+      @media (min-width: 768px) {
+        #rotating-circles-{{ section.id }} {
+          background-image: url({{ section.settings.bg_image_desktop | img_url: '1600x' }});
+          background-size: cover;
+          background-attachment: fixed;
+        }
+      }
+    </style>
+  {% endunless %}
+  
+  {% unless section.settings.bg_image_mobile == blank %}
+    <style>
+      @media (max-width: 767px) {
+        #rotating-circles-{{ section.id }} {
+          background-image: url({{ section.settings.bg_image_mobile | img_url: '800x' }});
+          background-size: cover;
+          background-attachment: scroll;
+        }
+      }
+    </style>
+  {% endunless %}
+  
+  
+  <section 
+      id="rotating-circles-{{ section.id }}" 
+      class="rotating-circles {{ section.settings.bg_color }} {{ section.settings.text_align }} {{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ visibility }}">
+      <div class="{{ section.settings.container }} px-0 px-sm-5">
+          <div class="px-6 mx-auto" style="max-width: 1000px;">
+            <h2 class="title mb-4 fs-{{ section.settings.title_font_size_mobile }} fs-lg-{{ section.settings.title_font_size_desktop }}" style="color: {{ section.settings.title_color }}">
+      {{ section.settings.title }}
+  </h2>
+             {% unless section.settings.description == blank %}
+      <div class="description rte mt-n3 mb-8 fs-{{ section.settings.description_font_size_mobile }} fs-lg-{{ section.settings.description_font_size_desktop }}" style="color: {{ section.settings.description_color }}">
+          {{ section.settings.description }}
+      </div>
+  {% endunless %}
+          </div>
+          <div class="mx-auto" style="max-width: {{ section.settings.max_width }}px">
+              <div 
+                  class="splide"
+                  data-arrows="{{ section.settings.carousel_arrows }}"
+                  data-pagination="{{ section.settings.carousel_pagination }}"
+                  data-easing="{{ section.settings.carousel_easing }}"
+                  data-speed="{{ section.settings.carousel_speed }}"
+                  data-autoplay="{{ section.settings.carousel_autoplay }}"
+                  data-interval="{{ section.settings.carousel_interval | times: 1000 }}"
+                  data-per-move="{{ section.settings.carousel_per_move }}"
+                  data-rewind="{{ section.settings.carousel_rewind }}"
+                  data-text-slide-of="{{ 'general.accessibility.slide_of' | t }}"
+                  role="group">
+                  <div class="splide__track">
+                      <ul class="splide__list">
+                          {% for block in section.blocks %}
+                              <li class="splide__slide py-8">
+                                 <h3 
+      class="rotating-circles-circle fs-{{ block.settings.circle_title_font_size_mobile }} fs-lg-{{ block.settings.circle_title_font_size_desktop }}"
+      style="
+          {% unless block.settings.image == blank %}
+              background-image: url({{ block.settings.image | image_url: width: 600 }});
+              background-size: cover;
+          {% endunless %}
+          color: {{ block.settings.circle_title_color }};
+      ">
+      {{ block.settings.circle_title }}
+  </h3>
+                              </li>
+                          {% endfor %}
+                      </ul>
+                  </div>
+              </div>
+              <ul class="rotating-circles-descriptions list-unstyled mt-6" aria-label="Slide descriptions">
+                  {% for block in section.blocks %}
+                      <li class="" {% unless forloop.first %}hidden{% endunless %}>
+                          {% unless block.settings.title == blank %}
+                           <h4 class="title mb-3 fs-{{ block.settings.title_font_size_mobile }} fs-lg-{{ block.settings.title_font_size_desktop }}" style="color: {{ block.settings.title_color }}">
+      {{ block.settings.title }}
+  </h4>
+                          {% endunless %}
+                          {% unless block.settings.description == blank %}
+               <div class="description rte mb-0 fs-{{ block.settings.description_font_size_mobile }} fs-lg-{{ block.settings.description_font_size_desktop }}" style="color: {{ block.settings.description_color }}">
+      {{ block.settings.description }}
+  </div>
+                          {% endunless %}
+                      </li>
+                  {% endfor %}
+              </ul>
+          </div>
+      </div>
+  </section>
+  
+  {% schema %}
+  {
+      "name": "Rotating Circles",
+      "settings": [
+          {
+              "type": "header",
+              "content": "General"
+          },
+         {
+        "type": "image_picker",
+        "id": "bg_image_desktop",
+        "label": "Background image (Desktop)"
+      },
+      {
+        "type": "image_picker",
+        "id": "bg_image_mobile",
+        "label": "Background image (Mobile)"
+      },
+          {
+              "type": "select",
+              "id": "bg_color",
+              "label": "Background color",
+              "default": "",
+              "options": [
+                  { "group": "Inherit", "value": "", "label": "Body" },
+                  { "group": "Light", "value": "bg-white text-dark", "label": "White" },
+                  { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+                  { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+                  { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+                  { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" }
+              ]
+          },
+          {
+              "type": "select",
+              "id": "container",
+              "label": "Container",
+              "default": "container",
+              "options": [
+                  { "value": "container", "label": "Container" },
+                  { "value": "container-fluid", "label": "Fluid" }
+              ]
+          },
+          {
+              "type": "text",
+              "id": "max_width",
+              "label": "Max width (px)",
+              "info": "Adjust container width (in pixels)",
+              "default": "768"
+          },
+          {
+              "type": "select",
+              "id": "text_align",
+              "label": "Text align",
+              "default": "text-center",
+              "options": [
+                  { "value": "text-start", "label": "Left" },
+                  { "value": "text-center", "label": "Center" }
+              ]
+          },
+          {
+              "type": "text",
+              "id": "title",
+              "label": "Title",
+              "default": "Rotating Circles"
+          },
+           {
+              "type": "color",
+              "id": "title_color",
+              "label": "Title color",
+              "default": "#000000"
+          },
+       {
+    "type": "range",
+    "id": "title_font_size_mobile",
+    "label": "Title font-size | mobile",
+    "min": 1,
+    "max": 12,
+    "default": 6
+  },
+  {
+    "type": "range",
+    "id": "title_font_size_desktop",
+    "label": "Title font-size | desktop",
+    "min": 1,
+    "max": 12,
+    "default": 8
+  },
+          {
+              "type": "richtext",
+              "id": "description",
+              "label": "Description (optional)",
+              "default": "<p>Add on optional description to this section</p>"
+          },
+         {
+              "type": "color",
+              "id": "description_color",
+              "label": "Description color",
+              "default": "#666666"
+          },
+      {
+    "type": "range",
+    "id": "description_font_size_mobile",
+    "label": "Description font-size | mobile",
+    "min": 1,
+    "max": 12,
+    "default": 2
+  },
+  {
+    "type": "range",
+    "id": "description_font_size_desktop",
+    "label": "Description font-size | desktop",
+    "min": 1,
+    "max": 12,
+    "default": 3
+  },
+          {
+              "type": "header",
+              "content": "Carousel"
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_arrows",
+              "label": "Show arrows",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_pagination",
+              "label": "Show pagination",
+              "default": true
+          },
+          {
+              "type": "text",
+              "id": "carousel_easing",
+              "label": "Easing",
+              "default": "cubic-bezier(.42,.65,.27,.99)",
+              "info": "[Learn more](https://cubic-bezier.com)"
+          },
+          {
+              "type": "range",
+              "id": "carousel_speed",
+              "label": "Speed (ms)",
+              "min": 50,
+              "max": 1000,
+              "default": 400,
+              "step": 50,
+              "info": "Transition speed in milliseconds."
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_autoplay",
+              "label": "Autoplay",
+              "default": false
+          },
+          {
+              "type": "range",
+              "id": "carousel_interval",
+              "label": "Autoplay interval (sec)",
+              "min": 1,
+              "max": 10,
+              "default": 5,
+              "step": 1
+          },
+          {
+              "type": "select",
+              "id": "carousel_per_move",
+              "label": "Per move",
+              "info": "Number of slides to move.",
+              "default": "1",
+              "options": [
+                  { "value": "0", "label": "All in view" },
+                  { "value": "1", "label": "One by one" }
+              ]
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_rewind",
+              "label": "Rewind",
+              "default": true,
+              "info": "Slide back to the first slide"
+          },
+          {
+              "type": "header",
+              "content": "Spacing"
+          },
+          {
+              "type": "range",
+              "id": "pt",
+              "label": "Padding top",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "pb",
+              "label": "Padding bottom",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mt",
+              "label": "Margin top",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mb",
+              "label": "Margin bottom",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+         {
+        "type": "header",
+        "content": "Access"
+      },
+      {
+        "type": "checkbox",
+        "id": "access_guests",
+        "label": "Guests",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "access_members",
+        "label": "Members",
+        "default": true
+      },
+         {
+              "type": "header",
+              "content": "Visibility",
+              "info": "Show/hide this section based on the screen resolution"
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_xs",
+              "label": "Show on mobile",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_md",
+              "label": "Show on tablet",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_lg",
+              "label": "Show on desktop",
+              "default": true
+          }
+      ],
+      "blocks": [
+          {
+              "type": "item",
+              "name": "Item",
+              "settings": [
+                  {
+                      "type": "image_picker",
+                      "id": "image",
+                      "label": "Image"
+                  },
+                  {
+                      "type": "text",
+                      "id": "circle_title",
+                      "label": "Circle Title",
+                      "default": "Feature Rich"
+                  },
+                {
+                      "type": "color",
+                      "id": "circle_title_color",
+                      "label": "Circle Title color",
+                      "default": "#ffffff"
+                  },
+                  {
+                      "type": "range",
+                      "id": "circle_title_font_size_mobile",
+                      "label": "Circle Title font-size | mobile",
+                      "min": 1,
+                      "max": 12,
+                      "default": 4
+                  },
+                  {
+                      "type": "range",
+                      "id": "circle_title_font_size_desktop",
+                      "label": "Circle Title font-size | desktop",
+                      "min": 1,
+                      "max": 12,
+                      "default": 6
+                  },
+                  {
+                      "type": "text",
+                      "id": "title",
+                      "label": "Title",
+                      "default": "Build With Ecomify"
+                  },
+                 {
+                      "type": "color",
+                      "id": "title_color",
+                      "label": "Title color",
+                      "default": "#000000"
+                  },
+                 {
+                      "type": "range",
+                      "id": "title_font_size_mobile",
+                      "label": "Title font-size | mobile",
+                      "min": 1,
+                      "max": 12,
+                      "default": 6
+                  },
+                  {
+                      "type": "range",
+                      "id": "title_font_size_desktop",
+                      "label": "Title font-size | desktop",
+                      "min": 1,
+                      "max": 12,
+                      "default": 8
+                  },
+                  {
+                      "type": "richtext",
+                      "id": "description",
+                      "label": "Description",
+                      "default": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+                  },
+                {
+                      "type": "color",
+                      "id": "description_color",
+                      "label": "Description color",
+                      "default": "#666666"
+                  },
+                   {
+                      "type": "range",
+                      "id": "description_font_size_mobile",
+                      "label": "Description font-size | mobile",
+                      "min": 1,
+                      "max": 12,
+                      "default": 2
+                  },
+                  {
+                      "type": "range",
+                      "id": "description_font_size_desktop",
+                      "label": "Description font-size | desktop",
+                      "min": 1,
+                      "max": 12,
+                      "default": 3
+                  }
+              ]
+          }
+      ],
+      "presets": [
+          {
+              "name": "Rotating Circles",
+              "category": "General",
+              "blocks": [
+                  {
+                      "type": "item",
+                      "settings": {
+                          "circle_title": "Feature Rich",
+                          "title": "Build With Ecomify",
+                          "description": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+                      }
+                  },
+                  {
+                      "type": "item",
+                      "settings": {
+                          "circle_title": "Packed Sections",
+                          "title": "Build With Ecomify",
+                          "description": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+                      }
+                  },
+                  {
+                      "type": "item",
+                      "settings": {
+                          "circle_title": "Priority Support",
+                          "title": "Build With Ecomify",
+                          "description": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+                      }
+                  },
+                  {
+                      "type": "item",
+                      "settings": {
+                          "circle_title": "Game Changer",
+                          "title": "Build With Ecomify",
+                          "description": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+                      }
+                  }
+              ]
+          }
+      ]
+  }
+  {% endschema %}

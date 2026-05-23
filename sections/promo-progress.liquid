@@ -1,0 +1,851 @@
+{% liquid
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+    assign should_show = false
+  %}
+  
+  {% comment %}Debug info{% endcomment %}
+  <!--
+    DEBUG:
+    Template: {{ template }}
+    Template Name: {{ template.name }}
+    Request Page Type: {{ request.page_type }}
+    Display Option: {{ section.settings.display_option }}
+  -->
+  
+  {% if section.settings.display_option == 'home' %}
+    {% if template == 'index' %}
+      {% assign should_show = true %}
+    {% endif %}
+  {% elsif section.settings.display_option == 'collection' %}
+    {% if template == 'collection' %}
+      {% assign should_show = true %}
+    {% endif %}
+  {% elsif section.settings.display_option == 'product' %}
+    {% if template == 'product' %}
+      {% assign should_show = true %}
+    {% endif %}
+  {% elsif section.settings.display_option == 'all' %}
+    {% assign should_show = true %}
+  {% endif %}
+  
+  {% if should_show %}
+    {% comment %}theme-check-disable{% endcomment %}
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/flipdown@0.3.2/dist/flipdown.min.css"
+      integrity="sha256-Ns0hLsJnCW1f44p7eahJRJOeiGt/hstfzjozNFJzGjw="
+      crossorigin="anonymous"
+    >
+    <script
+      src="https://cdn.jsdelivr.net/npm/flipdown@0.3.2/src/flipdown.js"
+      integrity="sha256-Pq3hMR81nytLXtcDF3i15mqobNyBSZCwwju9FdGwZO0="
+      crossorigin="anonymous"
+      defer
+    ></script>
+    {% comment %}theme-check-enable{% endcomment %}
+  
+    <style>
+          /* Base Styles */
+          .countdown-section .title {
+              font-family: var(--bs-headings-font-family);
+              font-weight: bold;
+          }
+  
+          .countdown-section .title span {
+              color: var(--bs-primary);
+          }
+  
+          /* Flipdown Base Styles */
+          .flipdown {
+              width: auto;
+              height: auto;
+              display: flex;
+              justify-content: center;
+              flex-shrink: 0;
+          }
+  
+          /* Flipdown Theme Dark */
+          .flipdown.flipdown__theme-dark .rotor-group-heading:before {
+              color: white;
+          }
+  
+          .flipdown.flipdown__theme-dark .rotor-leaf-front {
+              background: var(--bs-primary);
+          }
+  
+          .flipdown.flipdown__theme-dark .rotor-bottom,
+          .flipdown.flipdown__theme-dark .rotor-leaf-rear {
+              color: #fff;
+              background-color: var(--bs-primary-darken-5);
+          }
+  
+          .flipdown.flipdown__theme-dark .rotor,
+          .flipdown.flipdown__theme-dark .rotor-top,
+          .flipdown.flipdown__theme-dark .rotor-leaf-front {
+              background-color: var(--bs-primary-lighten-5);
+          }
+  
+          .flipdown.flipdown__theme-dark .rotor:after {
+              border: none;
+          }
+  
+          /* Rotor Styles */
+          .flipdown .rotor-group {
+              padding-right: calc(var(--rotator-width) / 2);
+          }
+  
+          .flipdown .rotor-group-heading:before {
+              font-size: .825rem;
+              line-height: normal;
+              height: auto;
+              margin-bottom: 0.25rem;
+          }
+  
+          .flipdown .rotor {
+              width: var(--rotator-width);
+              height: var(--rotator-height);
+              font-size: var(--rotator-fs);
+              border-radius: 4px;
+              overflow: hidden;
+          }
+  
+          .flipdown .rotor:after {
+              width: var(--rotator-width);
+              height: calc(var(--rotator-height) / 2);
+          }
+  
+          .flipdown .rotor-leaf {
+              width: var(--rotator-width);
+              height: var(--rotator-height);
+          }
+  
+          .flipdown .rotor-top,
+          .flipdown .rotor-bottom {
+              width: var(--rotator-width);
+              height: calc(var(--rotator-height) / 2);
+              border-radius: 4px;
+          }
+  
+          .flipdown .rotor-top {
+              line-height: var(--rotator-height);
+              border-radius: 4px 4px 0 0;
+          }
+  
+          .flipdown .rotor-bottom {
+              border-radius: 0 0 4px 4px;
+          }
+  
+          .flipdown .rotor-leaf-front,
+          .flipdown .rotor-leaf-rear {
+              width: var(--rotator-width);
+              height: calc(var(--rotator-height) / 2);
+              border-radius: 4px;
+          }
+  
+          .flipdown .rotor-leaf-front {
+              line-height: var(--rotator-height);
+          }
+  
+          /* Rotor Group Separators */
+          .flipdown .rotor-group:nth-child(n+2):nth-child(-n+3):before,
+          .flipdown .rotor-group:nth-child(n+2):nth-child(-n+3):after {
+              display: none;
+              left: calc(var(--rotator-width) * 2 + 12px);
+              width: 6px;
+              height: 6px;
+              background-color: #fff !important;
+          }
+  
+          .flipdown .rotor-group:nth-child(n+2):nth-child(-n+3):before {
+              bottom: 14px;
+          }
+  
+          .flipdown .rotor-group:nth-child(n+2):nth-child(-n+3):after {
+              bottom: 32px;
+          }
+  
+          /* Progress Bar Styles */
+          .progress-tiers {
+              margin: 0;
+              z-index: 1;
+          }
+  
+          .progress {
+              position: relative;
+              z-index: 0;
+              background-color: rgba(255, 255, 255, 0.2);
+              border-radius: 1rem !important; /* More rounded */
+  
+          }
+  
+       .tier-progress-bar {
+          transition: width 0.3s ease-in-out;
+          background-color: var(--bs-dark);
+          border-radius: 1rem !important;
+          width: 0; /* Set initial width to 0 */
+      }
+  
+          .progress-tiers li {
+              transition: all 0.3s ease-in-out;
+              background-color: rgba(255, 255, 255, 0.9);
+             border-radius: 0.5rem !important; /* Adjust this value as needed */
+          }
+  
+          .progress-tiers li.active {
+              background-color: white;
+              color: var(--bs-primary);
+              border-color: var(--bs-dark);
+          }
+  
+          /* Promo Progress Styles */
+          .promo-progress {
+              color: white;
+          }
+  
+          .promo-progress .progress {
+              height: 1rem;
+              border: none;
+              background-color: white;
+              width: 100%;
+          }
+  
+          .promo-progress .progress-bar {
+              background-color: var(--bs-dark);
+          }
+  
+          .promo-progress .progress-tiers {
+              list-style: none;
+              display: flex;
+              justify-content: space-between;
+              position: absolute;
+              top: 50%;
+              left: 20%;
+              transform: translateY(-50%);
+              width: 80%;
+              padding: 0;
+          }
+  
+          .promo-progress .progress-tiers li {
+              font-weight: bold;
+              font-size: .925rem;
+              line-height: .9;
+              background-color: white;
+              border-radius: 4px;
+              color: rgba(var(--bs-dark-rgb), .4);
+              text-align: center;
+              padding: 2px 6px;
+              border: 1px solid transparent;
+          }
+  
+          .promo-progress .progress-tiers li.active {
+              color: var(--bs-dark);
+              border-color: var(--bs-dark);
+          }
+  
+          /* Button Styles */
+          .promo-progress button[class*="btn-whats-this"] {
+              border-width: 1px;
+              padding: 0 .5rem;
+              font-size: .8rem;
+              display: inline-flex;
+              align-items: center;
+              border-radius: .25rem;
+          }
+  
+          /* Modal Tiers Styles */
+          .promo-progres-modal-tiers {
+              display: flex;
+              list-style: none;
+              padding: 0;
+              margin: 0;
+          }
+  
+          .promo-progres-modal-tiers li {
+              border: 1px solid white;
+              flex: 1;
+              text-align: center;
+              margin: .125rem;
+          }
+  
+          .promo-progres-modal-tiers li span {
+              display: block;
+              padding: .25rem;
+              font-size: .825rem;
+          }
+  
+          .promo-progres-modal-tiers li b {
+              background-color: white;
+              color: var(--bs-primary);
+              display: block;
+              padding: .3rem;
+              font-size: .825rem;
+          }
+  
+          /* Hide Announcement Bar */
+          .announcement-bar {
+              display: none !important;
+          }
+  
+          /* Media Queries */
+          @media (max-width: 1199px) {
+              .countdown-section .title {
+                  font-size: 1rem;
+                  line-height: normal;
+                  text-align: center;
+              }
+              .countdown-section .title span {
+                  display: block;
+                  font-size: 1.25rem;
+              }
+              .countdown-section .description {
+                  display: none;
+              }
+              .flipdown {
+                  --rotator-width: 16px;
+                  --rotator-height: 24px;
+                  --rotator-fs: 1.25rem;
+                  margin-top: 0;
+              }
+              .flipdown .rotor-group-heading:before {
+                  font-size: .7rem;
+              }
+              .flipdown .rotor-group:nth-child(n+2):nth-child(-n+3):before,
+              .flipdown .rotor-group:nth-child(n+2):nth-child(-n+3):after {
+                  display: none;
+              }
+          }
+  
+          @media (max-width: 991px) {
+              .promo-progress .title {
+                  font-size: .925rem;
+              }
+              #offcanvas-cart .promo-progress .title {
+                  font-size: .825rem;
+              }
+              .promo-progress .progress-text {
+                  font-size: .825rem;
+              }
+          }
+  
+          @media (min-width: 992px) {
+              .promo-progress {
+                  background: linear-gradient(to right, #000 50%, var(--bs-primary) 50%);
+              }
+          }
+  
+          @media (min-width: 1200px) and (max-width: 1399px) {
+              .countdown-section .title {
+                  font-size: 2rem;
+              }
+              .flipdown {
+                  --rotator-width: 30px;
+                  --rotator-height: 40px;
+                  --rotator-fs: 2rem;
+              }
+          }
+  
+          @media (min-width: 1400px) {
+              .flipdown {
+                  --rotator-width: 24px;
+                  --rotator-height: 34px;
+                  --rotator-fs: 2rem;
+                  margin-top: -0.5rem;
+              }
+          }
+  
+              .progress-wrapper {
+          position: relative;
+      }
+  
+      .progress-wrapper .progress {
+          height: 1rem;
+          background-color: rgba(255, 255, 255, 0.2);
+          border-radius: 1rem !important;
+      }
+  
+      .progress-wrapper .tier-progress-bar {
+          transition: width 0.3s ease-in-out;
+          background-color: var(--bs-dark);
+          border-radius: 1rem !important;
+      }
+  
+      .progress-wrapper .progress-tiers {
+          list-style: none;
+          display: flex;
+          justify-content: space-between;
+          position: absolute;
+          top: 50%;
+          left: 20%;
+          transform: translateY(-50%);
+          width: 80%;
+          padding: 0;
+          margin: 0;
+      }
+    </style>
+  
+    {% capture progress_bar %}
+          <div class="progress-wrapper px-lg-10" aria-hidden="true">
+              <div class="progress-wrapper-info d-flex justify-content-between align-items-center mb-5 d-none d-sm-flex">
+                  <p class="progress-text mb-0"> 
+                      Calculating...
+                  </p>
+                  <button class="btn btn-outline-white btn-whats-this">
+                      <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5.20005 3.80001C5.20005 3.64178 5.24697 3.48711 5.33487 3.35555C5.42278 3.22399 5.54772 3.12145 5.6939 3.0609C5.84008 3.00035 6.00094 2.98451 6.15612 3.01538C6.31131 3.04625 6.45385 3.12244 6.56574 3.23432C6.67762 3.3462 6.75381 3.48875 6.78468 3.64393C6.81555 3.79912 6.7997 3.95997 6.73915 4.10615C6.6786 4.25233 6.57607 4.37728 6.44451 4.46518C6.31295 4.55309 6.15828 4.60001 6.00005 4.60001C5.78788 4.60001 5.58439 4.51572 5.43436 4.36569C5.28434 4.21566 5.20005 4.01218 5.20005 3.80001ZM11.6 6C11.6 7.06802 11.2833 8.11206 10.69 9.00008C10.0966 9.88811 9.25326 10.5802 8.26654 10.989C7.27982 11.3977 6.19406 11.5046 5.14656 11.2962C4.09907 11.0879 3.13688 10.5736 2.38167 9.81838C1.62647 9.06318 1.11217 8.10099 0.903811 7.05349C0.695451 6.00599 0.802389 4.92024 1.2111 3.93351C1.61981 2.94679 2.31195 2.10343 3.19997 1.51007C4.088 0.916711 5.13203 0.600006 6.20005 0.600006C7.63173 0.601594 9.00432 1.17103 10.0167 2.18338C11.029 3.19574 11.5985 4.56832 11.6 6ZM10.4 6C10.4 5.16932 10.1537 4.3573 9.69222 3.66661C9.23072 2.97592 8.57477 2.4376 7.80732 2.11971C7.03987 1.80182 6.19539 1.71865 5.38067 1.88071C4.56595 2.04277 3.81758 2.44278 3.2302 3.03016C2.64282 3.61754 2.24281 4.36591 2.08075 5.18063C1.91869 5.99535 2.00187 6.83983 2.31976 7.60727C2.63765 8.37472 3.17597 9.03067 3.86666 9.49218C4.55734 9.95368 5.36937 10.2 6.20005 10.2C7.31359 10.1988 8.38119 9.75593 9.16858 8.96854C9.95598 8.18114 10.3989 7.11355 10.4 6ZM6.80005 7.834V6.20001C6.80005 5.93479 6.69469 5.68043 6.50716 5.4929C6.31962 5.30536 6.06527 5.20001 5.80005 5.20001C5.65835 5.19979 5.52116 5.24974 5.41276 5.34099C5.30436 5.43224 5.23175 5.55891 5.20779 5.69857C5.18384 5.83823 5.21008 5.98185 5.28188 6.10401C5.35367 6.22617 5.46638 6.31898 5.60005 6.36601V8C5.60005 8.26522 5.70541 8.51957 5.89294 8.70711C6.08048 8.89465 6.33483 9 6.60005 9C6.74175 9.00022 6.87894 8.95027 6.98734 8.85902C7.09574 8.76777 7.16835 8.6411 7.19231 8.50144C7.21626 8.36178 7.19002 8.21816 7.11822 8.096C7.04643 7.97383 6.93372 7.88102 6.80005 7.834Z" fill="currentColor"/>
+                      </svg>
+                      What's this?
+                  </button>
+              </div>
+              <div class="position-relative">
+  <div class="progress my-4 rounded">
+    <div 
+          class="tier-progress-bar progress-bar progress-bar-striped progress-bar-animated rounded" 
+          role="progressbar" 
+          aria-valuenow="{{ cart.total_price }}" 
+          aria-valuemin="0" 
+          aria-valuemax="{{ section.settings.tier_1_value | times: 100 }}"
+          style="width: 0">
+      </div>
+  </div>
+                 <ul class="progress-tiers">
+      <li data-tier="1">15%<br>OFF</li>
+      <li data-tier="2">20%<br>OFF</li>
+      <li data-tier="3">25%<br>OFF</li>
+      <li data-tier="4">30%<br>OFF</li>
+  </ul>
+              </div>
+              <div class="progress-wrapper-info d-flex justify-content-between align-items-center mt-6 mb-n2 d-sm-none">
+                  <p class="progress-text mb-0"> 
+                      Calculating...
+                  </p>
+                  <button class="btn btn-outline-white btn-whats-this">
+                      <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                          <path d="M5.20005 3.80001C5.20005 3.64178 5.24697 3.48711 5.33487 3.35555C5.42278 3.22399 5.54772 3.12145 5.6939 3.0609C5.84008 3.00035 6.00094 2.98451 6.15612 3.01538C6.31131 3.04625 6.45385 3.12244 6.56574 3.23432C6.67762 3.3462 6.75381 3.48875 6.78468 3.64393C6.81555 3.79912 6.7997 3.95997 6.73915 4.10615C6.6786 4.25233 6.57607 4.37728 6.44451 4.46518C6.31295 4.55309 6.15828 4.60001 6.00005 4.60001C5.78788 4.60001 5.58439 4.51572 5.43436 4.36569C5.28434 4.21566 5.20005 4.01218 5.20005 3.80001ZM11.6 6C11.6 7.06802 11.2833 8.11206 10.69 9.00008C10.0966 9.88811 9.25326 10.5802 8.26654 10.989C7.27982 11.3977 6.19406 11.5046 5.14656 11.2962C4.09907 11.0879 3.13688 10.5736 2.38167 9.81838C1.62647 9.06318 1.11217 8.10099 0.903811 7.05349C0.695451 6.00599 0.802389 4.92024 1.2111 3.93351C1.61981 2.94679 2.31195 2.10343 3.19997 1.51007C4.088 0.916711 5.13203 0.600006 6.20005 0.600006C7.63173 0.601594 9.00432 1.17103 10.0167 2.18338C11.029 3.19574 11.5985 4.56832 11.6 6ZM10.4 6C10.4 5.16932 10.1537 4.3573 9.69222 3.66661C9.23072 2.97592 8.57477 2.4376 7.80732 2.11971C7.03987 1.80182 6.19539 1.71865 5.38067 1.88071C4.56595 2.04277 3.81758 2.44278 3.2302 3.03016C2.64282 3.61754 2.24281 4.36591 2.08075 5.18063C1.91869 5.99535 2.00187 6.83983 2.31976 7.60727C2.63765 8.37472 3.17597 9.03067 3.86666 9.49218C4.55734 9.95368 5.36937 10.2 6.20005 10.2C7.31359 10.1988 8.38119 9.75593 9.16858 8.96854C9.95598 8.18114 10.3989 7.11355 10.4 6ZM6.80005 7.834V6.20001C6.80005 5.93479 6.69469 5.68043 6.50716 5.4929C6.31962 5.30536 6.06527 5.20001 5.80005 5.20001C5.65835 5.19979 5.52116 5.24974 5.41276 5.34099C5.30436 5.43224 5.23175 5.55891 5.20779 5.69857C5.18384 5.83823 5.21008 5.98185 5.28188 6.10401C5.35367 6.22617 5.46638 6.31898 5.60005 6.36601V8C5.60005 8.26522 5.70541 8.51957 5.89294 8.70711C6.08048 8.89465 6.33483 9 6.60005 9C6.74175 9.00022 6.87894 8.95027 6.98734 8.85902C7.09574 8.76777 7.16835 8.6411 7.19231 8.50144C7.21626 8.36178 7.19002 8.21816 7.11822 8.096C7.04643 7.97383 6.93372 7.88102 6.80005 7.834Z" fill="currentColor"/>
+                      </svg>
+                      What's this?
+                  </button>
+              </div>
+          </div>
+          <div class="promo-progress-plans rounded" hidden>
+              <div class="row align-items-center">
+                 <div class="col-lg-3">
+  <h1 class="mb-2 mb-lg-0 small text-center {{ section.settings.modal_title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.modal_title_font_size_desktop | prepend: 'fs-lg-' }}">
+      {{ section.settings.modal_title }}
+  </h1>
+  </div>
+  <div class="col-lg-7 rounded">
+      <ul class="promo-progres-modal-tiers mx-n2 mb-0 rounded">
+          <li>
+              <span>{{ section.settings.tier_1_range }}</span>
+              <b>{{ section.settings.tier_1_discount }}</b>
+          </li>
+          <li>
+              <span>{{ section.settings.tier_2_range }}</span>
+              <b>{{ section.settings.tier_2_discount }}</b>
+          </li>
+          <li>
+              <span>{{ section.settings.tier_3_range }}</span>
+              <b>{{ section.settings.tier_3_discount }}</b>
+          </li>
+          <li>
+              <span>{{ section.settings.tier_4_range }}</span>
+              <b>{{ section.settings.tier_4_discount }}</b>
+          </li>
+      </ul>
+  </div>
+                  <div class="col-lg-2 text-end">
+                      <button class="btn btn-outline-white btn-whats-this-in-plans mt-2 mt-lg-0">
+                          <svg class="me-2" width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                              <path d="M5.20005 3.80001C5.20005 3.64178 5.24697 3.48711 5.33487 3.35555C5.42278 3.22399 5.54772 3.12145 5.6939 3.0609C5.84008 3.00035 6.00094 2.98451 6.15612 3.01538C6.31131 3.04625 6.45385 3.12244 6.56574 3.23432C6.67762 3.3462 6.75381 3.48875 6.78468 3.64393C6.81555 3.79912 6.7997 3.95997 6.73915 4.10615C6.6786 4.25233 6.57607 4.37728 6.44451 4.46518C6.31295 4.55309 6.15828 4.60001 6.00005 4.60001C5.78788 4.60001 5.58439 4.51572 5.43436 4.36569C5.28434 4.21566 5.20005 4.01218 5.20005 3.80001ZM11.6 6C11.6 7.06802 11.2833 8.11206 10.69 9.00008C10.0966 9.88811 9.25326 10.5802 8.26654 10.989C7.27982 11.3977 6.19406 11.5046 5.14656 11.2962C4.09907 11.0879 3.13688 10.5736 2.38167 9.81838C1.62647 9.06318 1.11217 8.10099 0.903811 7.05349C0.695451 6.00599 0.802389 4.92024 1.2111 3.93351C1.61981 2.94679 2.31195 2.10343 3.19997 1.51007C4.088 0.916711 5.13203 0.600006 6.20005 0.600006C7.63173 0.601594 9.00432 1.17103 10.0167 2.18338C11.029 3.19574 11.5985 4.56832 11.6 6ZM10.4 6C10.4 5.16932 10.1537 4.3573 9.69222 3.66661C9.23072 2.97592 8.57477 2.4376 7.80732 2.11971C7.03987 1.80182 6.19539 1.71865 5.38067 1.88071C4.56595 2.04277 3.81758 2.44278 3.2302 3.03016C2.64282 3.61754 2.24281 4.36591 2.08075 5.18063C1.91869 5.99535 2.00187 6.83983 2.31976 7.60727C2.63765 8.37472 3.17597 9.03067 3.86666 9.49218C4.55734 9.95368 5.36937 10.2 6.20005 10.2C7.31359 10.1988 8.38119 9.75593 9.16858 8.96854C9.95598 8.18114 10.3989 7.11355 10.4 6ZM6.80005 7.834V6.20001C6.80005 5.93479 6.69469 5.68043 6.50716 5.4929C6.31962 5.30536 6.06527 5.20001 5.80005 5.20001C5.65835 5.19979 5.52116 5.24974 5.41276 5.34099C5.30436 5.43224 5.23175 5.55891 5.20779 5.69857C5.18384 5.83823 5.21008 5.98185 5.28188 6.10401C5.35367 6.22617 5.46638 6.31898 5.60005 6.36601V8C5.60005 8.26522 5.70541 8.51957 5.89294 8.70711C6.08048 8.89465 6.33483 9 6.60005 9C6.74175 9.00022 6.87894 8.95027 6.98734 8.85902C7.09574 8.76777 7.16835 8.6411 7.19231 8.50144C7.21626 8.36178 7.19002 8.21816 7.11822 8.096C7.04643 7.97383 6.93372 7.88102 6.80005 7.834Z" fill="currentColor"/>
+                          </svg>
+                          Close
+                      </button>
+                  </div>
+              </div>
+          </div>
+      {% endcapture %}
+  
+    <div
+      id="promo-progress-{{ section.id }}"
+      class="promo-progress {{ mt }} {{ mb }} {{ pt }} {{ pb }}"
+    >
+      {% comment %} Mobile {% endcomment %}
+      <div class="d-lg-none">
+        <div class="bg-dark py-3">
+          <div class="container">
+            <div class="d-flex align-items-center justify-content-center">
+              <h2 class="title h6 mb-0 me-4 text-uppercase text-center {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }}">
+                {{ section.settings.title }}
+              </h2>
+              <div
+                id="flipdown-{{ section.id }}-mobile"
+                class="flipdown"
+                data-time="{{ section.settings.time }}"
+              ></div>
+            </div>
+          </div>
+        </div>
+        <div class="bg-primary py-4 py-lg-6">
+          <div class="container">
+            {{ progress_bar }}
+          </div>
+        </div>
+      </div>
+      {% comment %} Desktop {% endcomment %}
+      <div class="d-none d-lg-block py-4">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-6">
+              <div class="d-flex align-items-center">
+                <h2 class="title h4 mb-0 me-6 text-uppercase lh-sm text-center {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }}">
+                  {{ section.settings.title }}
+                </h2>
+                <div
+                  id="flipdown-{{ section.id }}-desktop"
+                  class="flipdown"
+                  data-time="{{ section.settings.time }}"
+                ></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              {{ progress_bar }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+    <script>
+document.addEventListener('DOMContentLoaded', () => {
+    // Initialize Flipdown Timer
+    document.querySelectorAll('.flipdown').forEach(elem => {
+        const id = elem.id
+        const dateString = elem.dataset.time
+        const targetDate = new Date(dateString)
+        const unixTime = Math.floor(targetDate.getTime() / 1000)
+        
+        if (!isNaN(unixTime)) {
+            new FlipDown(unixTime, id, {
+                theme: 'dark',
+                headings: ["Days", "Hours", "Min", "Sec"],
+            })
+            .start()
+            .ifEnded(() => {
+                console.log('The countdown has ended!')
+            });
+        }
+    })
+
+    // Progress Bar Functionality
+ const initTierProgressBars = async () => {
+    try {
+        const res = await fetch('/cart.json')
+        const data = await res.json()
+        const totalPrice = data.total_price
+
+        let discount, width, completedTier, progressText
+
+        // Define thresholds and calculate progress
+        if (totalPrice <= 20000) { // $200
+            if (totalPrice === 0) {
+                width = '25%'
+                progressText = `Add items to your cart to unlock <b>15%</b> off`
+            } else {
+                width = '35%'
+                progressText = `You're <b>${Shopify.formatMoney(20000 - totalPrice)}</b> away from <b>20%</b> off`
+            }
+            discount = 0.15
+            completedTier = 1
+        } else if (totalPrice <= 30000) { // $300
+            discount = 0.2
+            width = '60%'
+            completedTier = 2
+            progressText = `You're <b>${Shopify.formatMoney(30000 - totalPrice)}</b> away from <b>25%</b> off`
+        } else if (totalPrice <= 40000) { // $400
+            discount = 0.25
+            width = '82%'
+            completedTier = 3
+            progressText = `You're <b>${Shopify.formatMoney(40000 - totalPrice)}</b> away from <b>30%</b> off`
+        } else {
+            discount = 0.30
+            width = '100%'
+            completedTier = 4
+            progressText = 'Congrats you have unlocked <b>30% OFF everything</b>!'
+        }
+
+            // Update ALL progress bars and text
+            document.querySelectorAll('.progress-wrapper').forEach(wrapper => {
+                const progressBar = wrapper.querySelector('.tier-progress-bar')
+                const progressTextElems = wrapper.querySelectorAll('.progress-text')
+                const tierElems = wrapper.querySelectorAll('.progress-tiers li')
+
+                // Update progress bar width with animation
+                setTimeout(() => {
+                    progressBar.style.width = width
+                }, 100)
+
+                // Update tier indicators
+                tierElems.forEach((elem, index) => {
+                    if (index < completedTier) {
+                        elem.classList.add('active')
+                    } else {
+                        elem.classList.remove('active')
+                    }
+                })
+
+                // Update progress text
+                progressTextElems.forEach(elem => {
+                    elem.innerHTML = progressText
+                })
+            })
+
+            // Update prices if needed
+            document.querySelectorAll('[data-bfcm-original-price]').forEach(elem => {
+                const newPrice = Number((1 - discount) * elem.dataset.bfcmOriginalPrice)
+                elem.querySelector('span').textContent = Shopify.formatMoney(newPrice)
+            })
+
+        } catch (error) {
+            console.error('Error updating progress bars:', error)
+        }
+    }
+
+    // What's This Button Functionality
+    document.querySelectorAll('.btn-whats-this').forEach(elem => {
+        elem.addEventListener('click', () => {
+            const wrapper = elem.closest('.promo-progress')
+            wrapper.querySelectorAll('.progress-wrapper').forEach(elem => {
+                elem.setAttribute('hidden', 'hidden')
+            })
+            wrapper.querySelectorAll('.promo-progress-plans').forEach(elem => {
+                elem.removeAttribute('hidden')
+            })
+        })
+    })
+
+    document.querySelectorAll('.btn-whats-this-in-plans').forEach(elem => {
+        elem.addEventListener('click', () => {
+            const wrapper = elem.closest('.promo-progress')
+            wrapper.querySelectorAll('.progress-wrapper').forEach(elem => {
+                elem.removeAttribute('hidden')
+            })
+            wrapper.querySelectorAll('.promo-progress-plans').forEach(elem => {
+                elem.setAttribute('hidden', 'hidden')
+            })
+        })
+    })
+
+    // Initialize and set up event listeners
+    initTierProgressBars()
+    
+    // Listen for cart updates
+    document.addEventListener('cart:updated', initTierProgressBars)
+    window.addEventListener('updated.ecomify.cart', initTierProgressBars)
+    
+    // Additional cart event listeners if needed
+    document.addEventListener('cart:refresh', initTierProgressBars)
+    document.addEventListener('cart:change', initTierProgressBars)
+
+    // Show cart if cart=true in URL
+    if (window.location.href.includes('cart=true')) {
+        const cart = document.querySelector('#offcanvas-cart')
+        if (cart) {
+            bootstrap.Offcanvas.getOrCreateInstance(cart).show()
+        }
+    }
+})
+    </script>
+  {% endif %}
+  
+  {% schema %}
+  {
+      "name": "Promo Progress",
+      "settings": [
+         {
+              "type": "header",
+              "content": "Display Settings"
+          },
+          {
+              "type": "select",
+              "id": "display_option",
+              "label": "Show on pages",
+              "options": [
+                  {
+                      "value": "all",
+                      "label": "All pages"
+                  },
+                  {
+                      "value": "home",
+                      "label": "Homepage only"
+                  },
+                  {
+                      "value": "collection",
+                      "label": "Collection pages only"
+                  },
+                  {
+                      "value": "product",
+                      "label": "Product pages only"
+                  }
+              ],
+              "default": "all"
+          },
+            {
+              "type": "html",
+              "id": "title",
+              "label": "Title",
+              "default": "Buy more, save more"
+          },
+            {
+              "type": "range",
+              "id": "title_font_size_mobile",
+              "label": "Title font-size | mobile",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "default": 6
+          },
+          {
+              "type": "range",
+              "id": "title_font_size_desktop",
+              "label": "Title font-size | desktop",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "default": 5
+          },
+          {
+              "type": "text",
+              "id": "modal_title",
+              "label": "Modal Title",
+              "default": "Only ONCE-A-YEAR, Buy More, Save More!"
+          },
+         {
+              "type": "range",
+              "id": "modal_title_font_size_mobile",
+              "label": "Modal Title font-size | mobile",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "default": 3
+          },
+          {
+              "type": "range",
+              "id": "modal_title_font_size_desktop",
+              "label": "Modal Title font-size | desktop",
+              "min": 1,
+              "max": 12,
+              "step": 1,
+              "default": 1
+          },
+          {
+              "type": "header",
+              "content": "Tier Settings"
+          },
+          {
+              "type": "text",
+              "id": "tier_1_range",
+              "label": "Tier 1 Range",
+              "default": "$0 - $75"
+          },
+          {
+              "type": "text",
+              "id": "tier_1_discount",
+              "label": "Tier 1 Discount",
+              "default": "15% OFF"
+          },
+          {
+              "type": "text",
+              "id": "tier_2_range",
+              "label": "Tier 2 Range",
+              "default": "$76 - $99"
+          },
+          {
+              "type": "text",
+              "id": "tier_2_discount",
+              "label": "Tier 2 Discount",
+              "default": "20% OFF"
+          },
+          {
+              "type": "text",
+              "id": "tier_3_range",
+              "label": "Tier 3 Range",
+              "default": "$100 - $179"
+          },
+          {
+              "type": "text",
+              "id": "tier_3_discount",
+              "label": "Tier 3 Discount",
+              "default": "25% OFF"
+          },
+          {
+              "type": "text",
+              "id": "tier_4_range",
+              "label": "Tier 4 Range",
+              "default": "$180 +"
+          },
+          {
+              "type": "text",
+              "id": "tier_4_discount",
+              "label": "Tier 4 Discount",
+              "default": "30% OFF"
+          },
+         {
+      "type": "text",
+      "id": "time",
+      "label": "End Date (Format: YYYY-MM-DD HH:mm)",
+      "info": "Example: 2024-12-25 23:59 for December 25, 2024 at 11:59 PM",
+      "default": "2024-12-25 23:59"
+       },
+         {
+              "type": "header",
+              "content": "Spacing"
+          },
+          {
+              "type": "range",
+              "id": "pt",
+              "label": "Padding top",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "pb",
+              "label": "Padding bottom",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mt",
+              "label": "Margin top",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mb",
+              "label": "Margin bottom",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          }
+      ],
+      "presets": [
+          {
+              "name": "Promo Progress",
+              "category": "General"
+          }
+      ]
+  }
+  {% endschema %}
+  

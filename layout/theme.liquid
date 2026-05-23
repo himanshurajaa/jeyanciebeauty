@@ -1,0 +1,226 @@
+{% assign restricted_tag = 'restricted' %}
+{% assign is_customer_restricted = false %}
+{% if customer and customer.tags contains restricted_tag %}
+  {% assign is_customer_restricted = true %}
+{% endif %}
+{% unless is_customer_restricted %}
+<!doctype html>
+<html
+    {% if settings.browser_tab_enable %}data-inactive-tab-text="{{ settings.browser_tab_text }}"{% endif %}
+    dir="{% if settings.rtl_languages contains request.locale.iso_code %}rtl{% else %}ltr{% endif %}" 
+    lang="{{ request.locale.iso_code }}">
+<head>
+    {% if collection.handle == 'shop' 
+  or collection.handle == 'new-products' 
+  or collection.handle == 'top-rated' 
+  or collection.handle == 'frontpage' %}
+  <meta name="robots" content="noindex, follow">
+{% endif %}
+    <meta name="google-site-verification" content="t20Kzl3o2l0zWZVyyltq2l7mzVRGrMBghGf7JJV-etU" />
+    <meta name="facebook-domain-verification" content="i68nywdvsfsy8oz7zq1y2gze756ugw" />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="{{ settings.color_primary }}">
+
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    {%- unless settings.favicon == blank -%}
+        <link rel="icon" type="image/png" sizes="16x16" href="{{ settings.favicon | image_url: width: 16, height: 16, crop: 'center' }}">
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ settings.favicon | image_url: width: 32, height: 32, crop: 'center' }}">
+        <link rel="apple-touch-icon" sizes="180x180" href="{{ settings.favicon | image_url: width: 180, height: 180, crop: 'center' }}">
+    {%- endunless -%}
+
+    <title>
+        {{ page_title }}
+        {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
+        {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
+        {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
+    {% if page_description %}
+        <meta name="description" content="{{ page_description | escape }}">
+    {% endif %}
+
+    {% render 'meta-tags' %}
+    {% render 'breadcrumb-json-ld' %}
+    {{ content_for_header }}
+
+    {{ settings.social_tiktok_link }}
+    {{ settings.social_instagram_link }}
+    {{ settings.social_facebook_link }}
+
+    {% if settings.rtl_languages contains request.locale.iso_code %}
+        <link href="{{ 'vendor-bootstrap-rtl.min.css' | asset_url }}" rel="stylesheet">
+    {% else %}
+        <link href="{{ 'vendor-bootstrap.min.css' | asset_url }}" rel="stylesheet">
+    {% endif %}
+
+    <style>
+        :root {
+            {% if settings.color_light.lightness > 50 %}
+                --bs-border-color: var(--bs-light-darken-10);
+            {% else %}
+                --bs-border-color: var(--bs-light-lighten-5);
+            {% endif %}
+        }
+        {% if settings.protect_enabled %}
+            body {
+                user-select: none;
+            }
+        {% endif %}
+    </style>
+
+    <link href="{{ 'vendor-splide.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="{{ 'vendor-animate.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+    <link href="{{ 'variables.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'base.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'general.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'sections.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'collection.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'product.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'cart.css' | asset_url }}" rel="stylesheet">
+    <link href="{{ 'animate.min.css' | asset_url }}" rel="stylesheet">
+
+    {% if settings.rtl_languages contains request.locale.iso_code %}
+        <link href="{{ 'rtl.css' | asset_url }}" rel="stylesheet">
+    {% endif %}
+
+    <link href="{{ 'custom.css' | asset_url }}" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        Shopify.money_format = '{{ shop.money_format }}'
+        window.theme = {
+            product: {
+                addToCart: '{{ 'product.add_to_cart' | t }}',
+                addedToCart: '{{ 'product.added_to_cart' | t }}',
+                soldOut: '{{ 'product.sold_out' | t }}',
+                unavailable: '{{ 'product.unavailable' | t }}',
+                priceRegular: '{{ 'product.price_regular' | t }}',
+                priceFrom: '{{ 'product.price_from' | t }}',
+                priceSale: '{{ 'product.price_sale' | t }}',
+                save: '{{ 'product.save' | t }}',
+            }
+        }
+        {% if settings.protect_enabled %}
+            document.addEventListener('contextmenu', event => event.preventDefault());
+        {% endif %}
+        {% if request.design_mode %}
+            // WARNING: DO NOT REMOVE THIS CODE OTHERWISE YOUR THEME MIGHT STOP WORKING
+            window.ecomify_license_key = '{{ settings.license_key }}'
+        {% endif %}
+    </script>
+
+    {% if request.page_type == 'collection' %}
+        <link href="{{ 'vendor-nouislider.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+        <script src="{{ 'vendor-nouislider.min.js' | asset_url }}" defer></script>
+    {% endif %}
+
+    {% if request.page_type == 'product' %}
+        <link href="{{ 'vendor-glightbox.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+        <script src="{{ 'vendor-glightbox.min.js' | asset_url }}" defer></script>
+    {% endif %}
+
+    <script src="{{ 'shopify_common.js' | shopify_asset_url }}" defer></script>
+    <script src="{{ 'vendor-bootstrap.bundle.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'vendor-splide.min.js' | asset_url }}" defer></script>
+    <script src="{{ 'base.js' | asset_url }}" defer></script>
+    <script src="{{ 'general.js' | asset_url }}" defer></script>
+    <script src="{{ 'search.js' | asset_url }}" defer></script>
+    <script src="{{ 'sections.js' | asset_url }}" defer></script>
+    <script src="{{ 'collection.js' | asset_url }}" defer></script>
+    <script src="{{ 'product.js' | asset_url }}" defer></script>
+    <script src="{{ 'cart.js' | asset_url }}" defer></script>
+    <script src="{{ 'custom.js' | asset_url }}" defer></script>
+
+    {% if settings.wishlist_enable %}
+        <script src="{{ 'wishlist.js' | asset_url }}" defer></script>
+    {% endif %}
+  
+  <script src="https://js.afterpay.com/afterpay-1.x.js" async></script>
+
+
+  {% if template contains 'blog' and current_tags %}
+<meta name="robots" content="noindex, follow">
+{% endif %}
+
+
+
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "name": "JEYANCIE Beauty",
+ "url": "https://jeyanciebeauty.com/",
+ "image": "https://jeyanciebeauty.com/cdn/shop/files/logo.png",
+ "email": "support@jeyanciebeauty.com",
+ "address": {
+   "@type": "PostalAddress",
+   "streetAddress": "1400 Veterans Memorial Hwy Suite 134-510",
+   "addressLocality": "Mableton",
+   "addressRegion": "GA",
+   "postalCode": "30126",
+   "addressCountry": "US"
+ },
+ "founder": {
+   "@type": "Person",
+   "name": "Jennifer Yancie"
+ },
+ "areaServed": {
+   "@type": "Country",
+   "name": "United States"
+ }
+}
+</script>
+
+
+
+
+
+</head>
+
+<body class="{{ request.page_type | prepend: 'page-type-' }}" data-theme-version="production-3.4.2" data-shopify-editor="5712354869330:344">
+    <a class="visually-hidden-focusable" href="#main">
+        {{ 'general.accessibility.skip_content' | t }}
+    </a>
+    
+    {% sections 'header-group' %}
+
+
+    <main id="main">
+        {{ content_for_layout }}
+    </main>
+    
+    {% sections 'footer-group' %}
+
+    {% liquid
+        render 'offcanvas-cart'
+        render 'offcanvas-search'
+        render 'offcanvas-wishlist'
+        render 'ecomify-colors'
+    %}
+    {% if settings.show_snow_effect %}
+        <script src="{{ 'snow.js' | asset_url }}"></script>
+      {% endif %}
+
+      {% if settings.show_falling_leaves %}
+        <script src="{{ 'falling-leaves.js' | asset_url }}" defer></script>
+    {% endif %}
+
+
+   <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+      c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+      t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+      y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "rqpk7ctob0");
+  </script>
+
+  
+</body>
+</html>
+{% endunless %}

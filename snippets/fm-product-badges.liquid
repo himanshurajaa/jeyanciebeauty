@@ -1,0 +1,32 @@
+<style>
+    .pro_badge_{{ block.id }}{
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom:36px;
+        margin-top:30px;
+    }
+    .pro_badge_{{ block.id }} span{
+        padding: 7px 15px;
+        font-size: 12px;
+        color: #222222;
+        border-radius: 40px;
+        background: #D6C8BB;
+        border: 1px solid #E8D9BF;
+        display: inline-block;
+    }
+
+    @media(max-width:800px){
+        .pro_badge_{{ block.id }} span {
+            padding: 5px 13px;
+            font-size: 10px;
+        }
+    }
+</style>
+
+<div class="pro_badge_{{ block.id }}">
+    {% assign meta_badge = product.metafields.custom.fm_product_badges.value %}
+    {% for val in meta_badge %}
+        <span class="each_val">{{ val }}</span>
+    {% endfor %}
+</div>

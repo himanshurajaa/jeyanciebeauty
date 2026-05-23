@@ -1,0 +1,287 @@
+{% style %}
+    .fm-imggrid-{{ section.id }}{
+      padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+      margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+    }
+    .fm-imggrid-{{ section.id }} h2.title {
+        color: #212529;
+        text-align: center;
+        font-size: 32px;
+        line-height: 1.2;
+        text-transform: capitalize;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #2125291A;
+        margin-bottom: 40px;
+    }
+    .fm-imggrid-{{ section.id }} .collage-grid {
+        display: flex;
+        gap: 30px;
+    }
+    .fm-imggrid-{{ section.id }} .left-div, .fm-imggrid-{{ section.id }} .right-div {
+      gap: 30px;
+      display: flex;
+  }
+  .fm-imggrid-{{ section.id }} .left-div {
+      flex-direction: column;
+      width: calc({{section.settings.left_width}}% - 30px);
+  }
+  .fm-imggrid-{{ section.id }} .right-div {
+      flex-wrap: wrap;
+      width: calc({{section.settings.right_width}}% - 30px);
+      align-items: flex-end;
+      position: relative;
+  }
+  .fm-imggrid-{{ section.id }} .img-div.center-center {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .fm-imggrid-{{ section.id }} .img-div.bottom-center, 
+  .fm-imggrid-{{ section.id }} .img-div.center-center, 
+  .fm-imggrid-{{ section.id }} .img-div.bottom-right {
+    width: calc(51% - 24px);
+  }
+  .fm-imggrid-{{ section.id }} .collage-grid .img-div img {
+      display: flex;
+  }
+    @media only screen and (max-width: 1199px){
+    .fm-imggrid-{{ section.id }} .img-div.bottom-center, 
+    .fm-imggrid-{{ section.id }} .img-div.center-center, 
+    .fm-imggrid-{{ section.id }} .img-div.bottom-right {
+      width: calc(51% - 15px);
+    } 
+    .fm-imggrid-{{ section.id }} .left-div {
+      width: calc({{section.settings.left_width}}% - 25px);
+  }
+  .fm-imggrid-{{ section.id }} .right-div {
+      width: calc({{section.settings.right_width}}% - 35px);
+  }
+  .fm-imggrid-{{ section.id }} .collage-grid {
+        gap: 15px;
+  }
+  .fm-imggrid-{{ section.id }} .left-div, .fm-imggrid-{{ section.id }} .right-div {
+      gap: 15px;
+  }
+    }
+    @media only screen and (max-width: 750px){
+      .fm-imggrid-{{ section.id }}{
+        padding: {{ section.settings.padding-top | times: 0.5 | append: 'px' }} 0 {{ section.settings.padding-bottom | times: 0.5 | append: 'px' }};
+        margin: {{ section.settings.margin-top | times: 0.5 | append: 'px' }} 0 {{ section.settings.margin-bottom | times: 0.5 | append: 'px' }};
+      }
+      .fm-imggrid-{{ section.id }} h2.title {
+        font-size: 24px;
+        margin-bottom: 30px;
+      }
+      .fm-imggrid-{{ section.id }} .collage-grid {
+          flex-direction: column;
+      }
+      .fm-imggrid-{{ section.id }} .right-div, .fm-imggrid-{{ section.id }} .left-div {
+        width: 100%;
+        gap: 15px;
+      }
+      .fm-imggrid-{{ section.id }} .right-div {
+          flex-direction: column;
+      }
+      .fm-imggrid-{{ section.id }}  .img-div.center-center {
+          position: unset;
+          top: 50%;
+          transform: unset;
+      }
+      .fm-imggrid-{{ section.id }} .img-div.bottom-center, 
+      .fm-imggrid-{{ section.id }} .img-div.center-center, 
+      .fm-imggrid-{{ section.id }} .img-div.bottom-right {
+        width: 100%;
+      }
+    }
+{% endstyle %}
+<section class="fm-imggrid-{{ section.id }} color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="container main-content">
+    <h2 class="title">{{ section.settings.title }}</h2>
+    <div class="collage-grid">
+      <div class="left-div">
+        {% for block in section.blocks %}
+          {% if block.settings.position == 'left' %}
+            {% if block.settings.image != blank %}
+              <div class="img-div {{ block.settings.vertical_position }}-{{ block.settings.horizontal_position }}">
+                <a class="atag-four" href="{{ block.settings.image | image_url }}" data-fancybox="fm-gallery">
+                  <img
+                    src="{{ block.settings.image | image_url }}"
+                    alt="Left Image"
+                    loading="lazy"
+                    width="100%"
+                    height="auto"
+                  >
+                </a>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="right-div">
+        {% for block in section.blocks %}
+          {% if block.settings.position == 'right' %}
+            {% if block.settings.image != blank %}
+              <div class="img-div {{ block.settings.vertical_position }}-{{ block.settings.horizontal_position }}">
+                <a class="atag-four" href="{{ block.settings.image | image_url }}" data-fancybox="fm-gallery">
+                <img
+                  src="{{ block.settings.image | image_url }}"
+                  alt="Right Image"
+                  loading="lazy"
+                  width="100%"
+                  height="auto"
+                  
+                >
+                </a>
+              </div>
+            {% endif %}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  Fancybox.bind('[data-fancybox]', {});
+</script>
+{% schema %}
+{
+  "name": "FM Image Grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding-top",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "number",
+      "id": "left_width",
+      "label": "Left Part Width"
+    },
+    {
+      "type": "number",
+      "id": "right_width",
+      "label": "Right Part Width"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "select",
+          "id": "position",
+          "label": "Image Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        },
+        {
+          "type": "select",
+          "id": "vertical_position",
+          "label": "Image Vertical Position",
+          "options": [
+            {
+              "value": "top",
+              "label": "Top"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "bottom",
+              "label": "Bottom"
+            }
+          ],
+          "default": "top"
+        },
+        {
+          "type": "select",
+          "id": "horizontal_position",
+          "label": "Image Horizontal Position",
+          "options": [
+            {
+              "value": "left",
+              "label": "Left"
+            },
+            {
+              "value": "center",
+              "label": "Center"
+            },
+            {
+              "value": "right",
+              "label": "Right"
+            }
+          ],
+          "default": "left"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FM Image Grid"
+    }
+  ]
+}
+{% endschema %}

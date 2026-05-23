@@ -1,0 +1,1000 @@
+
+{% comment %}
+---------------------------------------------------------
+Copyright © 2024 Ecomify Theme. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+---------------------------------------------------------
+{% endcomment %}
+{% liquid
+  assign pt = section.settings.pt | prepend: 'pt-'
+  assign pb = section.settings.pb | prepend: 'pb-'
+  assign mt = section.settings.mt | prepend: 'mt-'
+  assign mb = section.settings.mb | prepend: 'mb-'
+
+  assign bg_color = section.settings.bg_color
+
+  if section.settings.bg_gradient
+    assign bg_color = bg_color | append: ' bg-gradient'
+  endif
+
+  if customer
+    assign show_section = section.settings.access_members
+  else
+    assign show_section = section.settings.access_guests
+  endif
+
+  assign visibility = ''
+
+  if section.settings.visibility_xs == false
+    assign visibility = 'd-none'
+  endif
+
+  if section.settings.visibility_md
+    assign visibility = ' d-md-block' | prepend: visibility
+  else
+    assign visibility = ' d-md-none' | prepend: visibility
+  endif
+
+  if section.settings.visibility_lg
+    assign visibility = ' d-lg-block' | prepend: visibility
+  else
+    assign visibility = ' d-lg-none' | prepend: visibility
+  endif
+%}
+
+{% if show_section %}
+  <style>
+        {% unless section.settings.bg_image_desktop == blank %}
+        @media (min-width: 768px) {
+          #media-navigation-new-{{ section.id }} {
+            background-image: url({{ section.settings.bg_image_desktop | img_url: '1600x' }});
+            background-size: cover;
+            background-attachment: fixed;
+          }
+        }
+    {% endunless %}
+        {% unless section.settings.bg_image_mobile == blank %}
+        @media (max-width: 767px) {
+          #media-navigation-new-{{ section.id }} {
+            background-image: url({{ section.settings.bg_image_mobile | img_url: '800x' }});
+            background-size: cover;
+            background-attachment: scroll;
+          }
+        }
+    {% endunless %}
+    .video-container {
+    	position: relative;
+    }
+
+    .video-overlay {
+    	position: absolute;
+    	top: 0;
+    	left: 0;
+    	width: 100%;
+    	height: 100%;
+    	display: flex;
+    	justify-content: center;
+    	align-items: center;
+    	background-color: rgba(0, 0, 0, 0.5);
+    }
+
+    .video-thumbnail {
+    	width: 100%;
+    	height: 100%;
+    	object-fit: cover;
+    }
+
+    .play-button {
+    	position: absolute;
+    	background: none;
+    	border: none;
+    	cursor: pointer;
+    	color: white;
+    }
+
+    .play-button svg:hover {
+    	transform: scale(0.89);
+    	transition: all .2s;
+    }
+
+    .tab-scroll-wrapper {
+    	overflow: hidden;
+    }
+
+    .tab-scroll-container {
+    	overflow-x: auto;
+    	overflow-y: hidden;
+    	white-space: nowrap;
+    	-webkit-overflow-scrolling: touch;
+    	scrollbar-width: none;
+    	-ms-overflow-style: none;
+    	display: inline-flex;
+    	flex-wrap: nowrap;
+    	display: flex;
+
+    }
+
+    .tab-scroll-container::-webkit-scrollbar {
+    	display: none;
+    }
+
+    .tab-scroll-container .nav-pills {
+    	display: inline-flex;
+    }
+
+    .tab-scroll-container .nav-item {
+    	float: none;
+    	display: inline-block;
+    }
+
+
+    @media (max-width: 767px) {
+    	.tab-scroll-container {
+    		padding-left: 0;
+    		padding-right: 0;
+    	}
+
+    	.tab-scroll-container .nav-link {
+    		margin-right: 5px;
+    	}
+    }
+
+    .tab-scroll-wrapper {
+    	overflow-x: auto;
+    	-webkit-overflow-scrolling: touch;
+    	scrollbar-width: none;
+    	-ms-overflow-style: none;
+    }
+
+    .tab-scroll-wrapper::-webkit-scrollbar {
+    	display: none;
+    }
+
+    .tab-scroll-container .nav-pills {
+    	display: flex;
+    	flex-wrap: nowrap;
+    }
+
+    .tab-scroll-container .nav-item {
+    	flex: 0 0 auto;
+    }
+
+    .tab-scroll-container .nav-link {
+    	white-space: nowrap;
+    	margin-right: 10px;
+    }
+
+    @media (max-width: 767px) {
+    	.tab-scroll-container .nav-link {
+    		margin-right: 5px;
+    	}
+    }
+    }
+
+    .tab-content-wrapper {
+    	display: flex;
+    	flex-direction: column;
+    }
+
+    .text-start .tab-content-wrapper {
+    	align-items: flex-start;
+    }
+
+    .text-center .tab-content-wrapper {
+    	align-items: center;
+    }
+
+    .text-end .tab-content-wrapper {
+    	align-items: flex-end;
+    }
+
+    .tab-pane {
+    	width: 100%;
+    }
+
+    .text-center .tab-scroll-wrapper {
+    	justify-content: center;
+    }
+
+    .text-end .tab-scroll-wrapper {
+    	justify-content: flex-end;
+    }
+    }
+
+    .tab-scroll-wrapper {
+    	display: flex;
+    	overflow-x: auto;
+    	-webkit-overflow-scrolling: touch;
+    	scrollbar-width: none;
+    	-ms-overflow-style: none;
+    }
+
+    .tab-scroll-wrapper::-webkit-scrollbar {
+    	display: none;
+    }
+
+    .tab-scroll-container {
+    	display: inline-flex;
+    	flex-wrap: nowrap;
+    }
+
+    @media (min-width: 992px) {
+    	.text-start .tab-scroll-wrapper {
+    		justify-content: flex-start;
+    	}
+
+
+    	.text-start .tab-scroll-container,
+    	.text-center .tab-scroll-container,
+    	.text-end .tab-scroll-container {
+    		flex: 0 1 auto;
+    	}
+    }
+
+    @media (max-width: 991px) {
+    	.tab-scroll-wrapper {
+    		justify-content: flex-start !important;
+    	}
+
+    	.tab-scroll-container {
+    		flex: 0 0 auto;
+    	}
+    }
+
+    .tab-scroll-container .nav-pills {
+    	display: inline-flex;
+    	flex-wrap: nowrap;
+    }
+
+    .tab-scroll-container .nav-item {
+    	flex: 0 0 auto;
+    }
+
+    .tab-scroll-container .nav-link {
+    	white-space: nowrap;
+    	margin-right: 10px;
+    }
+
+    @media (max-width: 767px) {
+    	.tab-scroll-container .nav-link {
+    		margin-right: 5px;
+    	}
+    }
+  </style>
+  <section
+    id="media-navigation-new-{{ section.id }}"
+    class="media-navigation-new {{ bg_color }} {{ section.settings.text_align }} {{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ visibility }}"
+  >
+    <div class="{{ section.settings.container }}">
+      <div class="mx-auto" style="max-width: {{ section.settings.max_width }}px">
+        {% render 'section-header' %}
+        <div class="row">
+          <div class="col-12 {% if section.settings.tab_order == 'top' %}order-1{% else %}order-2 mt-3{% endif %}">
+            <div class="tab-scroll-wrapper">
+              <div class="tab-scroll-container">
+                <ul
+                  class="nav nav-pills"
+                  id="pills-tab-{{ section.id }}"
+                  role="tablist"
+                >
+                  {% for block in section.blocks %}
+                    <li class="nav-item" role="presentation">
+                      <button
+                        class="nav-link {% if forloop.first %}active{% endif %}"
+                        id="pills-{{ block.id }}-tab"
+                        data-bs-toggle="pill"
+                        data-bs-target="#pills-{{ block.id }}"
+                        type="button"
+                        role="tab"
+                        aria-controls="pills-{{ block.id }}"
+                        aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                      >
+                        {{ block.settings.title }}
+                      </button>
+                    </li>
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 {% if section.settings.tab_order == 'top' %}order-2 mt-4{% else %}order-1{% endif %}">
+            <div class="tab-content-wrapper">
+              <div class="tab-content" id="pills-tabContent-{{ section.id }}">
+                {% for block in section.blocks %}
+                  {%- capture youtube_params -%}
+              ?enablejsapi=1&autoplay={%- if block.settings.video_autoplay -%}1{%- else -%}0{%- endif -%}&controls={%- if block.settings.video_controls -%}1{%- else -%}0{%- endif -%}&loop={%- if block.settings.video_loop -%}1{%- else -%}0{%- endif -%}&mute={%- if block.settings.video_muted -%}1{%- else -%}0{%- endif -%}
+            {%- endcapture -%}
+                  {%- capture vimeo_params -%}
+              ?api=1&autoplay={%- if block.settings.video_autoplay -%}1{%- else -%}0{%- endif -%}&controls={%- if block.settings.video_controls -%}1{%- else -%}0{%- endif -%}&loop={%- if block.settings.video_loop -%}1{%- else -%}0{%- endif -%}&mute={%- if block.settings.video_muted -%}1{%- else -%}0{%- endif -%}
+            {%- endcapture -%}
+                  {% liquid
+                    if block.settings.external_video.type == 'youtube'
+                      assign video_params = youtube_params
+                      assign video_src = 'https://www.youtube.com/embed/' | append: block.settings.external_video.id | append: video_params | strip | strip_newlines
+                      assign video_thumb = 'https://img.youtube.com/vi/' | append: block.settings.external_video.id | append: '/maxresdefault.jpg'
+                    elsif block.settings.external_video.type == 'vimeo'
+                      assign video_params = vimeo_params
+                      assign video_src = 'https://player.vimeo.com/video/' | append: block.settings.external_video.id | append: video_params | strip | strip_newlines
+                      assign video_thumb = 'https://vumbnail.com/' | append: block.settings.external_video.id | append: '_large.jpg'
+                    else
+                      assign video_src = block.settings.video
+                    endif
+
+                    if block.settings.video_thumb != null
+                      assign video_thumb = block.settings.video_thumb | image_url: width: 1200
+                    endif
+                  %}
+
+                  <div
+                    class="tab-pane fade {% if forloop.first %}show active{% endif %}"
+                    id="pills-{{ block.id }}"
+                    role="tabpanel"
+                    aria-labelledby="pills-{{ block.id }}-tab"
+                    tabindex="0"
+                  >
+                    {% if block.settings.video != 'blank' and block.settings.external_video == null %}
+                      <div
+                        class="overflow-hidden ratio mt-6 mt-md-0 {{ block.settings.video_ratio }}"
+                      >
+                        <video
+                          poster="{{ block.settings.video.preview_image | image_url: width: 960 }}"
+                          crossorigin="anonymous"
+                          preload="metadata"
+                          class="{{ block.settings.video_border }} {% if block.settings.lazyload %}lazy{% endif %}"
+                          {% if block.settings.video_controls %}
+                            controls
+                          {% endif %}
+                          {% if block.settings.video_autoplay %}
+                            autoplay
+                          {% endif %}
+                          {% if block.settings.video_playsinline %}
+                            playsinline
+                          {% endif %}
+                          {% if block.settings.video_loop %}
+                            loop
+                          {% endif %}
+                          {% if block.settings.video_muted %}
+                            muted
+                          {% endif %}
+                        >
+                          {% comment %}theme-check-disable{% endcomment %}
+                          {% for source in block.settings.video.sources %}
+                            <source
+                              src="{{ source.url }}"
+                              type="{{ source.mime_type }}"
+                            >
+                          {% endfor %}
+                          {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
+                          <img
+                            src="{{ block.settings.video.preview_image | image_url: width: 960 }}"
+                            width="960"
+                            height="{{ 960 | divided_by: block.settings.video.preview_image.aspect_ratio | round }}"
+                            alt="{{ block.settings.video.preview_image.alt }}"
+                            loading="{% if block.settings.lazyload %}lazy{% else %}eager{% endif %}"
+                            fetchpriority="{% if forloop.first %}high{% else %}low{% endif %}"
+                          >
+                          {% comment %}theme-check-enable ImgLazyLoading{% endcomment %}
+                          {% comment %}theme-check-enable{% endcomment %}
+                        </video>
+                      </div>
+                    {% elsif block.settings.external_video.type == 'vimeo'
+                      or block.settings.external_video.type == 'youtube'
+                    %}
+                      <div class="ratio {{ block.settings.video_ratio }} video-container">
+                        <iframe
+                          class="{{ block.settings.video_border }}"
+                          src="{{ video_src }}"
+                          width="960"
+                          height="{{ 960 | divided_by: block.settings.video_mobile.preview_image.aspect_ratio | round }}"
+                          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                          frameborder="0"
+                          allowfullscreen
+                          loading="lazy"
+                        ></iframe>
+                        {% unless block.settings.video_autoplay %}
+                          <div
+                            class="video-overlay {{ block.settings.video_border }}"
+                            data-video-type="{{ block.settings.external_video.type }}"
+                          >
+                            <img
+                              src="{{ video_thumb }}"
+                              alt="Video Thumbnail"
+                              width="960"
+                              height="{{ 960 | divided_by: block.settings.video_mobile.preview_image.aspect_ratio | round }}"
+                              class="video-thumbnail {{ block.settings.video_border }}"
+                              loading="lazy"
+                            >
+
+                            <button class="play-button bg-primary p-5 rounded-circle text-white">
+                              <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                width="48"
+                                height="48"
+                                fill="currentColor"
+                                class="bi bi-play-btn-fill"
+                                viewBox="0 0 16 16"
+                              >
+                                <path d="M0 12V4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2m6.79-6.907A.5.5 0 0 0 6 5.5v5a.5.5 0 0 0 .79.407l3.5-2.5a.5.5 0 0 0 0-.814z"/>
+                              </svg>
+                            </button>
+                          </div>
+                        {% endunless %}
+                      </div>
+                    {% endif %}
+                    <div class="{{ section.settings.text_align }} mt-3">
+                      <div class="{{ block.settings.description_font_size_mobile | prepend: 'fs-' }} {{ block.settings.description_font_size_desktop | prepend: 'fs-lg-' }}">
+                        {{ block.settings.title }}
+                      </div>
+                      <div class="description rte mt-2 text-muted {{ block.settings.description_font_size_mobile | prepend: 'fs-' }} {{ block.settings.description_font_size_desktop | prepend: 'fs-lg-' }}">
+                        <p>
+                          {{ block.settings.description }}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                {% endfor %}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script defer="defer">
+    document.addEventListener('DOMContentLoaded', function() {
+      const tabContainer = document.getElementById('pills-tab-{{ section.id }}');
+      const contentContainer = document.getElementById('pills-tabContent-{{ section.id }}');
+
+      if (tabContainer && contentContainer) {
+        function pauseAllVideos() {
+          const videos = contentContainer.querySelectorAll('video');
+          const iframes = contentContainer.querySelectorAll('iframe');
+          const videoOverlays = contentContainer.querySelectorAll('.video-overlay');
+
+          videos.forEach((video) => {
+            video.pause();
+          });
+
+          iframes.forEach((iframe) => {
+            if (iframe.src.includes('youtube.com')) {
+              iframe.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', '*');
+            } else if (iframe.src.includes('player.vimeo.com')) {
+              iframe.contentWindow.postMessage('{"method":"pause"}', '*');
+            }
+          });
+
+          videoOverlays.forEach((overlay) => {
+            overlay.style.display = 'flex';
+          });
+        }
+
+        function playVideo(video) {
+          if (video.tagName === 'VIDEO') {
+            video.play();
+          } else if (video.tagName === 'IFRAME') {
+            if (video.src.includes('youtube.com')) {
+              video.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+            } else if (video.src.includes('player.vimeo.com')) {
+              video.contentWindow.postMessage('{"method":"play"}', '*');
+            }
+            const overlay = video.closest('.video-container').querySelector('.video-overlay');
+            if (overlay) {
+              overlay.style.display = 'none';
+            }
+          }
+        }
+
+        contentContainer.addEventListener('click', function(event) {
+          const playButton = event.target.closest('.play-button');
+          if (playButton) {
+            const videoContainer = playButton.closest('.video-container');
+            if (videoContainer) {
+              const video = videoContainer.querySelector('video, iframe');
+              if (video) {
+                playVideo(video);
+              }
+            }
+          }
+        });
+
+        tabContainer.addEventListener('show.bs.tab', function (event) {
+          pauseAllVideos();
+        });
+
+        tabContainer.addEventListener('shown.bs.tab', function (event) {
+          const activePane = event.target.getAttribute('data-bs-target');
+          const activeTab = document.querySelector(activePane);
+
+          if (activeTab) {
+            const video = activeTab.querySelector('video, iframe');
+            if (video) {
+              if ((video.tagName === 'VIDEO' && video.autoplay) ||
+                  (video.tagName === 'IFRAME' && video.src.includes('autoplay=1'))) {
+                playVideo(video);
+              } else {
+                const overlay = video.closest('.video-container').querySelector('.video-overlay');
+                if (overlay) {
+                  overlay.style.display = 'flex';
+                }
+              }
+            }
+          }
+        });
+
+        // Initial play for autoplay videos in the first active tab
+        const initialActiveTab = contentContainer.querySelector('.tab-pane.active');
+        if (initialActiveTab) {
+          const initialVideo = initialActiveTab.querySelector('video, iframe');
+          if (initialVideo) {
+            if ((initialVideo.tagName === 'VIDEO' && initialVideo.autoplay) ||
+                (initialVideo.tagName === 'IFRAME' && initialVideo.src.includes('autoplay=1'))) {
+              playVideo(initialVideo);
+            }
+          }
+        }
+
+        // Enable drag scrolling for touch devices
+        let isDragging = false;
+        let startX, scrollLeft;
+
+        tabContainer.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          startX = e.pageX - tabContainer.offsetLeft;
+          scrollLeft = tabContainer.scrollLeft;
+        });
+
+        tabContainer.addEventListener('mouseleave', () => {
+          isDragging = false;
+        });
+
+        tabContainer.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        tabContainer.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          e.preventDefault();
+          const x = e.pageX - tabContainer.offsetLeft;
+          const walk = (x - startX) * 2; // Scroll speed
+          tabContainer.scrollLeft = scrollLeft - walk;
+        });
+
+        tabContainer.addEventListener('touchstart', (e) => {
+          isDragging = true;
+          startX = e.touches[0].pageX - tabContainer.offsetLeft;
+          scrollLeft = tabContainer.scrollLeft;
+        });
+
+        tabContainer.addEventListener('touchend', () => {
+          isDragging = false;
+        });
+
+        tabContainer.addEventListener('touchmove', (e) => {
+          if (!isDragging) return;
+          const x = e.touches[0].pageX - tabContainer.offsetLeft;
+          const walk = (x - startX) * 2; // Scroll speed
+          tabContainer.scrollLeft = scrollLeft - walk;
+        });
+      }
+
+      function scrollToActiveTab() {
+        const activeTab = document.querySelector('#pills-tab-{{ section.id }} .nav-link.active');
+        if (activeTab) {
+          const scrollWrapper = document.querySelector('.tab-scroll-wrapper');
+          const tabPosition = activeTab.offsetLeft;
+          const tabWidth = activeTab.offsetWidth;
+          const containerWidth = scrollWrapper.offsetWidth;
+
+          scrollWrapper.scrollTo({
+            left: tabPosition - containerWidth / 2 + tabWidth / 2,
+            behavior: 'smooth'
+          });
+        }
+      }
+
+      if (tabContainer) {
+        tabContainer.addEventListener('shown.bs.tab', scrollToActiveTab);
+      }
+
+      scrollToActiveTab();
+    });
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Media Navigation new",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "select",
+      "id": "tab_order",
+      "label": "Tab position",
+      "default": "top",
+      "options": [
+        { "value": "top", "label": "Top" },
+        { "value": "bottom", "label": "Bottom" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "bg-body text-body",
+      "options": [
+        { "group": "Light", "value": "bg-body text-body", "label": "Body" },
+        { "group": "Light", "value": "bg-white text-body", "label": "White" },
+        { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+        { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+        { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+        { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" },
+        { "group": "Alert", "value": "bg-success text-white", "label": "Success" },
+        { "group": "Alert", "value": "bg-warning text-white", "label": "Warning" },
+        { "group": "Alert", "value": "bg-danger text-white", "label": "Danger" },
+        { "group": "Alert", "value": "bg-info text-white", "label": "Info" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Background image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background image (Mobile)"
+    },
+    {
+      "type": "checkbox",
+      "id": "bg_gradient",
+      "label": "Background gradient",
+      "default": false,
+      "info": "Will not apply to light colors"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Container" },
+        { "value": "container-fluid", "label": "Fluid" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "max_width",
+      "label": "Max width (px)",
+      "info": "Adjust container width (in pixels)",
+      "default": "960"
+    },
+    {
+      "type": "select",
+      "id": "text_align",
+      "label": "Text align",
+      "default": "text-center",
+      "options": [
+        { "value": "text-start", "label": "Left" },
+        { "value": "text-center", "label": "Center" },
+        { "value": "text-end", "label": "Right" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "Media Navigation"
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_mobile",
+      "label": "Title font-size | mobile",
+      "min": 1,
+      "max": 12,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "title_font_size_desktop",
+      "label": "Title font-size | desktop",
+      "min": 1,
+      "max": 12,
+      "default": 8
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "Description (optional)",
+      "default": "<p>Add an optional description to this section</p>"
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_mobile",
+      "label": "Description font-size | mobile",
+      "min": 1,
+      "max": 12,
+      "default": 2
+    },
+    {
+      "type": "range",
+      "id": "description_font_size_desktop",
+      "label": "Description font-size | desktop",
+      "min": 1,
+      "max": 12,
+      "default": 2
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Animation",
+      "default": "animate__fadeInRight",
+      "options": [
+        { "group": "Disabled", "value": "", "label": "No animation" },
+        { "group": "Fade", "value": "animate__fadeIn", "label": "Fade In" },
+        { "group": "Fade", "value": "animate__fadeInDown", "label": "Fade-in-down" },
+        { "group": "Fade", "value": "animate__fadeInLeft", "label": "Fade-in-left" },
+        { "group": "Fade", "value": "animate__fadeInRight", "label": "Fade-in-right" },
+        { "group": "Fade", "value": "animate__fadeInUp", "label": "Fade-in-up" },
+        { "group": "Zoom", "value": "animate__zoomIn", "label": "Zoom-in" },
+        { "group": "Zoom", "value": "animate__zoomInDown", "label": "Zoom-in-down" },
+        { "group": "Zoom", "value": "animate__zoomInLeft", "label": "Zoom-in-left" },
+        { "group": "Zoom", "value": "animate__zoomInRight", "label": "Zoom-in-right" },
+        { "group": "Zoom", "value": "animate__zoomInUp", "label": "Zoom-in-up" },
+        { "group": "Back", "value": "animate__backInDown", "label": "Back-in-down" },
+        { "group": "Back", "value": "animate__backInLeft", "label": "Back-in-left" },
+        { "group": "Back", "value": "animate__backInRight", "label": "Back-in-right" },
+        { "group": "Back", "value": "animate__backInUp", "label": "Back-in-up" },
+        { "group": "Bounce", "value": "animate__bounceIn", "label": "Bounce-in" },
+        { "group": "Bounce", "value": "animate__bounceInDown", "label": "Bounce-in-down" },
+        { "group": "Bounce", "value": "animate__bounceInLeft", "label": "Bounce-in-left" },
+        { "group": "Bounce", "value": "animate__bounceInRight", "label": "Bounce-in-right" },
+        { "group": "Bounce", "value": "animate__bounceInUp", "label": "Bounce-in-up" },
+        { "group": "LightSpeed", "value": "animate__lightSpeedInLeft", "label": "LightSpeed-in-left" },
+        { "group": "LightSpeed", "value": "animate__lightSpeedInRight", "label": "LightSpeed-in-right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "animation_speed",
+      "label": "Animation speed",
+      "default": "animate__fast",
+      "options": [
+        { "value": "animate__slower", "label": "Slower" },
+        { "value": "animate__slow", "label": "Slow" },
+        { "value": "", "label": "Normal" },
+        { "value": "animate__fast", "label": "Fast" },
+        { "value": "animate__faster", "label": "Faster" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Visibility",
+      "info": "Show/hide this section based on the screen resolution"
+    },
+    {
+      "type": "checkbox",
+      "id": "visibility_xs",
+      "label": "Show on mobile",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "visibility_md",
+      "label": "Show on tablet",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "visibility_lg",
+      "label": "Show on desktop",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Padding top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mt",
+      "label": "Margin top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Access"
+    },
+    {
+      "type": "checkbox",
+      "id": "access_guests",
+      "label": "Guests",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "access_members",
+      "label": "Members",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "header",
+          "content": "Video"
+        },
+        {
+          "type": "image_picker",
+          "id": "poster",
+          "label": "Video Poster"
+        },
+        {
+          "type": "checkbox",
+          "id": "lazyload",
+          "label": "Lazy load",
+          "default": false
+        },
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video",
+          "info": "will override YouTube and Vimeo. Leave empty to use Vimeo or YouTube"
+        },
+        {
+          "type": "video_url",
+          "id": "external_video",
+          "label": "Video link",
+          "accept": [
+            "youtube", "vimeo"
+          ],
+          "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+        },
+        {
+          "type": "checkbox",
+          "id": "video_controls",
+          "label": "Controls",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_autoplay",
+          "label": "Autoplay",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_playsinline",
+          "label": "Playsinline",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_loop",
+          "label": "Loop",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "video_muted",
+          "label": "Muted",
+          "default": true
+        },
+        {
+          "type": "select",
+          "id": "video_ratio",
+          "label": "Video ratio",
+          "default": "ratio-16x9",
+          "options": [
+            { "value": "ratio-1x1", "label": "1x1" },
+            { "value": "ratio-4x3", "label": "4x3" },
+            { "value": "ratio-16x9", "label": "16x9" },
+            { "value": "ratio-21x9", "label": "21x9" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "video_border",
+          "label": "Video border",
+          "default": "",
+          "options": [
+            { "value": "", "label": "Square" },
+            { "value": "rounded", "label": "Rounded" },
+            { "value": "img-thumbnail", "label": "Thumbnail" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Text"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_mobile",
+          "label": "Title font-size | mobile",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_desktop",
+          "label": "Title font-size | desktop",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Title"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "The design features modern and stylish elements, showcasing a combination of diverse media like images, videos, and articles. The color palette is professional and elegant, perfectly aligned with e-commerce aesthetic standards. Discreet icons representing the different media types are integrated for a clean and easy-to-navigate layout. Videos are prominently featured."
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_mobile",
+          "label": "Description font-size | mobile",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_desktop",
+          "label": "Description font-size | desktop",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "media navigation new",
+      "category": "Media"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,62 @@
+{% if article.tags.size > 0 %}
+
+<div class="related-blogs-wrapper">
+
+  <h2>Related Articles</h2>
+
+  <div class="related-blogs-grid">
+
+    {% assign displayed_articles = 0 %}
+    {% assign max_articles = 3 %}
+
+    {% for related_article in blog.articles %}
+
+      {% if related_article.id != article.id %}
+
+        {% assign match_found = false %}
+
+        {% for tag in article.tags %}
+
+          {% if related_article.tags contains tag %}
+            {% assign match_found = true %}
+          {% endif %}
+
+        {% endfor %}
+
+        {% if match_found and displayed_articles < max_articles %}
+
+          <div class="related-blog-card">
+
+            <a href="{{ related_article.url }}">
+
+              {% if related_article.image %}
+
+                <img
+                  src="{{ related_article.image | image_url: width: 600 }}"
+                  alt="{{ related_article.title }}"
+                  loading="lazy"
+                >
+
+              {% endif %}
+
+              <h3>
+                {{ related_article.title }}
+              </h3>
+
+            </a>
+
+          </div>
+
+          {% assign displayed_articles = displayed_articles | plus: 1 %}
+
+        {% endif %}
+
+      {% endif %}
+
+    {% endfor %}
+
+  </div>
+
+</div>
+
+{% endif %}

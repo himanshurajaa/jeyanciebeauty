@@ -1,0 +1,885 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+  assign pt = section.settings.pt | prepend: 'pt-'
+  assign pb = section.settings.pb | prepend: 'pb-'
+  assign mt = section.settings.mt | prepend: 'mt-'
+  assign mb = section.settings.mb | prepend: 'mb-'
+
+  assign bg_color = section.settings.bg_color
+
+  if section.settings.bg_gradient
+    assign bg_color = bg_color | append: ' bg-gradient'
+  endif
+
+  if customer
+    assign show_section = section.settings.access_members
+  else
+    assign show_section = section.settings.access_guests
+  endif
+%}
+
+{% unless section.settings.bg_image_desktop == blank %}
+  <style>
+    @media (min-width: 768px) {
+      #image-with-text-{{ section.id }} {
+        background-image: url({{ section.settings.bg_image_desktop | img_url: '1600x' }});
+        background-size: cover;
+        background-attachment: fixed;
+      }
+    }
+  </style>
+{% endunless %}
+
+{% unless section.settings.bg_image_mobile == blank %}
+  <style>
+    @media (max-width: 767px) {
+      #image-with-text-{{ section.id }} {
+        background-image: url({{ section.settings.bg_image_mobile | img_url: '800x' }});
+        background-size: cover;
+        background-attachment: scroll;
+      }
+    }
+  </style>
+{% endunless %}
+
+{% if section.settings.show_circular_text %}
+  <style>
+    .circular-text-container {
+      position: absolute;
+      z-index: 1;
+      width: 180px;
+      height: 180px;
+      pointer-events: none;
+      animation: rotate 20s linear infinite;
+    }
+    .circular-text-container svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .circular-text-container path {
+      fill: none;
+    }
+    .circular-text-container text {
+      fill: {{ section.settings.circular_text_color }};
+      font-size: {{ section.settings.circular_text_font_size_mobile | times: 2 | plus: 10 }}px;
+      text-transform: {{ section.settings.circular_text_transform }};
+      letter-spacing: 2px;
+    }
+    @media (min-width: 992px) {
+      .circular-text-container text {
+        font-size: {{ section.settings.circular_text_font_size_desktop | times: 2 | plus: 10 }}px;
+      }
+    }
+    @keyframes rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    /* Position-specific styles */
+    .circular-text-outside {
+      transform: translate(-50%, -50%);
+    }
+    .circular-text-inside {
+      transform: translate(50%, 50%);
+    }
+    .circular-text-center {
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+  </style>
+{% endif %}
+
+{% if show_section %}
+  <section
+    id="image-with-text-{{ section.id }}"
+    class="image-with-text enter-view overflow-hidden {{ bg_color }} {{ pt }} {{ pb }} {{ mt }} {{ mb }}"
+  >
+    <div class="{{ section.settings.container }}" style="max-width: {{ section.settings.max_width }}px;">
+      <div class="row align-items-center">
+        {% for block in section.blocks %}
+          {% if block.type == 'image' or block.type == 'video' %}
+            <div
+              class="
+                {% if section.settings.desktop_layout == '1/2' %}col-lg-6{% else %}col-lg-4{% endif %}
+                mb-6 mb-lg-0
+              "
+              data-block-type="{{ block.type }}"
+              {{ block.shopify_attributes }}
+            >
+              <div
+                class="{% unless section.settings.animation == '' %}animate__animated animate__faster opacity-0{% endunless %} position-relative"
+                data-animate-class="{{ section.settings.animation }}"
+                style="animation-delay: 0ms"
+              >
+                {% if section.settings.show_circular_text %}
+                  {% assign position = section.settings.circular_text_position %}
+                  {% assign style = '' %}
+
+                  {% case position %}
+                    {% when 'top-left-out' %}
+                      {% assign style = 'top: -60px; left: -60px;' %}
+                    {% when 'top-right-out' %}
+                      {% assign style = 'top: -60px; right: -60px;' %}
+                    {% when 'bottom-left-out' %}
+                      {% assign style = 'bottom: -50px; left: -50px;' %}
+                    {% when 'bottom-right-out' %}
+                      {% assign style = 'bottom: -90px; right: -90px;' %}
+                    {% when 'top-left-in' %}
+                      {% assign style = 'top: 20px; left: 20px;' %}
+                    {% when 'top-right-in' %}
+                      {% assign style = 'top: 20px; right: 20px;' %}
+                    {% when 'bottom-left-in' %}
+                      {% assign style = 'bottom: 20px; left: 20px;' %}
+                    {% when 'bottom-right-in' %}
+                      {% assign style = 'bottom: 20px; right: 20px;' %}
+                    {% when 'center' %}
+                      {% assign style = 'top: 50%; left: 50%; transform: translate(-50%, -50%);' %}
+                  {% endcase %}
+
+                  <!-- Add circular text here -->
+                  <div class="circular-text-container" style="{{ style }}">
+                    <svg viewBox="0 0 100 100">
+                      <path id="circle-{{ section.id }}" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" />
+                      <text>
+                        <textPath href="#circle-{{ section.id }}" startOffset="0%">
+                          {{ section.settings.circular_text | default: 'ENHANCE YOUR EVERYDAY' }}
+                        </textPath>
+                      </text>
+                    </svg>
+                  </div>
+                {% endif %}
+                <!-- End of circular text -->
+
+                {% if block.type == 'image' %}
+                  <div class="d-lg-none">
+                    {% if block.settings.mobile_img == blank %}
+                      {{ 'image' | placeholder_svg_tag }}
+                    {% else %}
+                      <img
+                        class="img-fluid rounded w-100 {{ block.settings.mobile_img_thumbnail }}"
+                        src="{{ block.settings.mobile_img.src | image_url: width: mobile_img_width, height: mobile_img_height, crop: block.settings.mobile_img_crop }}"
+                        alt="{{ block.settings.mobile_img.alt | escape }}"
+                        width="{{ mobile_img_width }}"
+                        height="{{ mobile_img_height }}"
+                        loading="lazy"
+                      >
+                    {% endif %}
+                  </div>
+                  <div class="d-none d-lg-block">
+                    {% if block.settings.desktop_img == blank %}
+                      {{ 'image' | placeholder_svg_tag }}
+                    {% else %}
+                      <img
+                        class="img-fluid rounded w-100 {{ block.settings.desktop_img_thumbnail }}"
+                        src="{{ block.settings.desktop_img.src | image_url: width: desktop_img_width, height: desktop_img_height, crop: block.settings.desktop_img_crop }}"
+                        alt="{{ block.settings.desktop_img.alt | escape }}"
+                        width="{{ desktop_img_width }}"
+                        height="{{ desktop_img_height }}"
+                        loading="lazy"
+                      >
+                    {% endif %}
+                  </div>
+                {% elsif block.type == 'video' %}
+                  {% assign video_class = block.settings.video_thumbnail | append: ' w-100 rounded' %}
+                  {{
+                    block.settings.video
+                    | video_tag:
+                      class: video_class,
+                      image_size: '800x',
+                      autoplay: block.settings.autoplay,
+                      loop: block.settings.loop,
+                      muted: block.settings.muted,
+                      controls: block.settings.controls
+                  }}
+                {% endif %}
+              </div>
+            </div>
+          {% else %}
+            <div
+              class="{% if section.settings.desktop_layout == '1/2' %}col-lg-6{% else %}col-lg-8{% endif %}"
+              data-block-type="text"
+              {{ block.shopify_attributes }}
+            >
+              <div class="{{ block.settings.text_align_mobile }} {{ block.settings.text_align_desktop }}">
+                {% if block.settings.title_image != blank %}
+                  <div
+                    class="{% unless section.settings.animation == '' %}animate__animated opacity-0 {{ section.settings.animation_speed }}{% endunless %}"
+                    data-animate-class="{{ section.settings.animation }}"
+                    style="animation-delay: 200ms;"
+                  >
+                    <img
+                      src="{{ block.settings.title_image | image_url: width: block.settings.title_image_width }}"
+                      width="{{ block.settings.title_image_width }}"
+                      height="{{ block.settings.title_image_width | divided_by: block.settings.title_image.aspect_ratio | round }}"
+                      alt="Title image"
+                      class="mb-3 img-fluid d-none d-lg-inline-block"
+                      loading="lazy"
+                    >
+                    <img
+                      src="{{ block.settings.title_image | image_url: width: block.settings.title_image_width_mobile }}"
+                      width="{{ block.settings.title_image_width_mobile }}"
+                      height="{{ block.settings.title_image_width_mobile | divided_by: block.settings.title_image.aspect_ratio | round }}"
+                      alt="Title image"
+                      class="mb-3 img-fluid d-inline-block d-lg-none"
+                      loading="lazy"
+                    >
+                  </div>
+                {% endif %}
+                {% unless block.settings.subtitle == blank %}
+                  <div
+                    class="{% unless section.settings.animation == '' %}animate__animated opacity-0 {{ section.settings.animation_speed }}{% endunless %}"
+                    data-animate-class="{{ section.settings.animation }}"
+                    style="animation-delay: 400ms;"
+                  >
+                    <p class="subtitle text-uppercase fw-500 mb-3 text-muted {{ block.settings.subtitle_font_size_mobile | prepend: 'fs-' }} {{ block.settings.subtitle_font_size_desktop | prepend: 'fs-lg-' }}">
+                      {{ block.settings.subtitle }}
+                    </p>
+                  </div>
+                {% endunless %}
+                {% unless block.settings.title == blank %}
+                  <div
+                    class="{% unless section.settings.animation == '' %}animate__animated opacity-0 {{ section.settings.animation_speed }}{% endunless %}"
+                    data-animate-class="{{ section.settings.animation }}"
+                    style="animation-delay: 600ms;"
+                  >
+                    <h2 class="title mb-4 {{ block.settings.title_font_size_mobile | prepend: 'fs-' }} {{ block.settings.title_font_size_desktop | prepend: 'fs-lg-' }}">
+                      {{ block.settings.title }}
+                    </h2>
+                  </div>
+                {% endunless %}
+                {% unless block.settings.description == blank %}
+                  <div
+                    class="{% unless section.settings.animation == '' %}animate__animated opacity-0 {{ section.settings.animation_speed }}{% endunless %}"
+                    data-animate-class="{{ section.settings.animation }}"
+                    style="animation-delay: 800ms;"
+                  >
+                    <div class="description rte mb-7 {{ block.settings.description_font_size_mobile | prepend: 'fs-' }} {{ block.settings.description_font_size_desktop | prepend: 'fs-lg-' }}">
+                      {{ block.settings.description }}
+                    </div>
+                  </div>
+                {% endunless %}
+                {% unless block.settings.btn_text == blank %}
+                  <div
+                    class="d-inline-flex {% unless section.settings.animation == '' %}animate__animated opacity-0 {{ section.settings.animation_speed }}{% endunless %}"
+                    data-animate-class="{{ section.settings.animation }}"
+                    style="animation-delay: 1200ms;"
+                  >
+                    <a
+                      class="btn {{ block.settings.btn_color }} {{ block.settings.btn_size }}"
+                      href="{{ block.settings.btn_url }}"
+                    >
+                      {{ block.settings.btn_text }}
+                    </a>
+                  </div>
+                {% endunless %}
+              </div>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% if section.settings.show_circular_text %}
+  <script>
+    // Add circular text animation
+    (function () {
+      const circularText = document.querySelector('#image-with-text-{{ section.id }} .circular-text-container');
+      if (circularText) {
+        circularText.style.display = 'block';
+      }
+    })();
+  </script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Image With Text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "General"
+    },
+    {
+      "type": "select",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "bg-body text-body",
+      "options": [
+        { "group": "Light", "value": "bg-body text-body", "label": "Body" },
+        { "group": "Light", "value": "bg-white text-body", "label": "White" },
+        { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+        { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+        { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+        { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" },
+        { "group": "Alert", "value": "bg-success text-white", "label": "Success" },
+        { "group": "Alert", "value": "bg-warning text-white", "label": "Warning" },
+        { "group": "Alert", "value": "bg-danger text-white", "label": "Danger" },
+        { "group": "Alert", "value": "bg-info text-white", "label": "Info" }
+      ]
+    },
+    {
+      "type": "checkbox",
+      "id": "show_circular_text",
+      "label": "Show circular text",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "circular_text",
+      "label": "Circular Text",
+      "default": "ENHANCE YOUR EVERYDAY"
+    },
+    {
+      "type": "color",
+      "id": "circular_text_color",
+      "label": "Circular Text Color",
+      "default": "#000000"
+    },
+    {
+      "type": "select",
+      "id": "circular_text_position",
+      "label": "Circular Text Position",
+      "default": "top-left-out",
+      "options": [
+        { "value": "top-left-out", "label": "Top Left (Outside)" },
+        { "value": "top-right-out", "label": "Top Right (Outside)" },
+        { "value": "bottom-left-out", "label": "Bottom Left (Outside)" },
+        { "value": "bottom-right-out", "label": "Bottom Right (Outside)" },
+        { "value": "top-left-in", "label": "Top Left (Inside)" },
+        { "value": "top-right-in", "label": "Top Right (Inside)" },
+        { "value": "bottom-left-in", "label": "Bottom Left (Inside)" },
+        { "value": "bottom-right-in", "label": "Bottom Right (Inside)" },
+        { "value": "center", "label": "Center" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "circular_text_font_size_mobile",
+      "label": "Circular Text Font-size | mobile",
+      "min": 1,
+      "max": 12,
+      "default": 1
+    },
+    {
+      "type": "range",
+      "id": "circular_text_font_size_desktop",
+      "label": "Circular Text Font-size | desktop",
+      "min": 1,
+      "max": 12,
+      "default": 1
+    },
+    {
+      "type": "select",
+      "id": "circular_text_transform",
+      "label": "Circular Text Transform",
+      "options": [
+        { "value": "uppercase", "label": "Uppercase" },
+        { "value": "none", "label": "Normal" }
+      ],
+      "default": "uppercase"
+    },
+
+    {
+      "type": "image_picker",
+      "id": "bg_image_desktop",
+      "label": "Background image (Desktop)"
+    },
+    {
+      "type": "image_picker",
+      "id": "bg_image_mobile",
+      "label": "Background image (Mobile)"
+    },
+    {
+      "type": "checkbox",
+      "id": "bg_gradient",
+      "label": "Background gradient",
+      "default": false,
+      "info": "Will not apply to light colors"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container",
+      "default": "container",
+      "options": [
+        { "value": "container", "label": "Container" },
+        { "value": "container-fluid", "label": "Fluid" }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "max_width",
+      "label": "Max-width (px)"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Desktop image size",
+      "default": "1/2",
+      "options": [
+        { "value": "1/2", "label": "1/2" },
+        { "value": "1/3", "label": "1/3" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "animation",
+      "label": "Animation",
+      "default": "animate__fadeInUp",
+      "options": [
+        { "group": "Disabled", "value": "", "label": "No animation" },
+        { "group": "Fade", "value": "animate__fadeIn", "label": "Fade In" },
+        { "group": "Fade", "value": "animate__fadeInDown", "label": "Fade-in-down" },
+        { "group": "Fade", "value": "animate__fadeInLeft", "label": "Fade-in-left" },
+        { "group": "Fade", "value": "animate__fadeInRight", "label": "Fade-in-right" },
+        { "group": "Fade", "value": "animate__fadeInUp", "label": "Fade-in-up" },
+        { "group": "Zoom", "value": "animate__zoomIn", "label": "Zoom-in" },
+        { "group": "Zoom", "value": "animate__zoomInDown", "label": "Zoom-in-down" },
+        { "group": "Zoom", "value": "animate__zoomInLeft", "label": "Zoom-in-left" },
+        { "group": "Zoom", "value": "animate__zoomInRight", "label": "Zoom-in-right" },
+        { "group": "Zoom", "value": "animate__zoomInUp", "label": "Zoom-in-up" },
+        { "group": "Back", "value": "animate__backInDown", "label": "Back-in-down" },
+        { "group": "Back", "value": "animate__backInLeft", "label": "Back-in-left" },
+        { "group": "Back", "value": "animate__backInRight", "label": "Back-in-right" },
+        { "group": "Back", "value": "animate__backInUp", "label": "Back-in-up" },
+        { "group": "Bounce", "value": "animate__bounceIn", "label": "Bounce-in" },
+        { "group": "Bounce", "value": "animate__bounceInDown", "label": "Bounce-in-down" },
+        { "group": "Bounce", "value": "animate__bounceInLeft", "label": "Bounce-in-left" },
+        { "group": "Bounce", "value": "animate__bounceInRight", "label": "Bounce-in-right" },
+        { "group": "Bounce", "value": "animate__bounceInUp", "label": "Bounce-in-up" },
+        { "group": "LightSpeed", "value": "animate__lightSpeedInLeft", "label": "LightSpeed-in-left" },
+        { "group": "LightSpeed", "value": "animate__lightSpeedInRight", "label": "LightSpeed-in-right" }
+      ]
+    },
+    {
+      "type": "select",
+      "id": "animation_speed",
+      "label": "Animation speed",
+      "default": "animate__fast",
+      "options": [
+        { "value": "animate__slower", "label": "Slower" },
+        { "value": "animate__slow", "label": "Slow" },
+        { "value": "", "label": "Normal" },
+        { "value": "animate__fast", "label": "Fast" },
+        { "value": "animate__faster", "label": "Faster" }
+      ]
+    },
+    {
+      "type": "header",
+      "content": "Spacing",
+      "info": "Based on Bootstrap spacing utility classes [Learn more](https://getbootstrap.com/docs/5.0/utilities/spacing/)"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Padding top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mt",
+      "label": "Margin top",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Access"
+    },
+    {
+      "type": "checkbox",
+      "id": "access_guests",
+      "label": "Guests",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "access_members",
+      "label": "Members",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "Mobile image"
+        },
+        {
+          "type": "image_picker",
+          "id": "mobile_img",
+          "label": "Image",
+          "info": "This depends  on if you are wanting your image to be square, landscape or portrait. Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px"
+        },
+        {
+          "type": "select",
+          "id": "mobile_img_orientation",
+          "label": "Image orientation",
+          "default": "adapt",
+          "options": [
+            { "value": "adapt", "label": "Adapt" },
+            { "value": "square", "label": "Square" },
+            { "value": "landscape-4x3", "label": "Landscape 4x3" },
+            { "value": "landscape-16x9", "label": "Landscape 16x9" },
+            { "value": "landscape-21x9", "label": "Landscape 21x9" },
+            { "value": "potrait-3x4", "label": "Potrait 3x4" },
+            { "value": "potrait-9x16", "label": "Potrait 9x16" },
+            { "value": "potrait-9x21", "label": "Potrait 9x21" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "mobile_img_crop",
+          "label": "Image crop",
+          "default": "center",
+          "options": [
+            { "value": "top", "label": "Top" },
+            { "value": "center", "label": "Center" },
+            { "value": "bottom", "label": "Bottom" },
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "mobile_img_thumbnail",
+          "label": "Image thumbnail",
+          "default": "img-thumbnail",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "img-thumbnail", "label": "Thumbnail" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Desktop image"
+        },
+        {
+          "type": "image_picker",
+          "id": "desktop_img",
+          "label": "Image",
+          "info": "This depends  on if you are wanting your image to be square, landscape or portrait. Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px"
+        },
+        {
+          "type": "select",
+          "id": "desktop_img_orientation",
+          "label": "Image orientation",
+          "info": "This depends  on if you are wanting your image to be square, landscape or portrait. Best practices are around  Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px",
+          "default": "adapt",
+          "options": [
+            { "value": "adapt", "label": "Adapt" },
+            { "value": "square", "label": "Square" },
+            { "value": "landscape-4x3", "label": "Landscape 4x3" },
+            { "value": "landscape-16x9", "label": "Landscape 16x9" },
+            { "value": "landscape-21x9", "label": "Landscape 21x9" },
+            { "value": "potrait-3x4", "label": "Potrait 3x4" },
+            { "value": "potrait-9x16", "label": "Potrait 9x16" },
+            { "value": "potrait-9x21", "label": "Potrait 9x21" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "desktop_img_crop",
+          "label": "Image crop",
+          "default": "center",
+          "options": [
+            { "value": "top", "label": "Top" },
+            { "value": "center", "label": "Center" },
+            { "value": "bottom", "label": "Bottom" },
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "desktop_img_thumbnail",
+          "label": "Image thumbnail",
+          "default": "img-thumbnail",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "img-thumbnail", "label": "Thumbnail" }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        },
+        {
+          "type": "select",
+          "id": "video_thumbnail",
+          "label": "Video thumbnail",
+          "default": "img-thumbnail",
+          "options": [
+            { "value": "", "label": "None" },
+            { "value": "img-thumbnail", "label": "Thumbnail" }
+          ]
+        },
+        {
+          "type": "checkbox",
+          "id": "autoplay",
+          "label": "Autoplay",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "loop",
+          "label": "Loop",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "muted",
+          "label": "Muted",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "controls",
+          "label": "Controls",
+          "default": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "header",
+          "content": "General"
+        },
+        {
+          "type": "image_picker",
+          "id": "title_image",
+          "label": "Image above the title"
+        },
+        {
+          "type": "range",
+          "id": "title_image_width",
+          "min": 50,
+          "max": 1000,
+          "step": 10,
+          "unit": "px",
+          "label": "Title image width (Desktop)",
+          "default": 400
+        },
+        {
+          "type": "range",
+          "id": "title_image_width_mobile",
+          "min": 50,
+          "max": 500,
+          "step": 10,
+          "unit": "px",
+          "label": "Title image width (Mobile)",
+          "default": 300
+        },
+        {
+          "type": "select",
+          "id": "text_align_mobile",
+          "label": "Text align - mobile",
+          "default": "text-start",
+          "options": [
+            { "value": "text-start", "label": "Left" },
+            { "value": "text-center", "label": "Center" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "text_align_desktop",
+          "label": "Text align - desktop",
+          "default": "text-lg-start",
+          "options": [
+            { "value": "text-lg-start", "label": "Left" },
+            { "value": "text-lg-center", "label": "Center" }
+          ]
+        },
+        {
+          "type": "header",
+          "content": "Subtitle"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "info": "Will show above the title"
+        },
+        {
+          "type": "range",
+          "id": "subtitle_font_size_mobile",
+          "label": "Subtitle font-size | mobile",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "subtitle_font_size_desktop",
+          "label": "Subtitle font-size | desktop",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "type": "header",
+          "content": "Title"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Image With Text"
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_mobile",
+          "label": "Title font-size | mobile",
+          "min": 1,
+          "max": 12,
+          "default": 6
+        },
+        {
+          "type": "range",
+          "id": "title_font_size_desktop",
+          "label": "Title font-size | desktop",
+          "min": 1,
+          "max": 12,
+          "default": 8
+        },
+        {
+          "type": "header",
+          "content": "Description"
+        },
+        {
+          "type": "richtext",
+          "id": "description",
+          "label": "Description",
+          "default": "<p>Pair large text with an image to give focus to your chosen product, collection, or blog post. Add details on availability, style, or even provide a review.</p>"
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_mobile",
+          "label": "Description font-size | mobile",
+          "min": 1,
+          "max": 12,
+          "default": 2
+        },
+        {
+          "type": "range",
+          "id": "description_font_size_desktop",
+          "label": "Description font-size | desktop",
+          "min": 1,
+          "max": 12,
+          "default": 3
+        },
+        {
+          "type": "header",
+          "content": "Button"
+        },
+        {
+          "type": "text",
+          "id": "btn_text",
+          "label": "Button text",
+          "default": "Learn more",
+          "info": "Leave empty to disable"
+        },
+        {
+          "type": "url",
+          "id": "btn_url",
+          "label": "Button URL"
+        },
+        {
+          "type": "select",
+          "id": "btn_color",
+          "label": "Button color",
+          "default": "btn-primary",
+          "options": [
+            { "group": "Normal", "value": "btn-link", "label": "Link" },
+            { "group": "Normal", "value": "btn-white", "label": "White" },
+            { "group": "Normal", "value": "btn-light", "label": "Light" },
+            { "group": "Normal", "value": "btn-dark", "label": "Dark" },
+            { "group": "Normal", "value": "btn-primary", "label": "Primary" },
+            { "group": "Normal", "value": "btn-secondary", "label": "Secondary" },
+            { "group": "Normal", "value": "btn-success", "label": "Success" },
+            { "group": "Normal", "value": "btn-danger", "label": "Danger" },
+            { "group": "Normal", "value": "btn-warning", "label": "Warning" },
+            { "group": "Normal", "value": "btn-info", "label": "Info" },
+            { "group": "Outline", "value": "btn-outline-light", "label": "Light Outline" },
+            { "group": "Outline", "value": "btn-outline-dark", "label": "Dark Outline" },
+            { "group": "Outline", "value": "btn-outline-primary", "label": "Primary Outline" },
+            { "group": "Outline", "value": "btn-outline-secondary", "label": "Secondary Outline" },
+            { "group": "Outline", "value": "btn-outline-success", "label": "Success Outline" },
+            { "group": "Outline", "value": "btn-outline-danger", "label": "Danger Outline" },
+            { "group": "Outline", "value": "btn-outline-warning", "label": "Warning Outline" },
+            { "group": "Outline", "value": "btn-outline-info", "label": "Info Outline" }
+          ]
+        },
+        {
+          "type": "select",
+          "id": "btn_size",
+          "label": "Button size",
+          "default": "btn-md",
+          "options": [
+            { "value": "btn-sm", "label": "Small" },
+            { "value": "btn-md", "label": "Normal" },
+            { "value": "btn-lg", "label": "Large" }
+          ]
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Image With Text",
+      "category": "Image"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,263 @@
+{% style %}
+  .skin-{{ section.id }}{
+    padding-top:{{section.settings.padding-top | append:'px'}};
+    padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+    margin-top:{{section.settings.margin-top | append:'px'}};
+    margin-bottom:{{section.settings.margin-bottom | append:'px'}};
+  }
+  .skin-{{ section.id }} .container {
+        max-width: 1400px;
+    }
+    .skin-{{ section.id }} .section-header {
+        text-align: center;
+    }
+    .skin-{{ section.id }} .section-header h2 {
+        font-family: DM Sans;
+        font-weight: 600;
+        font-size: 40px;
+        line-height: 1.5;
+        letter-spacing: -0.48px;
+        color: #222222;
+        margin-bottom: 20px;
+    }
+    .skin-{{ section.id }} .content p {
+        font-family: DM Sans;
+        font-weight: 400;
+        font-size: 16px;
+        line-height: 1.5;
+        text-align: center;
+        color: #222222;
+        margin: 0;
+        margin-bottom: 45px;
+    }
+    .skin-{{ section.id }} .concerns-grid {
+        display: flex;
+        flex-wrap: wrap;
+    }
+    .skin-{{ section.id }} .concern-card {
+        width: 20%;
+        background: #2222220A;
+        border: 1px solid #D6C8BB26;
+        padding: 50px 16px 30px;
+    }
+    .skin-{{ section.id }} .concern-number {
+        font-family: DM Sans;
+        font-weight: 600;
+        font-size: 48px;
+        line-height: 1.5;
+        color: #D6C8BB;
+    }
+    .skin-{{ section.id }} .concern-icon img {
+        width: 48px;
+        height: 48px;
+        object-fit: cover;
+        margin: 25px 0px 20px;
+    }
+    .skin-{{ section.id }} h3.concern-title {
+        font-family: Halant;
+        font-weight: 400;
+        font-size: 22px;
+        line-height: 1.5;
+        letter-spacing: -0.22px;
+        color: #222222;
+        margin-bottom: 12px;
+    }
+    .skin-{{ section.id }} .concern-text p {
+        font-family: DM Sans;
+        font-weight: 400;
+        font-size: 16px;
+        color: #222222;
+        line-height: 1.5;
+        margin-bottom: 0px;
+    }
+  @media(max-width:1199px){
+  .skin-{{ section.id }}{
+      padding-top:{{section.settings.padding-top | times: 0.5 | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom | times: 0.5 | append:'px'}};
+      margin-top:{{section.settings.margin-top | times: 0.5 | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom | times: 0.5 | append:'px'}};
+  }
+  .skin-{{ section.id }} .section-header h2 {
+        font-size: 30px;
+        margin-bottom: 12px;
+    }
+  .skin-{{ section.id }} .concern-card {
+        width: 33.33%;
+        padding: 35px 12px 20px;
+    }
+    .skin-{{ section.id }} .concern-number {
+        font-size: 40px;
+    }
+    .skin-{{ section.id }} .concerns-grid {
+        justify-content: center;
+    }
+  }
+  @media(max-width:750px){
+  .skin-{{ section.id }}{
+      padding-top:{{section.settings.padding-top-mob | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom-mob | append:'px'}};
+      margin-top:{{section.settings.margin-top-mob | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom-mob | append:'px'}};
+  }
+    .skin-{{ section.id }} .section-header h2 {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+    .skin-{{ section.id }} .content p {
+        font-size: 14px;
+        margin-bottom: 33px;
+    }
+    .skin-{{ section.id }} .concern-card {
+        width: 50%;
+        padding: 35px 12px 20px;
+    }
+    .skin-{{ section.id }} .concern-card.full-width {
+        width: 100%;
+    }
+    .skin-{{ section.id }} .concerns-grid {
+        justify-content: center;
+    }
+    .skin-{{ section.id }} .concern-number {
+        font-size: 30px;
+    }
+    .skin-{{ section.id }} .concern-icon img {
+        width: 38px;
+        height: 38px;
+        object-fit: cover;
+        margin: 15px 0px 10px;
+    }
+    .skin-{{ section.id }} h3.concern-title {
+        font-size: 18px;
+    }
+    .skin-{{ section.id }} .concern-text p {
+      font-size: 14px;
+    }
+  }
+{% endstyle %}
+
+{% assign skin = product.metafields.custom.skin_concerns.value %}
+
+{% if skin != blank %}
+  <section class="skin-{{ section.id }} gradient isolate">
+    <div class="container">
+      <div class="section-header">
+        <h2>{{ skin.heading }}</h2>
+        <div class="content">{{ skin.subheading | metafield_tag }}</div>
+      </div>
+      <div class="concerns-grid">
+        {% for item in skin.items.value %}
+          {% assign is_odd = forloop.length | modulo: 2 %}
+          <div class="concern-card {% if forloop.last and is_odd != 0 %}full-width{% endif %}">
+            <div class="concern-number">
+              {{ forloop.index | prepend: '0' | slice: -2, 2 }}
+            </div>
+            {% if item.icon.value != blank %}
+              <div class="concern-icon">
+                <img
+                  src="{{ item.icon.value | image_url }}"
+                  alt="{{ item.title }}"
+                  loading="lazy" width="auto" height="auto"
+                >
+              </div>
+            {% endif %}
+            <h3 class="concern-title">
+              {{ item.title }}
+            </h3>
+            <div class="concern-text">
+              {{ item.content | metafield_tag }}
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Skin Concerns",
+  "settings": [
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom",
+      "id": "padding-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top",
+      "id": "margin-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom",
+      "id": "margin-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing Settings"
+    },
+    {
+      "type": "range",
+      "label": "Padding top Mobile",
+      "id": "padding-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom Mobile",
+      "id": "padding-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top Mobile",
+      "id": "margin-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom Mobile",
+      "id": "margin-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 60
+    }
+  ],
+  "presets": [
+    {
+      "name": "Skin Concerns"
+    }
+  ]
+}
+{% endschema %}

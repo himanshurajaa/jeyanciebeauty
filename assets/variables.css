@@ -1,0 +1,191 @@
+/*
+    © 2023 EcomGraduates.com
+    https://www.ecomgraduates.com
+*/
+
+
+
+    @font-face {
+  font-family: Raleway;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.2c76ddd103ff0f30b1230f13e160330ff8b2c68a.woff2") format("woff2"),
+       url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.c057757dddc39994ad5d9c9f58e7c2c2a72359a9.woff") format("woff");
+}
+
+
+
+
+  
+    @font-face {
+  font-family: Raleway;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.2c76ddd103ff0f30b1230f13e160330ff8b2c68a.woff2") format("woff2"),
+       url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.c057757dddc39994ad5d9c9f58e7c2c2a72359a9.woff") format("woff");
+}
+
+    @font-face {
+  font-family: Raleway;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n7.740cf9e1e4566800071db82eeca3cca45f43ba63.woff2") format("woff2"),
+       url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n7.84943791ecde186400af8db54cf3b5b5e5049a8f.woff") format("woff");
+}
+
+    @font-face {
+  font-family: Raleway;
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_i4.aaa73a72f55a5e60da3e9a082717e1ed8f22f0a2.woff2") format("woff2"),
+       url("//jeyanciebeauty.com/cdn/fonts/raleway/raleway_i4.650670cc243082f8988ecc5576b6d613cfd5a8ee.woff") format("woff");
+}
+
+  
+
+
+
+:root {
+    --bs-primary: #212529;
+    --bs-primary-rgb: 33, 37, 41;
+    --bs-primary-lighten-5: #2c3237;
+    --bs-primary-lighten-10: #2c3237;
+    --bs-primary-darken-5: #16181b;
+    --bs-primary-darken-10: #0a0c0d;
+
+    --bs-secondary: #4e4e4e;
+    --bs-secondary-rgb: 78, 78, 78;
+    --bs-secondary-lighten-5: #5b5b5b;
+    --bs-secondary-lighten-10: #686868;
+    --bs-secondary-darken-5: #414141;
+    --bs-secondary-darken-10: #353535;
+
+    --bs-dark: #212529;
+    --bs-dark-rgb: 33, 37, 41;
+    --bs-dark-lighten-5: #2c3237;
+    --bs-dark-lighten-10: #383f45;
+    --bs-dark-darken-5: #16181b;
+    --bs-dark-darken-10: #0a0c0d;
+
+    --bs-light: #f4f4f4;
+    --bs-light-rgb: 244, 244, 244;
+    --bs-light-lighten-5: #ffffff;
+    --bs-light-lighten-10: #ffffff;
+    --bs-light-darken-5: #e7e7e7;
+    --bs-light-darken-10: #dbdbdb;
+
+    --bs-body-bg: #ffffff;
+    --bs-body-bg-rgb: 255, 255, 255;
+    --bs-body-color: #212529;
+    --bs-body-color-rgb: 33, 37, 41;
+
+    --bs-border-radius: 0;
+
+    --bs-link-color: var(--bs-primary);
+    --bs-link-color-rgb: 33, 37, 41;
+    --bs-link-hover-color: var(--bs-primary-darken-10);
+    --bs-link-hover-color-rgb: 10, 12, 13;
+
+    --bs-success: #198754;
+    --bs-success-lighten: #21b26f;
+    --bs-success-darken: #115c39;
+    --bs-success-rgb: 25, 135, 84;
+    --bs-danger: #dc3545;
+    --bs-danger-lighten: #e4606d;
+    --bs-danger-darken: #bd2130;
+    --bs-danger-rgb: 220, 53, 69;
+    --bs-warning: #ffc107;
+    --bs-warning-lighten: #ffce3a;
+    --bs-warning-darken: #a07800;
+    --bs-warning-rgb: 255, 193, 7;
+    --bs-info: #0dcaf0;
+    --bs-info-lighten: #3cd5f4;
+    --bs-info-darken: #08798f;
+    --bs-info-rgb: 13, 202, 240;
+
+    
+        --bs-headings-font-family: Raleway, sans-serif;
+        --bs-headings-font-weight: 400;
+    
+
+    
+    
+      --bs-body-font-family:  Raleway, sans-serif;
+    
+    
+}
+
+
+
+body .btn {
+    letter-spacing: 0.0rem;
+    text-transform: ;
+    font-weight: 500;
+}
+
+body .btn-md {
+    --bs-btn-padding-x: 0.8rem;
+    --bs-btn-padding-y: 0.4rem;
+}
+
+body .btn-lg {
+    --bs-btn-padding-x: 1.2rem;
+    --bs-btn-padding-y: 0.6rem;
+}
+
+
+
+
+
+
+
+.form-control-md,
+.form-select-md {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+    padding-top: 0.4rem;
+    padding-bottom: 0.4rem;
+}
+
+.form-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23212529' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e")
+}
+
+[dir="ltr"] .form-select-md {
+    padding-right: 2.5rem;
+}
+
+[dir="rtl"] .form-select-md {
+    padding-left: 2.5rem;
+}
+
+
+body .offcanvas-backdrop,
+body .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+    
+        backdrop-filter: blur(5px);
+    
+}
+
+
+.accordion {
+    --bs-accordion-btn-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+    --bs-accordion-btn-active-icon: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+}
+
+
+#offcanvas-menu-nav .nav-link[aria-expanded]:after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23212529' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='12' y1='5' x2='12' y2='19'%3E%3C/line%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E")
+}
+#offcanvas-menu-nav .nav-link[aria-expanded="true"]::after {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23212529' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
+}
+
+.btn-close {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414z'/%3e%3c/svg%3e")
+}

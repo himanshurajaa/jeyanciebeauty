@@ -1,0 +1,229 @@
+{% comment %}
+---------------------------------------------------------
+Copyright © 2024 Ecomify Theme. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+---------------------------------------------------------
+{% endcomment %}
+
+{% liquid 
+  assign pt = section.settings.pt | prepend: 'pt-'
+  assign pb = section.settings.pb | prepend: 'pb-'
+  assign mt = section.settings.mt | prepend: 'mt-'
+  assign mb = section.settings.mb | prepend: 'mb-'
+  assign bg_color = section.settings.bg_color
+
+  if section.settings.bg_gradient
+    assign bg_color = bg_color | append: ' bg-gradient'
+  endif
+
+  if customer
+    assign show_section = section.settings.access_members
+  else
+    assign show_section = section.settings.access_guests
+  endif
+%}
+
+{% if show_section %}
+<section 
+  id="two-image-col-{{ section.id }}" 
+  class="{{ pt }} {{ pb }} {{ mt }} {{ mb }}"
+  style="background-color: {{ section.settings.bg_color }}{% if section.settings.bg_gradient %}; background-image: linear-gradient({{ section.settings.bg_color }}, {{ section.settings.bg_color_2 | default: section.settings.bg_color }});{% endif %}">
+
+  <div class="{{ section.settings.container }} px-0">
+    <div class="row g-0 flex-wrap gap-{{ section.settings.gap_between }} {% if section.settings.media_alignment == 'right' %}flex-row-reverse{% endif %}">
+
+      {% if section.settings.img_1 != blank %}
+        <div class="col-12 col-md-6">
+          {% if section.settings.img_1_link != blank %}
+            <a href="{{ section.settings.img_1_link }}" class="d-block">
+          {% endif %}
+          <img 
+            src="{{ section.settings.img_1 | img_url: 'master' }}" 
+            alt="{{ section.settings.img_1.alt | escape }}"
+            class="img-fluid w-100 rounded{% if section.settings.img_border == 'img-thumbnail' %} img-thumbnail{% elsif section.settings.img_border == 'rounded' %} p-2{% endif %}" 
+            loading="lazy">
+          {% if section.settings.img_1_link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      {% if section.settings.img_2 != blank %}
+        <div class="col-12 col-md-6">
+          {% if section.settings.img_2_link != blank %}
+            <a href="{{ section.settings.img_2_link }}" class="d-block">
+          {% endif %}
+          <img 
+            src="{{ section.settings.img_2 | img_url: 'master' }}" 
+            alt="{{ section.settings.img_2.alt | escape }}"
+            class="img-fluid w-100 rounded{% if section.settings.img_border == 'img-thumbnail' %} img-thumbnail{% elsif section.settings.img_border == 'rounded' %} p-2{% endif %}" 
+            loading="lazy">
+          {% if section.settings.img_2_link != blank %}
+            </a>
+          {% endif %}
+        </div>
+      {% endif %}
+
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% schema %}
+{
+  "name": "Two Image Col",
+  "tag": "section",
+  "class": "section two-image-col",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "media_alignment",
+      "label": "Media alignment",
+      "default": "left",
+      "options": [
+        { "value": "left", "label": "Left" },
+        { "value": "right", "label": "Right" }
+      ]
+    },
+    {
+      "type": "image_picker",
+      "id": "img_1",
+      "label": "Left Image"
+    },
+    {
+      "type": "url",
+      "id": "img_1_link",
+      "label": "Left image link"
+    },
+    {
+      "type": "image_picker",
+      "id": "img_2",
+      "label": "Right Image"
+    },
+    {
+      "type": "url",
+      "id": "img_2_link",
+      "label": "Right image link"
+    },
+    {
+      "type": "select",
+      "id": "img_border",
+      "label": "Image border",
+      "default": "",
+      "options": [
+        { "value": "", "label": "Square" },
+        { "value": "rounded", "label": "Rounded" },
+        { "value": "img-thumbnail", "label": "Thumbnail" }
+      ]
+    },
+    {
+      "type": "range",
+      "id": "gap_between",
+      "label": "Gap between images",
+      "min": 0,
+      "max": 5,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Container & Background"
+    },
+    {
+      "type": "select",
+      "id": "container",
+      "label": "Container width",
+      "default": "container-fluid",
+      "options": [
+        { "value": "container", "label": "Container" },
+        { "value": "container-fluid", "label": "Full width" }
+      ]
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "checkbox",
+      "id": "bg_gradient",
+      "label": "Enable gradient background",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "bg_color_2",
+      "label": "Gradient second color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "pt",
+      "label": "Padding top",
+      "min": 0,
+      "max": 12,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "pb",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 12,
+      "default": 6
+    },
+    {
+      "type": "range",
+      "id": "mt",
+      "label": "Margin top",
+      "min": 0,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "mb",
+      "label": "Margin bottom",
+      "min": 0,
+      "max": 12,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Access"
+    },
+    {
+      "type": "checkbox",
+      "id": "access_members",
+      "label": "Show to logged-in customers",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "access_guests",
+      "label": "Show to guests",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Two Image Col",
+      "category": "Media",
+      "settings": {
+        "media_alignment": "left",
+        "bg_color": "#ffffff"
+      }
+    }
+  ]
+}
+{% endschema %}

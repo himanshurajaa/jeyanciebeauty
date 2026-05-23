@@ -1,0 +1,690 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+  
+    assign bg_color = section.settings.bg_color
+    if section.settings.bg_gradient
+      assign bg_color = bg_color | append: ' bg-gradient'
+    endif
+  
+    if section.settings.breakpoint_xs_scroll
+      assign row_xs = 'xs-scroll'
+    else
+      assign row_xs = section.settings.breakpoint_xs | prepend: 'row-cols-'
+    endif
+  
+    assign row_sm = section.settings.breakpoint_sm | prepend: 'row-cols-sm-'
+    assign row_md = section.settings.breakpoint_md | prepend: 'row-cols-md-'
+    assign row_lg = section.settings.breakpoint_lg | prepend: 'row-cols-lg-'
+    assign row_xl = section.settings.breakpoint_xl | prepend: 'row-cols-xl-'
+    assign row_xxl = section.settings.breakpoint_xxl | prepend: 'row-cols-xxl-'
+  
+    if customer
+      assign show_section = section.settings.access_members
+    else
+      assign show_section = section.settings.access_guests
+    endif
+  %}
+  
+  <div id="ingredient-switcher-{{ section.id }}" class="w-100 {{ bg_color }} {{ pt }} {{ pb }} {{ mt }} {{ mb }}">
+    <div class="ingrd-switcher d-flex {{ section.settings.media_align }} {{ section.settings.container }}">
+      <div class="ingrd-switcher__image-holder order-1 order-md-2">
+        {% for block in section.blocks %}
+          {% if block.type == 'image' %}
+            {% liquid
+              assign img_size = 1200
+              case block.settings.img_orientation
+                when 'adapt'
+                  assign img_width = img_size
+                  assign img_height = img_size | divided_by: block.settings.img.aspect_ratio | round
+                when 'square'
+                  assign img_width = img_size
+                  assign img_height = img_size
+                when 'landscape-4x3'
+                  assign img_width = img_size
+                  assign img_height = img_size | divided_by: 4 | times: 3 | round
+                when 'landscape-16x9'
+                  assign img_width = img_size
+                  assign img_height = img_size | divided_by: 16 | times: 9 | round
+                when 'landscape-21x9'
+                  assign img_width = img_size
+                  assign img_height = img_size | divided_by: 21 | times: 9 | round
+                when 'potrait-3x4'
+                  assign img_width = img_size | divided_by: 3 | times: 4 | round
+                  assign img_height = img_size
+                when 'potrait-9x16'
+                  assign img_width = img_size | divided_by: 9 | times: 16 | round
+                  assign img_height = img_size
+                when 'potrait-9x21'
+                  assign img_width = img_size | divided_by: 9 | times: 21 | round
+                  assign img_height = img_size
+              endcase
+            %}
+            <div class="ingrd-switcher__bg-image fade {% unless forloop.first %}hide{% endunless %}" data-display-toggle="{{ block.settings.option_value }}">
+              <img
+                class="img-fluid w-100 mb-4 mb-md-0 rounded {{ block.settings.img_thumbnail }}"
+                src="{{ block.settings.image | img_url: 'master' }}"
+                alt="{{ block.settings.image.alt | escape }}"
+                width="{{ img_width }}"
+                height="{{ img_height }}"
+                loading="lazy"
+              >
+            </div>
+          {% endif %}
+        {% endfor %}
+      </div>
+  
+      <div class="ingrd-switcher__table-holder rounded order-2 order-md-1">
+        <h2 class="ingrd-switcher__headline" style="font-size: {{ section.settings.title_font_size_mobile }}rem;" data-desktop-font-size="{{ section.settings.title_font_size_desktop }}rem">
+          {{ section.settings.headline }}
+        </h2>
+        <select class="ingrd-switcher__select rounded" data-select-option="">
+          {% for block in section.blocks %}
+            {% if block.type == 'option' %}
+              <option value="{{ block.settings.option_value }}">{{ block.settings.option_label }}</option>
+            {% endif %}
+          {% endfor %}
+        </select>
+  
+        <div class="ingrd-switcher__table-container">
+          <div class="ingrd-switcher__table rounded">
+            <div class="ingrd-switcher__table-header">
+              <div class="ingrd-switcher__table-cell"></div>
+  
+              {% assign used_option_values = '' %}
+              {% for block in section.blocks %}
+                {% if block.type == 'comparison' %}
+                  {% liquid
+                    assign current_option_value = block.settings.option_value
+                    if used_option_values contains current_option_value
+                      continue
+                    else
+                      assign used_option_values = used_option_values | append: current_option_value | append: ','
+                    endif
+                  %}
+  
+                  <div class="ingrd-switcher__table-cell bg-light {% unless block.settings.option_value == section.settings.selected_option %}hide{% endunless %}" data-display-toggle="{{ block.settings.option_value }}">
+                    <span>{{ block.settings.comparison_label }}</span>
+                  </div>
+                {% endif %}
+              {% endfor %}
+  
+              <div class="ingrd-switcher__table-cell">
+                <span>{{ section.settings.other_label }}</span>
+              </div>
+            </div>
+            <div class="ingrd-switcher__table-body">
+              {% for block in section.blocks %}
+                {% if block.type == 'row' %}
+                  <div class="ingrd-switcher__table-row hide" data-display-toggle="{{ block.settings.option_value }}">
+                    <div class="ingrd-switcher__table-cell">
+                      <span class="d-block d-md-none">{{ block.settings.row_label_mobile }}</span>
+                      <span class="d-none d-md-block">{{ block.settings.row_label_desktop }}</span>
+                    </div>
+                    <div class="ingrd-switcher__table-cell bs-light">
+                      <span class="d-block d-md-none">{{ block.settings.ecomify_value_mobile }}</span>
+                      <span class="d-none d-md-block">{{ block.settings.ecomify_value_desktop }}</span>
+                    </div>
+                    <div class="ingrd-switcher__table-cell">
+                      <span class="d-block d-md-none">{{ block.settings.other_value_mobile }}</span>
+                      <span class="d-none d-md-block">{{ block.settings.other_value_desktop }}</span>
+                    </div>
+                  </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+  
+        <div class="ingrd-switcher__cta-holder">
+          {% for block in section.blocks %}
+            {% if block.type == 'cta' %}
+              <a
+                class="btn btn btn-primary ingrd-switcher__cta rounded hide"
+                data-display-toggle="{{ block.settings.option_value }}"
+                href="{{ block.settings.cta_link }}"
+              >
+                {{ block.settings.cta_text }}
+              </a>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <style>
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        width: 100%;
+        flex-direction: column;
+    }
+  
+    @media screen and (min-width: 1025px) {
+        #ingredient-switcher-{{ section.id }} .ingrd-switcher {
+            flex-direction: row;
+        }
+        #ingredient-switcher-{{ section.id }} .media-align-right .ingrd-switcher {
+            flex-direction: row-reverse;
+        }
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__image-holder,
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-holder {
+        width: 100%;
+        height: auto;
+    }
+  
+    @media screen and (min-width: 1025px) {
+        #ingredient-switcher-{{ section.id }} .ingrd-switcher__image-holder,
+        #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-holder {
+            width: 50%;
+            height: auto;
+        }
+        #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-holder {
+            padding: 60px 27px 62px;
+        }
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__bg-image {
+        display: none;
+        width: 100%;
+        height: auto;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__bg-image img {
+        width: 100%;
+        height: auto;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__bg-image:not(.hide) {
+        display: block;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__headline {
+        font-size: 1.5rem;
+        margin-bottom: 10px;
+        text-align: center;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__select {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 20px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        background-position: calc(100% - 40px) center;
+        background-size: 12px;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-container {
+        overflow-x: auto;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid #ddd;
+        background-color: #fff;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-header,
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-row {
+        display: flex;
+        justify-content: space-between;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-cell {
+        flex: 1;
+        padding: 10px;
+        text-align: center;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-header .ingrd-switcher__table-cell {
+        font-weight: bold;
+        color: #333;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__cta {
+        display: block;
+        text-align: center;
+        padding: 10px 20px;
+        margin-top: 20px;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .hide {
+        display: none;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .bs-light {
+        background-color: #f8f9fa;
+        color: #212529;
+    }
+  
+    #ingredient-switcher-{{ section.id }} .ingrd-switcher__table-row:not(:last-child) {
+        border-bottom: 1px solid #ddd;
+    }
+  </style>
+  
+  <script defer="defer">
+    document.addEventListener('DOMContentLoaded', function() {
+        const section = document.getElementById('ingredient-switcher-{{ section.id }}');
+        const selectElement = section.querySelector('.ingrd-switcher__select');
+        const toggleElements = section.querySelectorAll('[data-display-toggle]');
+        const ctaButtons = section.querySelectorAll('.ingrd-switcher__cta');
+        const comparisonColumns = section.querySelectorAll('.ingrd-switcher__table-header .ingrd-switcher__table-cell[data-display-toggle]');
+  
+        function updateVisibility(selectedValue) {
+            toggleElements.forEach(function(el) {
+                if (el.getAttribute('data-display-toggle') === selectedValue) {
+                    el.classList.remove('hide');
+                    el.classList.add('show');
+                } else {
+                    el.classList.remove('show');
+                    el.classList.add('hide');
+                }
+            });
+  
+            ctaButtons.forEach(function(cta) {
+                cta.classList.toggle('hide', cta.getAttribute('data-display-toggle') !== selectedValue);
+            });
+  
+            comparisonColumns.forEach(function(column) {
+                column.classList.toggle('hide', column.getAttribute('data-display-toggle') !== selectedValue);
+            });
+        }
+  
+        // Initialize visibility based on the selected option
+        updateVisibility(selectElement.value);
+  
+        // Handle font size for mobile and desktop
+        function updateFontSize() {
+            const headline = section.querySelector('.ingrd-switcher__headline');
+            const desktopFontSize = headline.getAttribute('data-desktop-font-size');
+            headline.style.fontSize = window.innerWidth >= 1025 ? desktopFontSize : '{{ section.settings.title_font_size_mobile }}rem';
+        }
+  
+        // Initialize font size
+        updateFontSize();
+  
+        // Update font size on window resize
+        window.addEventListener('resize', updateFontSize);
+  
+        // Add change event listener to update visibility on selection change
+        selectElement.addEventListener('change', function() {
+            updateVisibility(this.value);
+        });
+    });
+  </script>
+  
+  {% schema %}
+  {
+    "name": "Ingredient Switcher",
+    "settings": [
+      {
+        "type": "text",
+        "id": "headline",
+        "label": "Headline",
+        "default": "Ecomify vs. Other"
+      },
+      {
+        "type": "text",
+        "id": "other_label",
+        "label": "Other Label",
+        "default": "Other"
+      },
+      {
+        "type": "select",
+        "id": "media_align",
+        "label": "Media alignment",
+        "info": "Note: On mobile, media will always be on top",
+        "default": "flex-md-row",
+        "options": [
+          { "value": "flex-md-row", "label": "Left" },
+          { "value": "flex-md-row-reverse", "label": "Right" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "container",
+        "label": "Container",
+        "default": "container",
+        "options": [
+          { "value": "container", "label": "Container" },
+          { "value": "container-fluid", "label": "Fluid" }
+        ]
+      },
+      {
+        "type": "select",
+        "id": "bg_color",
+        "label": "Background color",
+        "default": "",
+        "options": [
+          { "group": "Inherit", "value": "", "label": "Body" },
+          { "group": "Light", "value": "bg-white text-dark", "label": "White" },
+          { "group": "Light", "value": "bg-light text-body", "label": "Light" }
+        ]
+      },
+      {
+        "type": "range",
+        "id": "title_font_size_mobile",
+        "label": "Title font-size | mobile",
+        "min": 1,
+        "max": 12,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "title_font_size_desktop",
+        "label": "Title font-size | desktop",
+        "min": 1,
+        "max": 12,
+        "default": 4
+      },
+      {
+        "type": "header",
+        "content": "Access"
+      },
+      {
+        "type": "checkbox",
+        "id": "access_guests",
+        "label": "Guests",
+        "default": true
+      },
+      {
+        "type": "checkbox",
+        "id": "access_members",
+        "label": "Members",
+        "default": true
+      },
+      {
+        "type": "header",
+        "content": "Spacing",
+        "info": "Based on Bootstrap spacing utility classes [Learn more](https://getbootstrap.com/docs/5.0/utilities/spacing/)"
+      },
+      {
+        "type": "range",
+        "id": "pt",
+        "label": "Padding top",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "pb",
+        "label": "Padding bottom",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "mt",
+        "label": "Margin top",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "mb",
+        "label": "Margin bottom",
+        "min": 0,
+        "max": 20,
+        "step": 1,
+        "default": 0
+      }
+    ],
+    "blocks": [
+      {
+        "type": "image",
+        "name": "Image",
+        "settings": [
+          {
+            "type": "image_picker",
+            "id": "image",
+            "label": "Image"
+          },
+          {
+            "type": "select",
+            "id": "img_thumbnail",
+            "label": "Image Thumbnail",
+            "default": "",
+            "options": [
+              { "value": "", "label": "None" },
+              { "value": "img-thumbnail", "label": "Thumbnail" }
+            ]
+          },
+          {
+            "type": "select",
+            "id": "img_orientation",
+            "label": "Image Orientation",
+            "default": "adapt",
+            "options": [
+              { "value": "adapt", "label": "Adapt" },
+              { "value": "square", "label": "Square" },
+              { "value": "landscape-4x3", "label": "Landscape 4x3" },
+              { "value": "landscape-16x9", "label": "Landscape 16x9" },
+              { "value": "landscape-21x9", "label": "Landscape 21x9" },
+              { "value": "potrait-3x4", "label": "Portrait 3x4" },
+              { "value": "potrait-9x16", "label": "Portrait 9x16" },
+              { "value": "potrait-9x21", "label": "Portrait 9x21" }
+            ]
+          },
+          {
+            "type": "text",
+            "id": "option_value",
+            "label": "Option Value",
+            "default": "1"
+          }
+        ]
+      },
+      {
+        "type": "option",
+        "name": "Option",
+        "settings": [
+          {
+            "type": "text",
+            "id": "option_label",
+            "label": "Option Label",
+            "default": "ecomify premium theme"
+          },
+          {
+            "type": "text",
+            "id": "option_value",
+            "label": "Option Value",
+            "default": "1"
+          }
+        ]
+      },
+      {
+        "type": "comparison",
+        "name": "Comparison",
+        "settings": [
+          {
+            "type": "text",
+            "id": "comparison_label",
+            "label": "Comparison Label",
+            "default": "Ecomify"
+          },
+          {
+            "type": "text",
+            "id": "option_value",
+            "label": "Option Value",
+            "default": "1"
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "name": "Row",
+        "settings": [
+          {
+            "type": "text",
+            "id": "row_label_mobile",
+            "label": "Row Label | Mobile",
+            "default": "Sugar"
+          },
+          {
+            "type": "text",
+            "id": "row_label_desktop",
+            "label": "Row Label | Desktop",
+            "default": "Sugar"
+          },
+          {
+            "type": "text",
+            "id": "ecomify_value_mobile",
+            "label": "Ecomify Value | Mobile",
+            "default": "0g"
+          },
+          {
+            "type": "text",
+            "id": "ecomify_value_desktop",
+            "label": "Ecomify Value | Desktop",
+            "default": "0g"
+          },
+          {
+            "type": "text",
+            "id": "other_value_mobile",
+            "label": "Other Value | Mobile",
+            "default": "9g"
+          },
+          {
+            "type": "text",
+            "id": "other_value_desktop",
+            "label": "Other Value | Desktop",
+            "default": "9g"
+          },
+          {
+            "type": "text",
+            "id": "option_value",
+            "label": "Option Value",
+            "default": "1"
+          }
+        ]
+      },
+      {
+        "type": "cta",
+        "name": "CTA Button",
+        "settings": [
+          {
+            "type": "text",
+            "id": "cta_text",
+            "label": "Button Text",
+            "default": "Shop Now"
+          },
+          {
+            "type": "url",
+            "id": "cta_link",
+            "label": "Button Link"
+          },
+          {
+            "type": "text",
+            "id": "option_value",
+            "label": "Option Value",
+            "default": "1"
+          }
+        ]
+      }
+    ],
+    "presets": [
+      {
+        "name": "Ecomify ingredient switcher",
+        "category": "Custom",
+        "settings": {
+          "headline": "Ecomify vs. Other",
+          "other_label": "Other",
+          "container": "container",
+          "bg_color": "bg-light text-dark",
+          "title_font_size_mobile": 2,
+          "title_font_size_desktop": 2
+        },
+        "blocks": [
+          {
+            "type": "image",
+            "settings": {
+              "img_thumbnail": "img-thumbnail",
+              "img_orientation": "adapt",
+              "option_value": "1"
+            }
+          },
+          {
+            "type": "option",
+            "settings": {
+              "option_label": "Ecomify Premium Theme",
+              "option_value": "1"
+            }
+          },
+          {
+            "type": "comparison",
+            "settings": {
+              "comparison_label": "Ecomify",
+              "option_value": "1"
+            }
+          },
+          {
+            "type": "row",
+            "settings": {
+              "row_label_mobile": "Sugar",
+              "row_label_desktop": "Sugar",
+              "ecomify_value_mobile": "0g",
+              "ecomify_value_desktop": "0g",
+              "other_value_mobile": "9g",
+              "other_value_desktop": "9g",
+              "option_value": "1"
+            }
+          },
+          {
+            "type": "row",
+            "settings": {
+              "row_label_mobile": "Fat",
+              "row_label_desktop": "Fat",
+              "ecomify_value_mobile": "2g",
+              "ecomify_value_desktop": "2g",
+              "other_value_mobile": "10g",
+              "other_value_desktop": "10g",
+              "option_value": "1"
+            }
+          },
+          {
+            "type": "row",
+            "settings": {
+              "row_label_mobile": "Protein",
+              "row_label_desktop": "Protein",
+              "ecomify_value_mobile": "3g",
+              "ecomify_value_desktop": "3g",
+              "other_value_mobile": "7g",
+              "other_value_desktop": "7g",
+              "option_value": "1"
+            }
+          },
+          {
+            "type": "cta",
+            "settings": {
+              "cta_text": "Shop Now",
+              "option_value": "1"
+            }
+          }
+        ]
+      },
+    ]
+  }
+  {% endschema %}

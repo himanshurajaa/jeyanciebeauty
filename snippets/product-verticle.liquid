@@ -1,0 +1,417 @@
+<style>
+.slider {
+  /* padding: 32px; */
+  /* color: #fff; */
+}
+.slider .swiper-container {
+  width: 100%;
+  height: 100%;
+}
+.slider__flex {
+  display: flex;
+  align-items: flex-start;
+}
+.slider__col {
+  display: flex;
+  flex-direction: column;
+  width: 58px;
+  margin-right: 4px;
+  margin-top: 24px;
+}
+.slider__prev,
+.slider__next {
+  cursor: pointer;
+  text-align: center;
+  font-size: 14px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+.slider__prev:focus,
+.slider__next:focus {
+  outline: none;
+}
+.slider__thumbs {
+  height: calc(720px - 96px);
+overflow: hidden;
+}
+.slider__thumbs .slider__image {
+  /* transition: 0.25s; */
+  /* -webkit-filter: grayscale(100%); */
+  /* filter: grayscale(100%); */
+  /* opacity: 0.5; */
+}
+.slider__thumbs .slider__image:hover {
+  /* opacity: 1; */
+}
+.slider__thumbs .swiper-slide-thumb-active .slider__image {
+  /* -webkit-filter: grayscale(0%); */
+  /* filter: grayscale(0%); */
+  /* opacity: 1; */
+}
+.slider__images {
+  height: 720px;
+  overflow: hidden;
+  width:-webkit-fill-available;
+  position:relative;
+}
+.slider__images .slider__image img {
+  /* transition: 3s; */
+}
+.slider__images .slider__image:hover img {
+  /* transform: scale(1.1); */
+}
+.slider__image {
+  width: 100%;
+  height: 100%;
+  /* border-radius: 30px; */
+  overflow: hidden;
+}
+.slider__image img {
+  display: block;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  -o-object-fit: cover;
+  object-fit: cover;
+  /* box-shadow: 0px 1px 1.1px 0px rgba(0, 0, 0, 0.25); */
+}
+.slider__prev img {
+    rotate: -90deg;
+}
+.slider__next img {
+    rotate: 90deg;
+}
+.slider__thumbs .slider__image img{
+  border: 1px solid white;
+    width: calc(100% - 4px);
+    height: calc(100% - 4px);
+    /* box-shadow: 0px 1px 1.1px 0px rgba(0, 0, 0, 0.25); */
+    transition:.5s ease;
+    cursor:pointer;
+}
+.slider__thumbs .swiper-slide-thumb-active .slider__image img{
+  border: 1px solid #C9A96E;
+  box-shadow: none;
+}
+.slider .swiper-button-disabled{
+   cursor: not-allowed;
+    opacity: .4;
+}
+.slider .img_zoom_box{
+    position: absolute;
+    right: 20px;
+    bottom: 20px;
+    z-index: 10;
+    font-size: 11px;
+    color: #9C7B69;
+    background: #FFFFFFD9;
+    border: 1px solid #9C7B69;
+    padding: 9px 16px;
+    display: flex;
+    align-items: center;
+    line-height: normal;
+    gap: 6px;
+}
+
+
+
+
+.easyzoom {
+  display: flex;
+  position: relative;
+  /* display: inline-block; */
+  width: 100%;
+  height: 100%;
+}
+
+.easyzoom > a {
+  margin: auto;
+  display: block;
+}
+
+.easyzoom img {
+  vertical-align: bottom;
+}
+
+.easyzoom > a > img {
+  margin: auto;
+  max-width: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+
+.easyzoom.is-loading img {
+  cursor: progress;
+}
+
+.easyzoom.is-ready img {
+  cursor: crosshair;
+}
+
+.easyzoom.is-error img {
+  cursor: not-allowed;
+}
+
+.easyzoom-notice {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 150;
+  width: 10em;
+  margin: -1em 0 0 -5em;
+  line-height: 2em;
+  text-align: center;
+  background: #FFF;
+  box-shadow: 0 0 10px #888;
+}
+
+.easyzoom-flyout {
+  position: absolute;
+  z-index: 100;
+  overflow: hidden;
+  background: #FFF;
+}
+
+.easyzoom--overlay .easyzoom-flyout {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.easyzoom--adjacent .easyzoom-flyout {
+  top: 0;
+  left: 100%;
+  width: 100%;
+  height: 100%;
+  margin-left: 20px;
+}
+
+
+@media (max-width: 767.98px) {
+  .slider__flex {
+    flex-direction: column-reverse;
+  }
+  .slider__col {
+    flex-direction: row;
+    align-items: center;
+    margin-right: 0;
+    margin-top: 24px;
+    width: 100%;
+    {% comment %} display:none; {% endcomment %}
+  }
+  .slider__images {
+    width: 100%;
+    height:auto;
+  }
+  .slider__thumbs {
+    height: 70px;
+    width: calc(100% - 10px);
+    margin: 0 16px;
+}
+  .slider__prev,
+  .slider__next {
+    height: auto;
+    width: 32px;
+  }
+  .slider__thumbs .slider__image img{
+    height:unset;
+  }
+  .slider__next img{
+    rotate:unset;
+  }
+  .slider__prev img{
+    rotate:180deg;
+  }
+}
+
+@media(min-width:700px){
+    .swiper-pagination_product{
+        display:none;
+    }
+}
+</style>
+
+<!-- Fancybox CSS -->
+{% comment %} <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.css" /> {% endcomment %}
+
+<!-- Fancybox JS -->
+{% comment %} <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui/dist/fancybox.umd.js"></script> {% endcomment %}
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.0/jquery.min.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/easyzoom@2.6.0/dist/easyzoom.min.js"></script>
+
+
+
+
+<section class="slider">
+  <div class="slider__flex">
+    <div class="slider__col">
+
+      {% comment %} <div class="slider__prev"><img src="https://cdn.shopify.com/s/files/1/0670/5351/9018/files/keyboard_arrow_up_1.svg?v=1757888344"></div> <!-- Кнопка для переключения на предыдущий слайд --> {% endcomment %}
+
+      <div class="slider__thumbs">
+        <div class="swiper-container">
+          <!-- Слайдер с превью -->
+          <div class="swiper-wrapper">
+            {% for media in product.media %}
+              {% case media.media_type %}
+                {% when 'image' %}
+                  <div class="swiper-slide">
+                    <div class="slider__image"><img width="100%" src="{{ media | image_url }}" alt="{{ product.title }}" /></div>
+                  </div>
+                {% when 'video' %}
+                  <div class="swiper-slide">
+                    <div class="slider__image">{{ media | video_tag:
+                        autoplay: true,
+                        loop: true,
+                        controls: false,
+                        muted: true,
+                        width:"100%" }}
+                      </div>
+                  </div> 
+              {% endcase %}
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+
+      {% comment %} <div class="slider__next"><img src="https://cdn.shopify.com/s/files/1/0670/5351/9018/files/keyboard_arrow_up_1.svg?v=1757888344"></div> <!-- Кнопка для переключения на следующий слайд --> {% endcomment %}
+
+    </div>
+
+    <div class="slider__images">
+
+      {% if product.metafields.custom.fm_product_tag %}<div class="product_tag">{{ product.metafields.custom.fm_product_tag }}</div>{% endif %}
+
+      <div class="img_zoom_box">
+        <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 13 13" fill="none">
+        <path d="M5.95573 9.7513C8.04981 9.7513 9.7474 8.05372 9.7474 5.95964C9.7474 3.86556 8.04981 2.16797 5.95573 2.16797C3.86165 2.16797 2.16406 3.86556 2.16406 5.95964C2.16406 8.05372 3.86165 9.7513 5.95573 9.7513Z" stroke="#9C7B69" stroke-width="0.975"/>
+        <path d="M9.21094 9.20703L11.3776 11.3737" stroke="#9C7B69" stroke-width="0.975"/>
+        <path d="M5.96094 4.33203V7.58203" stroke="#9C7B69" stroke-width="0.975"/>
+        <path d="M4.33594 5.95703H7.58594" stroke="#9C7B69" stroke-width="0.975"/>
+        </svg>Hover to zoom
+      </div>
+      
+      <div class="swiper-container">
+        <!-- Слайдер с изображениями -->
+        <div class="swiper-wrapper">
+            {% for media in product.media %}
+              {% case media.media_type %}
+                {% when 'image' %}
+                  <div class="swiper-slide">
+                    <div class="easyzoom easyzoom--overlay">
+                    <a href="{{ media | image_url }}" class="">
+                    {% comment %} <a href="{{ media | image_url }}" class="slider__image relative" data-fancybox="product-gallery" data-caption="{{ media.alt | escape }}"> {% endcomment %}
+                      <img width="100%" src="{{ media | image_url }}" alt="{{ product.title }}" />
+                      {% comment %} <img class="icon_zoom onlyDesktop" src="https://cdn.shopify.com/s/files/1/0670/5351/9018/files/maximize_11862330_3.svg?v=1761113304"> {% endcomment %}
+                    </a>
+                  </div>
+                  </div>
+                {% when 'video' %}
+                  <div class="swiper-slide">
+                    {% comment %} <div class="slider__image"> {% endcomment %}
+                     <a href="{{ media.sources[1].url }}" class="slider__image relative" data-fancybox="product-gallery" data-caption="{{ media.alt | escape }}">
+                      {{ media | video_tag:
+                        autoplay: true,
+                        loop: true,
+                        controls: false,
+                        muted: true,
+                        width:"100%" }}
+                        {% comment %} <img class="icon_zoom onlyDesktop" src="https://cdn.shopify.com/s/files/1/0670/5351/9018/files/maximize_11862330_3.svg?v=1761113304"> {% endcomment %}
+                      </a>
+                  </div> 
+              {% endcase %}
+            {% endfor %}
+        </div>
+      </div>
+      <div class="swiper-pagination swiper-pagination_product"></div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+// Инициализация превью слайдера
+const sliderThumbs = new Swiper(".slider__thumbs .swiper-container", {
+  // ищем слайдер превью по селектору
+  // задаем параметры
+  direction: "vertical", // вертикальная прокрутка
+  slidesPerView: 10, // показывать по 3 превью
+  spaceBetween: 8, // расстояние между слайдами
+  watchSlidesProgress: true,
+  navigation: {
+    // задаем кнопки навигации
+    nextEl: ".slider__next", // кнопка Next
+    prevEl: ".slider__prev" // кнопка Prev
+  },
+  freeMode: true, // при перетаскивании превью ведет себя как при скролле
+  breakpoints: {
+    // условия для разных размеров окна браузера
+    0: {
+      // при 0px и выше
+      slidesPerView: 5, // показывать по 3 превью
+      direction: "horizontal" // горизонтальная прокрутка
+    },
+    768: {
+      slidesPerView: 10, // показывать по 3 превью
+      // при 768px и выше
+      direction: "vertical" // вертикальная прокрутка
+    }
+  }
+});
+// Инициализация слайдера изображений
+const sliderImages = new Swiper(".slider__images .swiper-container", {
+  // ищем слайдер превью по селектору
+  // задаем параметры
+  direction: "vertical", // вертикальная прокрутка
+  slidesPerView: 1, // показывать по 1 изображению
+  spaceBetween: 32, // расстояние между слайдами
+  mousewheel: true, // можно прокручивать изображения колёсиком мыши
+  navigation: {
+    // задаем кнопки навигации
+    nextEl: ".slider__next", // кнопка Next
+    prevEl: ".slider__prev" // кнопка Prev
+  },
+  grabCursor: true, // менять иконку курсора
+  thumbs: {
+    // указываем на превью слайдер
+    swiper: sliderThumbs // указываем имя превью слайдера
+  },
+  breakpoints: {
+    // условия для разных размеров окна браузера
+    0: {
+      // при 0px и выше
+      direction: "horizontal" // горизонтальная прокрутка
+    },
+    768: {
+      // при 768px и выше
+      direction: "vertical", // вертикальная прокрутка
+      pagination: {
+        el: '.swiper-pagination_product',
+    },
+    }
+  }
+});
+
+  // Initialize Fancybox
+  {% comment %} Fancybox.bind('[data-fancybox="product-gallery"]', {
+    // Optional settings, such as animation type, arrows, etc.
+    Infinite: true,  // Allow infinite scrolling through images
+    buttons: ["zoom", "slideShow", "fullScreen", "close"],  // Customize buttons
+    caption: function(fancybox, carousel, slide) {
+      return slide.caption;  // Use the alt text or caption as image caption
+    }
+  }); {% endcomment %}
+
+  var $easyzoom = $('.easyzoom').easyZoom();
+  var api = $easyzoom.data('easyZoom');
+
+</script>

@@ -1,0 +1,800 @@
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@300;400;500&display=swap');
+
+.cs-wrap * { box-sizing: border-box; margin: 0; padding: 0; }
+
+.cs-wrap {
+  font-family: 'Jost', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HERO ── */
+.cs-hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 92vh;
+  flex: 1;
+}
+
+/* ── LEFT PANEL ── */
+.cs-left {
+  background: #FAF7F2;
+  padding: 3rem 3.5rem 3rem 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+/* ── RIGHT PANEL — two internal columns: cards | stage ── */
+.cs-right {
+  background: #FAF7F2;
+  position: relative;
+  overflow: hidden;
+  min-height: 500px;
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  align-items: center;
+}
+
+.cs-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 65% 50%, rgba(199,166,74,0.09) 0%, transparent 65%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── INGREDIENT CARDS — left column, normal flow ── */
+.cs-ingredient-cards {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0 0.5rem 0 1rem;
+  align-self: center;
+}
+
+.cs-ingredient-card {
+  background: rgba(250,247,242,0.92);
+  border-left: 2px solid #C7A64A;
+  border-radius: 0 3px 3px 0;
+  padding: 0.65rem 0.8rem;
+  position: relative;
+  transition: background 0.2s;
+}
+
+.cs-ingredient-card::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #C7A64A;
+  border: 2px solid #FAF7F2;
+}
+
+.cs-ingredient-card:hover {
+  background: rgba(250,247,242,1);
+}
+
+.cs-ingredient-card strong {
+  display: block;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 11.5px;
+  color: #1C1A17;
+  margin-bottom: 2px;
+  line-height: 1.2;
+}
+
+.cs-ingredient-card span {
+  font-size: 9.5px;
+  font-weight: 300;
+  color: #8C867E;
+  line-height: 1.4;
+  display: block;
+}
+
+/* ── STAGE — right column, rings + bottle share one center ── */
+.cs-stage {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  z-index: 2;
+  justify-self: center;
+  align-self: center;
+}
+
+.cs-ring {
+  position: absolute;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.cs-ring-outer {
+  width: 560px;
+  height: 560px;
+  border: 1px solid rgba(199,166,74,0.14);
+  transform: translate(-50%, -50%);
+}
+
+.cs-ring-mid {
+  width: 420px;
+  height: 420px;
+  border: 1.5px solid rgba(199,166,74,0.45);
+  transform: translate(-50%, -50%);
+}
+
+.cs-ring-inner {
+  width: 300px;
+  height: 300px;
+  border: 1px dashed rgba(199,166,74,0.28);
+  transform: translate(-50%, -50%);
+  animation: cs-spin 28s linear infinite;
+}
+
+@keyframes cs-spin {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ── BOTTLE ── */
+.cs-bottle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 680px;
+  z-index: 5;
+  animation: cs-float 6s ease-in-out infinite;
+}
+
+.cs-bottle img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+@keyframes cs-float {
+  0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
+  50%       { transform: translate(-50%, -50%) translateY(-12px); }
+}
+
+.cs-bottle::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50%;
+  height: 20px;
+  background: radial-gradient(ellipse, rgba(199,166,74,0.28) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(6px);
+}
+
+/* ── LEFT CONTENT ── */
+.cs-coming-soon-badge {
+  display: inline-block;
+  background: #1C1A17;
+  color: #C7A64A;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 5px 14px;
+  border-radius: 2px;
+  margin-bottom: 1rem;
+  align-self: flex-start;
+}
+
+.cs-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #C7A64A;
+  margin-bottom: 1.1rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.1s forwards;
+}
+
+.cs-eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px;
+  height: 1px;
+  background: #C7A64A;
+  flex-shrink: 0;
+}
+
+.cs-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.12;
+  color: #1C1A17;
+  margin-bottom: 0.3rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.2s forwards;
+}
+
+.cs-title-sub {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.45em;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(43,43,43,0.45);
+  margin-bottom: 0.4rem;
+}
+
+.cs-title em {
+  font-style: italic;
+  color: #C7A64A;
+}
+
+.cs-subheadline {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-size: 14px;
+  font-weight: 400;
+  color: #8C867E;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.28s forwards;
+}
+
+.cs-divider {
+  width: 44px;
+  height: 2px;
+  background: linear-gradient(90deg, #C7A64A, transparent);
+  margin: 1rem 0;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.3s forwards;
+}
+
+.cs-desc {
+  font-size: 14.5px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: #4A4540;
+  max-width: 400px;
+  margin-bottom: 0.75rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.35s forwards;
+}
+
+.cs-desc strong {
+  font-weight: 500;
+  color: #1C1A17;
+}
+
+.cs-benefit-summary {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: #C7A64A;
+  letter-spacing: 0.03em;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.38s forwards;
+}
+
+.cs-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.4s forwards;
+}
+
+.cs-pill {
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  padding: 4px 12px;
+  border-radius: 100px;
+  border: 1px solid rgba(199,166,74,0.35);
+  color: #C7A64A;
+  background: rgba(199,166,74,0.07);
+  white-space: nowrap;
+}
+
+.cs-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.2rem;
+  margin-bottom: 1.75rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.43s forwards;
+}
+
+.cs-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #8C867E;
+  letter-spacing: 0.03em;
+}
+
+.cs-trust-item::before {
+  content: '✓';
+  color: #C7A64A;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.cs-form-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(43,43,43,0.5);
+  margin-bottom: 0.6rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.45s forwards;
+}
+
+.cs-form-row {
+  display: flex;
+  gap: 8px;
+  max-width: 400px;
+  margin-bottom: 0.6rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.5s forwards;
+}
+
+.cs-input {
+  flex: 1;
+  background: rgba(255,255,255,0.8);
+  border: 1px solid rgba(199,166,74,0.3);
+  border-radius: 3px;
+  padding: 0.8rem 1rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #1C1A17;
+  outline: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.cs-input::placeholder { color: rgba(43,43,43,0.4); }
+.cs-input:focus { border-color: #C7A64A; background: #fff; }
+
+.cs-btn {
+  background: #1C1A17;
+  color: #FAF7F2;
+  border: none;
+  border-radius: 3px;
+  padding: 0.8rem 1.4rem;
+  font-family: 'Jost', sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.cs-btn:hover { background: #C7A64A; color: #1C1A17; transform: translateY(-1px); }
+.cs-btn:active { transform: translateY(0); }
+.cs-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.cs-form-note {
+  font-size: 11px;
+  color: rgba(43,43,43,0.4);
+  opacity: 0;
+  transform: translateY(20px);
+  animation: cs-up 0.7s ease 0.55s forwards;
+}
+
+.cs-success {
+  display: none;
+  align-items: center;
+  gap: 12px;
+  background: rgba(199,166,74,0.08);
+  border: 1px solid rgba(199,166,74,0.3);
+  border-radius: 3px;
+  padding: 1rem 1.25rem;
+  max-width: 400px;
+}
+
+.cs-success.visible { display: flex; }
+
+.cs-success-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #C7A64A;
+  color: white;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cs-success-text {
+  font-size: 13px;
+  color: #4A4540;
+  line-height: 1.5;
+}
+
+/* ── COUNTDOWN ── */
+.cs-countdown {
+  background: #1C1A17;
+  padding: 1.75rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(199,166,74,0.15);
+}
+
+.cs-cd-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-right: 2rem;
+}
+
+.cs-cd-units {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cs-cd-unit { text-align: center; min-width: 60px; }
+
+.cs-cd-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: #FAF7F2;
+  line-height: 1;
+  display: block;
+  letter-spacing: -0.02em;
+}
+
+.cs-cd-text {
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  display: block;
+  margin-top: 4px;
+}
+
+.cs-cd-sep {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: rgba(199,166,74,0.4);
+  margin-bottom: 14px;
+  align-self: flex-end;
+}
+
+/* ── BOTTOM BENEFITS ── */
+.cs-benefits {
+  background: #FAF7F2;
+  padding: 3.5rem 3rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5rem;
+  border-top: 1px solid rgba(199,166,74,0.15);
+}
+
+.cs-benefit {
+  padding: 1.5rem;
+  border: 1px solid rgba(199,166,74,0.15);
+  border-radius: 4px;
+  background: white;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.cs-benefit:hover {
+  border-color: rgba(199,166,74,0.35);
+  box-shadow: 0 4px 20px rgba(199,166,74,0.08);
+}
+
+.cs-benefit-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(199,166,74,0.1);
+  border: 1px solid rgba(199,166,74,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.cs-benefit-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke: #C7A64A;
+  fill: none;
+  stroke-width: 1.5;
+}
+
+.cs-benefit-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: #1C1A17;
+  margin-bottom: 0.5rem;
+  line-height: 1.3;
+}
+
+.cs-benefit-desc {
+  font-size: 13px;
+  font-weight: 300;
+  color: #8C867E;
+  line-height: 1.7;
+}
+
+/* ── FOOTER ── */
+.cs-footer {
+  background: #1C1A17;
+  padding: 1.25rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid rgba(199,166,74,0.1);
+}
+
+.cs-footer-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.cs-footer-links a {
+  font-size: 11px;
+  color: rgba(250,247,242,0.4);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+
+.cs-footer-links a:hover { color: #C7A64A; }
+
+.cs-footer-copy {
+  font-size: 11px;
+  color: rgba(250,247,242,0.3);
+  letter-spacing: 0.04em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes cs-up {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .cs-hero { grid-template-columns: 1fr; }
+  .cs-left { padding: 3rem 1.5rem 2.5rem; }
+  .cs-right {
+    min-height: 380px;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .cs-ingredient-cards { display: none; }
+  .cs-stage { width: 300px; height: 300px; }
+  .cs-bottle { width: 185px; }
+  .cs-ring-mid { width: 300px; height: 300px; }
+  .cs-ring-inner { width: 220px; height: 220px; }
+  .cs-ring-outer { width: 360px; height: 360px; }
+  .cs-countdown { padding: 1.5rem 1rem; }
+  .cs-cd-label { width: 100%; text-align: center; margin-right: 0; margin-bottom: 1rem; }
+  .cs-benefits { grid-template-columns: 1fr; padding: 2.5rem 1.5rem; }
+  .cs-footer { padding: 1.25rem 1.5rem; flex-direction: column; align-items: flex-start; }
+  .cs-form-row { flex-direction: column; }
+  .cs-btn { width: 100%; text-align: center; }
+}
+</style>
+
+<div class="cs-wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero">
+
+    <!-- LEFT -->
+    <div class="cs-left">
+      <div class="cs-coming-soon-badge">Coming Soon</div>
+      <div class="cs-eyebrow">Launching October 5 — Limited Availability</div>
+
+      <h1 class="cs-title">
+        <span class="cs-title-sub">Impeccable Skin</span>
+        Collagen <em>Elixir</em>
+      </h1>
+
+      <p class="cs-subheadline">Hydration. Firmness. Barrier support — powered from within.</p>
+
+      <div class="cs-divider"></div>
+
+      <p class="cs-desc">
+        Beauty that begins before you ever open a jar. The <strong>Impeccable Skin Collagen Elixir</strong> delivers
+        <strong>hydrolyzed collagen, hyaluronic acid, and vitamin C</strong>
+        directly to your dermis — rebuilding skin structure, restoring deep hydration, and repairing your barrier from the inside out.
+      </p>
+
+      <p class="cs-benefit-summary">Supports firmer, more hydrated, and resilient-looking skin over time.</p>
+
+      <div class="cs-pills">
+        <span class="cs-pill">Hydrolyzed Collagen</span>
+        <span class="cs-pill">Hyaluronic Acid</span>
+        <span class="cs-pill">Vitamin C</span>
+        <span class="cs-pill">Inside Out Beauty</span>
+      </div>
+
+      <div class="cs-trust">
+        <span class="cs-trust-item">Formulated for daily use</span>
+        <span class="cs-trust-item">Clinically studied ingredients</span>
+        <span class="cs-trust-item">No artificial aftertaste</span>
+      </div>
+
+      <div class="cs-form-label">Early Access + Launch Offer</div>
+
+      <div id="cs-form-wrap">
+        <div class="cs-form-row">
+          <input type="email" class="cs-input" id="cs-email" placeholder="Your email address" autocomplete="email" />
+          <button class="cs-btn" id="cs-submit-btn" onclick="csHandleSignup()">Reserve Your Spot</button>
+        </div>
+        <p class="cs-form-note">Early access &nbsp;·&nbsp; Exclusive launch offer &nbsp;·&nbsp; No spam, ever.</p>
+      </div>
+
+      <div class="cs-success" id="cs-success">
+        <div class="cs-success-icon">✓</div>
+        <div class="cs-success-text">
+          You're on the list. We'll be in touch before October 5th with early access and an exclusive launch offer.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT — grid: ingredient cards | stage -->
+    <div class="cs-right">
+
+      <!-- LEFT COLUMN: ingredient cards in their own lane -->
+      <div class="cs-ingredient-cards">
+        <div class="cs-ingredient-card">
+          <strong>Hydrolyzed Collagen</strong>
+          <span>Rebuilds the collagen network — improving firmness and elasticity from within</span>
+        </div>
+        <div class="cs-ingredient-card">
+          <strong>Hyaluronic Acid</strong>
+          <span>Restores deep hydration — up to 1,000× its weight in water retained</span>
+        </div>
+        <div class="cs-ingredient-card">
+          <strong>Vitamin C</strong>
+          <span>Activates collagen synthesis and shields existing collagen from damage</span>
+        </div>
+      </div>
+
+      <!-- RIGHT COLUMN: rings + bottle perfectly centered -->
+      <div class="cs-stage">
+        <div class="cs-ring cs-ring-outer"></div>
+        <div class="cs-ring cs-ring-mid"></div>
+        <div class="cs-ring cs-ring-inner"></div>
+        <div class="cs-bottle">
+          <img
+            src="https://cdn.shopify.com/s/files/1/0801/8155/9571/files/yellow_front_new.png?v=1776029855"
+            alt="Impeccable Skin Collagen Elixir — drinkable collagen supplement"
+          />
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- COUNTDOWN -->
+  <div class="cs-countdown">
+    <span class="cs-cd-label">Launching in</span>
+    <div class="cs-cd-units">
+      <div class="cs-cd-unit">
+        <span class="cs-cd-number" id="cs-days">--</span>
+        <span class="cs-cd-text">Days</span>
+      </div>
+      <span class="cs-cd-sep">:</span>
+      <div class="cs-cd-unit">
+        <span class="cs-cd-number" id="cs-hours">--</span>
+        <span class="cs-cd-text">Hours</span>
+      </div>
+      <span class="cs-cd-sep">:</span>
+      <div class="cs-cd-unit">
+        <span class="cs-cd-number" id="cs-mins">--</span>
+        <span class="cs-cd-text">Minutes</span>
+      </div>
+      <span class="cs-cd-sep">:</span>
+      <div class="cs-cd-unit">
+        <span class="cs-cd-number" id="cs-secs">--</span>
+        <span class="cs-cd-text">Seconds</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- BOTTOM BENEFITS -->
+  <section class="cs-benefits">
+    <div class="cs-benefit">
+      <div class="cs-benefit-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+      </div>
+      <div class="cs-benefit-title">Works While You Sleep</div>
+      <div class="cs-benefit-desc">Collagen peptides are absorbed overnight during your body's peak repair window, delivering results at the cellular level.</div>
+    </div>
+    <div class="cs-benefit">
+      <div class="cs-benefit-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </div>
+      <div class="cs-benefit-title">Barrier Repair from Within</div>
+      <div class="cs-benefit-desc">Hyaluronic acid and collagen work at the dermal layer — where topical products can't reach — to restore your skin's foundation.</div>
+    </div>
+    <div class="cs-benefit">
+      <div class="cs-benefit-icon">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+      </div>
+      <div class="cs-benefit-title">The Power of Three</div>
+      <div class="cs-benefit-desc">Hydrolyzed collagen, hyaluronic acid, and vitamin C are biologically connected — together they create results no single ingredient can achieve alone.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="cs-footer">
+    <ul class="cs-footer-links">
+      <li><a href="https://jeyanciebeauty.com">Shop Skincare</a></li>
+      <li><a href="https://jeyanciebeauty.com/blogs/news">Blog</a></li>
+      <li><a href="https://jeyanciebeauty.com/pages/contact">Contact</a></li>
+    </ul>
+    <span class="cs-footer-copy">© 2026 JEYANCIE Beauty &nbsp;·&nbsp; All rights reserved</span>
+  </footer>
+
+</div>
+
+<script src="{{ 'coming-soon-collagen.js' | asset_url }}"></script>
+
+{% schema %}
+{
+  "name": "Coming Soon Collagen",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Coming Soon Collagen"
+    }
+  ]
+}
+{% endschema %}

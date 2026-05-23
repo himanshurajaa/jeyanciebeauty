@@ -1,0 +1,463 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+  
+    assign bg_color = section.settings.bg_color
+  
+    if section.settings.bg_gradient
+      assign bg_color = bg_color | append: ' bg-gradient'
+    endif
+  
+  
+    if customer
+      assign show_section = section.settings.access_members
+    else
+      assign show_section = section.settings.access_guests
+    endif
+  %}
+  
+  <style>
+      #promo-hero-image-{{ section.id }} {
+        background-image: url({{ section.settings.bg_img | image_url: width: '1600' }} );
+      }
+    .promo-hero-image {
+      background-color: var(--bs-dark);
+      color: var(--bs-white);
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+  
+    .promo-hero-image .img-wrapper {
+      max-width: 460px;
+    }
+  
+    .promo-hero-image .title {
+    }
+  
+    .promo-hero-image .subtitle {
+      background-color: var(--bs-white);
+      color: var(--bs-body-color);
+      display: inline-block;
+      padding: .25rem 1rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      font-size: 1.5rem;
+      border-radius: 50rem;
+      line-height: normal;
+    }
+  
+    .promo-hero-image .description {
+    }
+  
+    .promo-hero-image .description p {
+      margin-bottom: .5rem;
+    }
+  
+    .promo-hero-image .description ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+  
+    .promo-hero-image .description ul li {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='228' height='228' viewBox='0 0 228 228' fill='none'%3E%3Cscript xmlns='' id='eppiocemhmnlbhjplcgkofciiegomcon'/%3E%3Cscript xmlns=''/%3E%3Cscript xmlns=''/%3E%3Ccircle cx='114.001' cy='114.001' r='114.001' fill='white'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M179.144 77.9158L95.9871 162.858L48.8584 114.717L68.1771 96.5164L95.9871 124.923L159.825 59.7148L179.144 77.9158Z' fill='%2369963F'/%3E%3C/svg%3E");
+      background-position: center left;
+      background-repeat: no-repeat;
+      background-size: 24px;
+      padding: .25rem 0 .25rem 32px;
+    }
+  
+    .promo-hero-image .btn {
+    }
+  
+   .promo-hero-image .description-notice {
+  }
+  
+  .promo-hero-image .description-notice p {
+    margin-bottom: .5rem;
+  }
+  
+  .promo-hero-image .description-notice ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+  }
+  
+  .promo-hero-image .description-notice ul li {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='228' height='228' viewBox='0 0 228 228' fill='none'%3E%3Cscript xmlns='' id='eppiocemhmnlbhjplcgkofciiegomcon'/%3E%3Cscript xmlns=''/%3E%3Cscript xmlns=''/%3E%3Ccircle cx='114.001' cy='114.001' r='114.001' fill='white'/%3E%3Cpath fill-rule='evenodd' clip-rule='evenodd' d='M179.144 77.9158L95.9871 162.858L48.8584 114.717L68.1771 96.5164L95.9871 124.923L159.825 59.7148L179.144 77.9158Z' fill='%2369963F'/%3E%3C/svg%3E");
+    background-position: 0% 48%;
+    background-repeat: no-repeat;
+    background-size: 13px;
+    padding: 0 0 0 18px;
+    margin: .75rem;
+  }
+  
+  @media (max-width: 991px) {
+    .promo-hero-image .description-notice ul {
+      flex-wrap: nowrap;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .promo-hero-image .description-notice ul li {
+      white-space: nowrap;
+      margin: 0.25rem;
+      font-size: 0.875rem; /* Slightly smaller font size on mobile */
+    }
+  }
+  
+    @media (max-width: 991px) {
+      .promo-hero-image .img-wrapper {
+        max-width: 60vw;
+      }
+      .promo-hero-image .description {
+        text-align: left;
+      }
+      .promo-hero-image .description ul li {
+        background-size: 18px;
+        padding: .125rem 0 .125rem 28px;
+      }
+      .promo-hero-image .btn {
+        width: 100%;
+      }
+    }
+     @media (max-width: 991px) {
+    .promo-hero-image .img-wrapper {
+      max-width: 60vw;
+    }
+    .promo-hero-image .description {
+      text-align: left;
+    }
+    /* Center description and SVG icons on mobile */
+    .promo-hero-image .description.text-center-mobile {
+      text-align: center !important;
+    }
+    .promo-hero-image .description.text-center-mobile ul {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .promo-hero-image .description.text-center-mobile ul li {
+      display: inline-flex;
+      align-items: center;
+      text-align: left;
+      width: auto;
+      background-position: left center;
+    }
+    .promo-hero-image .description ul li {
+      background-size: 18px;
+      padding: .125rem 0 .125rem 28px;
+    }
+    .promo-hero-image .btn {
+      width: 100%;
+    }
+  }
+  </style>
+  
+  {% if show_section %}
+    <section
+      id="promo-hero-image-{{ section.id }}"
+      class="promo-hero-image  {{ pt }} {{ pb }} {{ mt }} {{ mb }}"
+    >
+      <div class="container">
+        <div class="row align-items-center {% if section.settings.content_position == 'left' %}flex-lg-row-reverse{% endif %}">
+          <div class="col-lg-6 text-center">
+            <div class="img-wrapper mx-auto mb-7 mb-lg-0">
+              <img
+                src="{{ section.settings.main_img | image_url: width: 800 }}"
+                class="promo-hero-image-main-img img-fluid rounded"
+                width="800"
+                height="{{ 800 | divided_by: section.settings.main_img.aspect_ratio | round }}"
+                loading="lazy"
+              >
+            </div>
+          </div>
+          <div class="col-lg-6 text-center text-lg-start">
+            {% unless section.settings.title == blank %}
+              <h2 class="title {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }} mb-6 mb-lg-8 lh-1">
+                {{ section.settings.title }}
+              </h2>
+            {% endunless %}
+            {% unless section.settings.subtitle == blank %}
+              <p class="subtitle {{ section.settings.subtitle_font_size_mobile | prepend: 'fs-' }} {{ section.settings.subtitle_font_size_desktop | prepend: 'fs-lg-' }} mb-5 mb-lg-7">
+                {{ section.settings.subtitle }}
+              </p>
+            {% endunless %}
+            {% unless section.settings.description == blank %}
+              <div class="description rte {{ section.settings.description_font_size_mobile | prepend: 'fs-' }} {{ section.settings.description_font_size_desktop | prepend: 'fs-lg-' }} mb-5 mb-lg-7 {% if section.settings.center_description_mobile %}text-center-mobile{% endif %}">
+                {{ section.settings.description }}
+              </div>
+            {% endunless %}
+  
+            {% unless section.settings.btn_text == blank %}
+              <a
+                href="{{ section.settings.btn_url }}"
+                class="btn mb-2 px-lg-12 py-4 fs-4 mb-3 {{ section.settings.btn_color }}"
+              >
+                {{ section.settings.btn_text }}
+                {% comment %}
+                  <svg xmlns="http://www.w3.org/2000/svg" width="226" height="316" viewBox="0 0 226 316" fill="none"><script xmlns="" id="eppiocemhmnlbhjplcgkofciiegomcon"/><script xmlns=""/><script xmlns=""/>
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M170.307 75.3797L121.142 4.81648C117.163 -0.894559 108.712 -0.894556 104.732 4.81649L1.9983 152.264C-0.395269 155.699 -0.395265 160.262 1.9983 163.697L47.0597 228.371C49.6721 219.99 51.427 211.372 50.8247 202.154L50.82 202.083C50.5378 197.825 50.3592 195.128 46.3343 192.69C40.2539 188.992 41.7551 183.193 43.175 177.708C43.2582 177.387 43.3411 177.066 43.4223 176.747C44.8322 171.179 49.5063 170.24 54.1653 170.14C62.3185 169.966 69.2959 179.609 64.4992 185.753C59.4369 192.242 59.4903 199.16 59.5443 206.157C59.5669 209.088 59.5897 212.034 59.2361 214.968C76.1434 198.824 87.7973 179.506 94.8266 157.288C96.8798 153.001 98.0819 148.556 97.2074 143.767C91.8158 139.825 89.1598 134.826 90.2452 127.876C91.3486 120.828 94.7004 116.44 102.174 116.48C110.543 116.546 113.058 122.199 113.676 129.345C114.108 134.295 111.572 137.977 109.039 141.654C108.301 142.725 107.563 143.796 106.899 144.898C105.132 147.974 104.646 151.389 104.161 154.804C103.706 158.001 103.252 161.199 101.745 164.117C99.7875 168.548 97.835 172.979 95.7893 177.623C93.6626 182.45 91.435 187.507 88.9966 193.028C109.352 182.25 120.117 166.333 126.674 146.993C128.174 145.299 128.449 143.2 128.723 141.1C128.976 139.165 129.229 137.23 130.44 135.61C130.864 133.315 131.285 131.014 131.705 128.713C132.126 126.412 132.546 124.111 132.971 121.815C132.438 120.177 132.809 118.567 133.18 116.958C133.581 115.218 133.982 113.48 133.24 111.709C133.927 104.424 132.856 98.5373 126.614 92.9159C120.663 87.5684 123.932 79.8399 128.057 74.1926C131.675 69.2328 137.48 69.2048 141.956 73.0172C147.575 77.7824 151.281 84.6776 145.82 91.0593C141.105 96.5689 141.767 101.755 142.591 108.208C142.623 108.46 142.655 108.714 142.687 108.969C153.603 98.5224 163.419 87.7469 170.307 75.3797ZM61.3165 248.833L53.2224 237.216C57.4518 229.701 63.344 223.218 71.0317 217.811C100.673 196.951 129.56 175.19 153.312 147.452C155.79 144.545 158.171 142.702 162.434 143.23C170.979 144.29 173.15 138.281 173.255 131.55C173.372 124.32 169.328 120.447 162.038 119.199C154.593 117.922 150.437 122.442 150.709 128.001C151.217 138.116 145.542 144.073 139.738 150.166C138.952 150.991 138.163 151.819 137.387 152.66C133.742 150.847 134.878 148.811 136.013 146.778C136.435 146.022 136.857 145.266 137.032 144.521C138.226 136.448 142.181 129.572 146.149 122.675C146.417 122.209 146.685 121.743 146.952 121.276C152.363 111.83 159.272 103.516 166.179 95.2037C169.446 91.2723 172.712 87.3414 175.82 83.2915L223.876 152.264C226.27 155.699 226.27 160.262 223.876 163.697L121.142 311.144C117.163 316.856 108.712 316.856 104.732 311.144L66.249 255.912C66.8882 255.352 67.53 254.795 68.1746 254.241C69.8621 252.79 71.5085 251.232 73.1627 249.666C81.2069 242.052 89.4372 234.263 103.503 237.778C109.373 239.244 113.634 232.1 113.763 225.673C113.92 218.331 110.57 213.304 102.355 212.406C95.299 211.622 91.5998 214.643 91.0623 221.335C90.6373 226.559 87.1905 228.943 83.523 231.48C83.3942 231.569 83.2651 231.658 83.1358 231.748C75.5225 237.041 68.1776 242.661 61.3165 248.833Z" fill="white"/>
+                  </svg>
+                {% endcomment %}
+              </a>
+            {% endunless %}
+            {% unless section.settings.notice == blank %}
+              <div class="description-notice rte fs-1">
+                {{ section.settings.notice }}
+              </div>
+            {% endunless %}
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  
+  {% schema %}
+  {
+    "name": "Promo Hero Image",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "bg_img",
+        "label": "Background image"
+      },
+      {
+        "type": "image_picker",
+        "id": "main_img",
+        "label": "Main image"
+      },
+      {
+    "type": "select",
+    "id": "content_position",
+    "label": "Content position",
+    "default": "right",
+    "options": [
+      {
+        "value": "right",
+        "label": "Image left, content right"
+      },
+      {
+        "value": "left",
+        "label": "Content left, image right"
+      }
+    ]
+  },
+      {
+    "type": "checkbox",
+    "id": "center_description_mobile",
+    "label": "Center description on mobile",
+    "default": false
+  },
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "100% Pure Batana + Rosemary Oil"
+      },
+      {
+        "type": "range",
+        "id": "title_font_size_mobile",
+        "label": "Title font-size | mobile",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 6
+      },
+      {
+        "type": "range",
+        "id": "title_font_size_desktop",
+        "label": "Title font-size | desktop",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 9
+      },
+     {
+        "type": "text",
+        "id": "subtitle",
+        "label": "Subtitle",
+        "default": "Formulated for All Hair Types"
+      },
+      {
+        "type": "range",
+        "id": "subtitle_font_size_mobile",
+        "label": "Subtitle font-size | mobile",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 2
+      },
+      {
+        "type": "range",
+        "id": "subtitle_font_size_desktop",
+        "label": "Subtitle font-size | desktop",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 4
+      },
+     {
+        "type": "header",
+        "content": "Description"
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description",
+        "default": "<p>Introducing Batana Oil - 2 essential female-focused hair growth and scalp cleansing serums formulated into one.</p>"
+      },
+      {
+        "type": "range",
+        "id": "description_font_size_mobile",
+        "label": "Description font-size | mobile",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 3
+      },
+      {
+        "type": "range",
+        "id": "description_font_size_desktop",
+        "label": "Description font-size | desktop",
+        "min": 1,
+        "max": 12,
+        "step": 1,
+        "default": 4
+      },
+      {
+        "type": "text",
+        "id": "btn_text",
+        "label": "Button text",
+        "default": "I want better hair now",
+        "info": "Leave empty to disable"
+      },
+      {
+        "type": "url",
+        "id": "btn_url",
+        "label": "Button URL"
+      },
+      {
+        "type": "select",
+        "id": "btn_color",
+        "label": "Button color",
+        "default": "btn-primary",
+        "options": [
+          { "group": "Normal", "value": "btn-link", "label": "Link" },
+          { "group": "Normal", "value": "btn-light", "label": "Light" },
+          { "group": "Normal", "value": "btn-dark", "label": "Dark" },
+          { "group": "Normal", "value": "btn-primary", "label": "Primary" },
+          { "group": "Normal", "value": "btn-secondary", "label": "Secondary" },
+          { "group": "Normal", "value": "btn-success", "label": "Success" },
+          { "group": "Normal", "value": "btn-danger", "label": "Danger" },
+          { "group": "Normal", "value": "btn-warning", "label": "Warning" },
+          { "group": "Normal", "value": "btn-info", "label": "Info" },
+          { "group": "Outline", "value": "btn-outline-light", "label": "Light Outline" },
+          { "group": "Outline", "value": "btn-outline-dark", "label": "Dark Outline" },
+          { "group": "Outline", "value": "btn-outline-primary", "label": "Primary Outline" },
+          { "group": "Outline", "value": "btn-outline-secondary", "label": "Secondary Outline" },
+          { "group": "Outline", "value": "btn-outline-success", "label": "Success Outline" },
+          { "group": "Outline", "value": "btn-outline-danger", "label": "Danger Outline" },
+          { "group": "Outline", "value": "btn-outline-warning", "label": "Warning Outline" },
+          { "group": "Outline", "value": "btn-outline-info", "label": "Info Outline" }
+        ]
+      },
+      {
+        "type": "richtext",
+        "id": "notice",
+        "label": "Notice"
+      },
+       {
+              "type": "header",
+              "content": "Spacing"
+          },
+          {
+              "type": "range",
+              "id": "pt",
+              "label": "Padding top",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "pb",
+              "label": "Padding bottom",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mt",
+              "label": "Margin top",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mb",
+              "label": "Margin bottom",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "header",
+              "content": "Access"
+          },
+          {
+              "type": "checkbox",
+              "id": "access_guests",
+              "label": "Guests",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "access_members",
+              "label": "Members",
+              "default": true
+          }
+    ],
+      "presets": [
+      {
+        "name": "Promo Hero Image",
+        "settings": {
+          "title": "100% Orignal Ecomify Premium Theme",
+          "title_font_size_mobile": 8,
+          "title_font_size_desktop": 10,
+          "subtitle": "Developed for All Store Niches",
+          "subtitle_font_size_mobile": 2,
+          "subtitle_font_size_desktop": 4,
+          "description": "<p>Introducing Ecomify Theme - essential ecommerce-focused theme for any entrepreneur and sales to rocket. </p><ul><li>Promotes high sales</li><li>Easy-to use theme</li><li>Over one hundred sections</li><li>Top notch support</li></ul>",
+          "description_font_size_mobile": 3,
+          "description_font_size_desktop": 4,
+          "btn_text": "I want ecomify theme now",
+          "btn_color": "btn-primary",
+            "notice": "<ul><li> 30-Day Money Back Guarantee</li><li> Free Shipping</li></ul>",
+          "pt": 5,
+          "pb": 5
+        }
+      }
+    ]
+  }
+  {% endschema %}
+  

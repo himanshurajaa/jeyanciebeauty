@@ -1,0 +1,177 @@
+{% style %}
+  .ingre-{{ section.id }}{
+    padding-top:{{section.settings.padding-top | append:'px'}};
+    padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+    margin-top:{{section.settings.margin-top | append:'px'}};
+    margin-bottom:{{section.settings.margin-bottom | append:'px'}};
+  }
+    .ingre-{{ section.id }} .section-header h2 {
+        font-family: DM Sans;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        text-align: center;
+        color: #2A1F18;
+        margin-bottom: 35px;
+    }
+    .ingre-{{ section.id }} .ingredient-list li {
+        font-family: DM Sans;
+        font-weight: 400;
+        font-size: 14px;
+        line-height: 1.2;
+        letter-spacing: 0.66px;
+        color: #222222;
+        border: 0.6px solid #222222;
+        background: #F9F5F0;
+        padding: 7px 14px;
+        border-radius: 20px;
+        text-align: center;
+    }
+    .ingre-{{ section.id }} .ingredient-list ul {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        max-width: 1125px;
+        margin: auto;
+        justify-content: center;
+        gap: 24px;
+        padding: 0px;
+    }
+  @media(max-width:1199px){
+  .ingre-{{ section.id }}{
+      padding-top:{{section.settings.padding-top | times: 0.5 | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom | times: 0.5 | append:'px'}};
+      margin-top:{{section.settings.margin-top | times: 0.5 | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom | times: 0.5 | append:'px'}};
+  }
+    .ingre-{{ section.id }} .section-header h2 {
+        font-size: 30px;
+        margin-bottom: 25px;
+    }
+  }
+  @media(max-width:750px){
+  .ingre-{{ section.id }}{
+      padding-top:{{section.settings.padding-top-mob | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom-mob | append:'px'}};
+      margin-top:{{section.settings.margin-top-mob | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom-mob | append:'px'}};
+  }
+  .ingre-{{ section.id }} .section-header h2 {
+        font-size: 24px;
+    }
+    .ingre-{{ section.id }} .ingredient-list li {
+        font-size: 12px;
+        padding: 5px 12px;
+    }
+    .ingre-{{ section.id }} .ingredient-list ul {
+        gap: 12px;
+    }
+  }
+{% endstyle %}
+
+<section class="ingre-{{ section.id }} gradient isolate">
+    <div class="container">
+        <div class="section-header">
+            <h2>{{ section.settings.heading }}</h2>
+        </div>
+        {% assign ingredients_html = product.metafields.custom.ingredients %}
+        <div class="ingredient-list">{{ ingredients_html | metafield_tag }}</div>
+    </div>
+</section>
+
+
+{% schema %}
+{
+  "name": "Product Ingredients",
+  "settings": [
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom",
+      "id": "padding-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top",
+      "id": "margin-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom",
+      "id": "margin-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing Settings"
+    },
+    {
+      "type": "range",
+      "label": "Padding top Mobile",
+      "id": "padding-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom Mobile",
+      "id": "padding-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top Mobile",
+      "id": "margin-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom Mobile",
+      "id": "margin-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "label": "Heading",
+      "id": "heading",
+      "default": "Ingredients"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Ingredients"
+    }
+  ]
+}
+{% endschema %}

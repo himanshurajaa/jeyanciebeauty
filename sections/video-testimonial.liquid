@@ -1,0 +1,511 @@
+{% liquid
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+  
+    assign bg_color = section.settings.bg_color
+  
+    if customer
+      assign show_section = section.settings.access_members
+    else
+      assign show_section = section.settings.access_guests
+    endif
+  
+    if section.settings.bg_gradient
+      assign bg_color = bg_color | append: ' bg-gradient'
+    endif
+  
+    assign visibility = ''
+  
+    if section.settings.visibility_xs == false
+      assign visibility = 'd-none'
+    endif
+  
+    if section.settings.visibility_md
+      assign visibility = ' d-md-block' | prepend: visibility
+    else
+      assign visibility = ' d-md-none' | prepend: visibility
+    endif
+  
+    if section.settings.visibility_lg
+      assign visibility = ' d-lg-block' | prepend: visibility
+    else
+      assign visibility = ' d-lg-none' | prepend: visibility
+    endif
+  %}
+  
+  {% unless section.settings.bg_image_desktop == blank %}
+    <style>
+      @media (min-width: 768px) {
+        #video-testimonial-{{ section.id }} {
+          background-image: url({{ section.settings.bg_image_desktop | img_url: '1600x' }});
+          background-size: cover;
+          background-attachment: fixed;
+        }
+      }
+    </style>
+  {% endunless %}
+  
+  {% unless section.settings.bg_image_mobile == blank %}
+    <style>
+      @media (max-width: 767px) {
+        #video-testimonial-{{ section.id }} {
+          background-image: url({{ section.settings.bg_image_mobile | img_url: '800x' }});
+          background-size: cover;
+          background-attachment: scroll;
+        }
+      }
+    </style>
+  {% endunless %}
+  
+  {% if show_section %}
+    <section
+      id="video-testimonial-{{ section.id }}"
+      class="video-testimonial {{ bg_color }} {{ section.settings.text_align }} {{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ visibility }}"
+    >
+      <div class="{{ section.settings.container }}">
+        {% render 'section-header' %}
+  
+        <div class="row {% if section.settings.reverse_layout %}flex-row-reverse{% endif %}">
+          <div class="col-12 col-lg-4 mb-4 mb-lg-0 d-flex align-items-center">
+            <div class="testimonial-content">
+              <h2 class="testimonial-quote {{ section.settings.quote_font_size_mobile | prepend: 'fs-' }} {{ section.settings.quote_font_size_desktop | prepend: 'fs-lg-' }} mb-4">
+                {{ section.settings.quote }}
+              </h2>
+              {% if section.settings.author_testimonial_text %}
+                <p class="testimonial-description d-block mb-2">
+                  {{ section.settings.author_testimonial_text }}
+                </p>
+              {% endif %}
+              <p class="testimonial-author  d-block {{ section.settings.author_font_size_mobile | prepend: 'fs-' }} {{ section.settings.author_font_size_desktop | prepend: 'fs-lg-' }}">
+                {{ section.settings.author }}
+              </p>
+            </div>
+          </div>
+  
+          <div class="col-12 col-lg-8">
+            <div
+              class="splide video-testimonial-slider"
+              data-splide='
+                {
+                    "type": "slide",
+                    "perPage": 3,
+                    "perMove": 1,
+                    "gap": "{{ section.settings.carousel_gap }}px",
+                    "arrows": {{ section.settings.carousel_arrows }},
+                    "pagination": false,
+                    "autoplay": {{ section.settings.carousel_autoplay }},
+                    "interval": {{ section.settings.carousel_interval | times: 1000 }},
+                    "speed": {{ section.settings.carousel_speed }},
+                    "rewind": {{ section.settings.carousel_rewind }},
+                    "easing": "{{ section.settings.carousel_easing }}",
+                    "breakpoints": {
+                        "991": {
+                            "perPage": 1,
+                            "focus": {% if section.settings.mobile_partial_slide %}"center"{% else %}0{% endif %},
+                            "padding": {% if section.settings.mobile_partial_slide %}{ "left": "10%", "right": "10%" }{% else %}{ "left": "0", "right": "0" }{% endif %}
+                        }
+                    }
+                }
+              '
+              role="group"
+            >
+              <div class="splide__track">
+                <ul class="splide__list">
+                  {% for block in section.blocks %}
+                    {% if block.type == 'video' %}
+                      <li class="splide__slide" {{ block.shopify_attributes }}>
+                        <div class="video-testimonial-wrapper rounded">
+                          {% if block.settings.video != blank %}
+                            <div class="video-container-vt {{ section.settings.video_ratio }} rounded overflow-hidden">
+                              <video
+                                class="w-100 lazy-video"
+                                autoplay
+                                playsinline
+                                loop
+                                muted
+                                preload="metadata"
+                                aria-label="{{ block.settings.video.alt }}"
+                                data-poster="{{ block.settings.video.preview_image | image_url: width: 640 }}"
+                                data-index="{{ forloop.index0 }}"
+                              >
+                                {% for source in block.settings.video.sources %}
+                                  <source
+                                    data-src="{{ source.url }}"
+                                    type="{{ source.mime_type }}"
+                                  >
+                                {% endfor %}
+                              </video>
+                            </div>
+                          {% else %}
+                            {{ 'product-1' | placeholder_svg_tag: 'w-100 h-100 object-fit-cover rounded' }}
+                          {% endif %}
+  
+                          <button
+                            class="btn video-testimonial-sound-toggle"
+                            data-toggle-sound
+                            aria-label="{{ 'general.accessibility.toggle_sound' | t }}"
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="icon-volume-off"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            >
+                              <path d="M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/>
+                            </svg>
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              class="icon-volume-on"
+                              width="24"
+                              height="24"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="currentColor"
+                              stroke-width="2"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                              hidden
+                            >
+                              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                            </svg>
+                          </button>
+                        </div>
+                      </li>
+                    {% endif %}
+                  {% endfor %}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  {% endif %}
+  
+  {% schema %}
+  {
+      "name": "Video Testimonial",
+      "settings": [
+          {
+              "type": "header",
+              "content": "General"
+          },
+          {
+              "type": "header",
+              "content": "Background"
+          },
+          {
+              "type": "image_picker",
+              "id": "bg_image_desktop",
+              "label": "Background image (Desktop)"
+          },
+          {
+              "type": "image_picker",
+              "id": "bg_image_mobile",
+              "label": "Background image (Mobile)"
+          },
+          {
+              "type": "select",
+              "id": "bg_color",
+              "label": "Background color",
+              "default": "bg-body text-body",
+              "options": [
+                  { "group": "Light", "value": "bg-body text-body", "label": "Body" },
+                  { "group": "Light", "value": "bg-white text-body", "label": "White" },
+                  { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+                  { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+                  { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+                  { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" },
+                  { "group": "Alert", "value": "bg-success text-white", "label": "Success" },
+                  { "group": "Alert", "value": "bg-warning text-white", "label": "Warning" },
+                  { "group": "Alert", "value": "bg-danger text-white", "label": "Danger" },
+                  { "group": "Alert", "value": "bg-info text-white", "label": "Info" }
+              ]
+          },
+          {
+              "type": "checkbox",
+              "id": "bg_gradient",
+              "label": "Background gradient",
+              "default": false,
+              "info": "Will not apply to light colors"
+          },
+          {
+              "type": "select",
+              "id": "container",
+              "label": "Container",
+              "default": "container",
+              "options": [
+                  { "value": "container", "label": "Container" },
+                  { "value": "container-fluid", "label": "Fluid" }
+              ]
+          },
+          {
+              "type": "select",
+              "id": "text_align",
+              "label": "Text align",
+              "default": "text-start",
+              "options": [
+                  { "value": "text-start", "label": "Left" },
+                  { "value": "text-center", "label": "Center" }
+              ]
+          },
+          {
+              "type": "checkbox",
+              "id": "reverse_layout",
+              "label": "Reverse layout on desktop",
+              "default": false
+          },
+          {
+              "type": "select",
+              "id": "video_ratio",
+              "label": "Video aspect ratio",
+              "default": "ratio-9x16",
+              "options": [
+                  { "value": "ratio-1x1", "label": "1:1 (Square - Instagram)" },
+                  { "value": "ratio-4x3", "label": "4:3 (Standard TV)" },
+                  { "value": "ratio-16x9", "label": "16:9 (Widescreen)" },
+                  { "value": "ratio-21x9", "label": "21:9 (Ultrawide)" },
+                  { "value": "ratio-3x4", "label": "3:4 (Portrait - Classic)" },
+                  { "value": "ratio-9x16", "label": "9:16 (Portrait - TikTok, Instagram Stories)" }
+              ]
+          },
+            {
+           "type": "checkbox",
+           "id": "mobile_partial_slide",
+           "label": "Enable partial slide on mobile",
+           "default": false
+          },
+          {
+              "type": "header",
+              "content": "Carousel"
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_arrows",
+              "label": "Show arrows",
+              "default": true
+          },
+          {
+              "type": "text",
+              "id": "carousel_easing",
+              "label": "Easing",
+              "default": "cubic-bezier(.42,.65,.27,.99)",
+              "info": "[Learn more](https://cubic-bezier.com)"
+          },
+          {
+              "type": "range",
+              "id": "carousel_speed",
+              "label": "Speed (ms)",
+              "min": 50,
+              "max": 1000,
+              "default": 400,
+              "step": 50,
+              "info": "Transition speed in milliseconds."
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_autoplay",
+              "label": "Autoplay",
+              "default": false
+          },
+          {
+              "type": "range",
+              "id": "carousel_interval",
+              "label": "Autoplay interval (sec)",
+              "min": 1,
+              "max": 10,
+              "default": 5,
+              "step": 1
+          },
+          {
+              "type": "checkbox",
+              "id": "carousel_rewind",
+              "label": "Rewind",
+              "default": true,
+              "info": "Slide back to the first slide"
+          },
+          {
+              "type": "range",
+              "id": "carousel_gap",
+              "label": "Spacing between items",
+              "min": 0,
+              "max": 20,
+              "step": 1,
+              "default": 10
+          },
+          {
+              "type": "header",
+              "content": "Testimonial"
+          },
+          {
+              "type": "textarea",
+              "id": "quote",
+              "label": "Video Testimonials",
+              "default": "Add customer quote here"
+          },
+          {
+              "type": "range",
+              "id": "quote_font_size_mobile",
+              "label": "Quote font-size | mobile",
+              "min": 1,
+              "max": 12,
+              "default": 3
+          },
+          {
+              "type": "range",
+              "id": "quote_font_size_desktop",
+              "label": "Quote font-size | desktop",
+              "min": 1,
+              "max": 12,
+              "default": 6
+          },
+          {
+              "type": "text",
+              "id": "author_testimonial_text",
+              "label": "Author Testimonial Text",
+              "default": "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make"
+          },
+          {
+              "type": "text",
+              "id": "author",
+              "label": "Author name",
+              "default": " -Customer name"
+          },
+          {
+              "type": "range",
+              "id": "author_font_size_mobile",
+              "label": "Author font-size | mobile",
+              "min": 1,
+              "max": 12,
+              "default": 2
+          },
+          {
+              "type": "range",
+              "id": "author_font_size_desktop",
+              "label": "Author font-size | desktop",
+              "min": 1,
+              "max": 12,
+              "default": 3
+          },
+          {
+              "type": "header",
+              "content": "Spacing",
+              "info": "Based on Bootstrap spacing utility classes [Learn more](https://getbootstrap.com/docs/5.0/utilities/spacing/)"
+          },
+          {
+              "type": "range",
+              "id": "pt",
+              "label": "Padding top",
+              "min": 0,
+              "max": 16,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "pb",
+              "label": "Padding bottom",
+              "min": 0,
+              "max": 16,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mt",
+              "label": "Margin top",
+              "min": 0,
+              "max": 16,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "range",
+              "id": "mb",
+              "label": "Margin bottom",
+              "min": 0,
+              "max": 16,
+              "step": 1,
+              "default": 0
+          },
+          {
+              "type": "header",
+              "content": "Access"
+          },
+          {
+              "type": "checkbox",
+              "id": "access_guests",
+              "label": "Guests",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "access_members",
+              "label": "Members",
+              "default": true
+          },
+         {
+              "type": "header",
+              "content": "Visibility"
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_xs",
+              "label": "Show on mobile",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_md",
+              "label": "Show on tablet",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_lg",
+              "label": "Show on desktop",
+              "default": true
+          }
+  
+      ],
+      "blocks": [
+          {
+              "type": "video",
+              "name": "Video",
+              "settings": [
+                  {
+                      "type": "video",
+                      "id": "video",
+                      "label": "Video"
+                  }
+              ]
+          }
+      ],
+      "presets": [
+          {
+              "name": "Video Testimonial",
+              "category": "Testimonials",
+              "blocks": [
+                  {
+                      "type": "video"
+                  },
+                  {
+                      "type": "video"
+                  },
+                  {
+                      "type": "video"
+                  }
+              ]
+          }
+      ]
+  }
+  {% endschema %}
+  

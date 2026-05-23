@@ -1,0 +1,60 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 EcomGraduates. All rights reserved.
+  This code is proprietary to EcomGraduates and may not be used,
+  copied, or distributed without explicit permission.
+  ---------------------------------------------------------
+{% endcomment %}
+{% liquid 
+  assign border_style = block.settings.border_style
+  assign bg_color = block.settings.bg_color
+  assign text_color = block.settings.text_color
+  assign border_color = block.settings.border_color
+  assign rounded_class = block.settings.rounded_corners | default: ''
+  assign mt = block.settings.mt | prepend: 'mt-'
+  assign mb = block.settings.mb | prepend: 'mb-'
+%}
+
+<div
+id="eg-product-notification-{{ block.id }}"
+class="eg-notification eg-fade-in {{ mt }} {{ mb }} {{ rounded_class }}"
+style="
+  --eg-notice-border-style: {{ border_style }};
+  --eg-notice-bg-color: {{ bg_color }};
+  --eg-notice-text-color: {{ text_color }};
+  --eg-notice-border-color: {{ border_color }};
+"
+>
+<div class="eg-notification-content">
+  <div class="eg-notification-icon">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 16V12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M12 8H12.01" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="eg-notification-text">
+    <p>{{ block.settings.text }}</p>
+    {% if block.settings.subtitle != blank %}
+      <p class="eg-notification-subtitle">{{ block.settings.subtitle }}</p>
+    {% endif %}
+  </div>
+</div>
+<div class="eg-notification-close" onclick="egHideNotification('{{ block.id }}')">
+  <span aria-hidden="true">&times;</span>
+</div>
+</div>
+
+<script>
+function egHideNotification(blockId) {
+  localStorage.setItem('egHideNotification_' + blockId, 'true');
+  document.getElementById('eg-product-notification-' + blockId).style.display = 'none';
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+  const blockId = '{{ block.id }}';
+  if (localStorage.getItem('egHideNotification_' + blockId) === 'true') {
+    document.getElementById('eg-product-notification-' + blockId).style.display = 'none';
+  }
+});
+</script>

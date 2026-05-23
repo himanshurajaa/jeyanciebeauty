@@ -1,0 +1,286 @@
+{% style %}
+    .fm-press-{{ section.id }}{
+      padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+      margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+    }
+    .fm-press-{{ section.id }} h2.title {
+          color: #212529;
+          text-align: center;
+          font-size: 32px;
+          line-height: 1.2;
+          text-transform: capitalize;
+          padding-bottom: 12px;
+          border-bottom: 1px solid #2125291A;
+          margin-bottom: 40px;
+    }
+    .fm-press-{{ section.id }} p.article-meta {
+      color: #212529;
+      font-size: 14px;
+      line-height: 1.2;
+      opacity: 0.75;
+    }
+    .fm-press-{{ section.id }} .card-body h3 {
+        color: #212529;
+        font-size: 32px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-decoration: underline;
+    }
+    .fm-press-{{ section.id }} ul.article-ul {
+          list-style-type: none;
+          display: flex;
+          padding: 0px;
+          margin: 0px;
+          gap: 30px;
+      }
+      .fm-press-{{ section.id }} ul.article-ul li {
+      padding: 0px !important;
+      flex: 50%;
+  }
+  .fm-press-{{ section.id }} li.article-item.fm-article-item a img {
+      height: 259px;
+      object-fit: cover;
+      object-position: top;
+  }
+  .fm-press-{{ section.id }} p.article-meta {
+      margin: 4px 0px 10px !important;
+  }
+  .fm-press-{{ section.id }} a.read-more {
+      color: #212529;
+      font-size: 16px;
+      font-weight: 500;
+      line-height: 1.5;
+      text-decoration: underline;
+      display: inline-block;
+  }
+  .fm-press-{{ section.id }} .card-body {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+  }
+  .fm-press-{{ section.id }} .article-item a:hover img{
+    opacity: 1;
+  }
+    @media only screen and (max-width: 1199px){
+    .fm-press-{{ section.id }}{
+      padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+      margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+    }
+    .fm-press-{{ section.id }} .card-body h3 {
+          font-size: 26px;
+          line-height: 1.2;
+      }
+    }
+    @media only screen and (max-width: 750px){
+      .fm-press-{{ section.id }}{
+          padding: {{ section.settings.padding-top-mob | append: 'px' }} 0 {{ section.settings.padding-bottom-mob | append: 'px' }};
+          margin: {{ section.settings.margin-top-mob | append: 'px' }} 0 {{ section.settings.margin-bottom-mob | append: 'px' }};
+      }
+      .fm-press-{{ section.id }} ul.article-ul li {
+      padding: 0px !important;
+      flex: 100%;
+  }
+      .fm-press-{{ section.id }} h2.title {
+          font-size: 24px;
+          margin-bottom: 30px;
+      }
+      .fm-press-{{ section.id }} ul.article-ul {
+          flex-direction: column;
+      }
+      .fm-press-{{ section.id }} .card-body h3 {
+          font-size: 24px;
+          line-height: 1.2;
+      }
+    }
+{% endstyle %}
+<section class="fm-press-{{ section.id }} color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="container main-content">
+    {% if section.settings.title != blank %}
+      <h2 class="title">{{ section.settings.title }}</h2>
+    {% endif %}
+
+    <ul class="article-ul">
+      {% for block in section.blocks %}
+        <li class="article-item p-3 p-lg-4 fm-article-item">
+          <div class="card h-100 text-start">
+            <a class="" href="{{ block.settings.btn_url }}" tabindex="-1" target="_blank">
+              {% if block.settings.image %}
+                <img
+                  class="img-fluid card-img-top"
+                  src="{{ block.settings.image | image_url }}"
+                  alt="Image"
+                  width="100%"
+                  height="auto"
+                  loading="lazy"
+                >
+              {% endif %}
+            </a>
+            <div class="card-body">
+              <div class="upper-part">
+              <h3 class="title">
+                <a href="{{ block.settings.btn_url }}" class="" target="_blank">
+                  {{ block.settings.title }}
+                </a>
+              </h3>
+              {% if block.settings.meta %}
+                <p class="article-meta">
+                  {{ block.settings.meta }}
+                </p>
+              {% endif %}
+              </div>
+              <div class="read-more-div"><a href="{{ block.settings.btn_url }}" class="read-more" target="_blank">{{ block.settings.btn_txt }}</a></div>
+            </div>
+          </div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FM Press Section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Settings for Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding-top",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Settings for Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding-top-mob",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom-mob",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top-mob",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom-mob",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "article_meta",
+      "label": "Show article meta",
+      "info": "Author and date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "article_excerpt",
+      "label": "Show article excerpt",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading"
+        },
+        {
+          "type": "text",
+          "id": "meta",
+          "label": "Meta"
+        },
+        {
+          "type": "text",
+          "id": "btn_txt",
+          "label": "Buton Text"
+        },
+        {
+          "type": "url",
+          "id": "btn_url",
+          "label": "Buton URL"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FM Press Section"
+    }
+  ]
+}
+{% endschema %}

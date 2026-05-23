@@ -1,0 +1,467 @@
+{% style %}
+  .review-{{ section.id }}{
+    padding-top:{{section.settings.padding-top | append:'px'}};
+    padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+    margin-top:{{section.settings.margin-top | append:'px'}};
+    margin-bottom:{{section.settings.margin-bottom | append:'px'}};
+    background-color: {{ section.settings.bg }};
+    position: relative;
+  }
+  .review-{{ section.id }}:after {
+        position: absolute;
+        background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+        width: 320px;
+        top: 0px;
+        left: 0px;
+        z-index: 1;
+        height: 100%;
+        content: "";
+    }
+    .review-{{ section.id }}:before {
+        position: absolute;
+        background: linear-gradient(90deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%);
+        width: 320px;
+        top: 0px;
+        right: 0px;
+        z-index: 2;
+        height: 100%;
+        content: "";
+        rotate: 180deg;
+    }
+    .review-{{ section.id }} p.name {
+        font-weight: 500;
+        font-size: 13px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        color: #000000;
+        margin-bottom: 0px;
+        display: flex;
+        gap: 3px;
+    }
+    .review-{{ section.id }} p.name-id {
+        font-weight: 400;
+        font-size: 11px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        color: #000000;
+        margin-bottom: 0px;
+    }
+    .review-{{ section.id }} .reviewer-details img.review-image {
+        width: 40px;
+        height: 40px;
+    }
+    .review-{{ section.id }} .reviewer-details {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    .review-{{ section.id }} .social {
+        font-weight: 500;
+        font-size: 10px;
+        line-height: 1.2;
+        letter-spacing: 0.5px;
+        color: var(--c);
+        background-color: color-mix(in srgb, var(--c) 10%, transparent);
+        display: inline-block;
+        padding: 3px 7px;
+        border-radius: 20px;
+    }
+    .review-{{ section.id }} .reviewer-details-outer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .review-{{ section.id }} .review-content p {
+        font-weight: 400;
+        font-size: 13.5px;
+        line-height: 1.5;
+        letter-spacing: 0px;
+        color: #000000;
+        margin: 8px 0px 25px;
+    }
+    .review-{{ section.id }} p.review-one-line {
+        font-weight: 500;
+        font-size: 11px;
+        line-height: 1.2;
+        letter-spacing: 0.33px;
+        color: #8B6A3A;
+        background-color: #F5EDE0;
+        display: inline-block;
+        padding: 4px 8px;
+        border-radius: 20px;
+         margin-bottom: 0px;
+    }
+    .review-{{ section.id }} p.review-time {
+        font-weight: 400;
+        font-size: 11px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        color: #000000;
+        margin-bottom: 0px;
+    }
+    .review-{{ section.id }} .review-extra {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 25px;
+    }
+    .review-{{ section.id }} .swiper-slide {
+        background: #FFFFFF;
+        box-shadow: 0px 2px 4px 0px #1A1E5640;
+        border-radius: 16px;
+        padding: 20px;
+        height: auto !important;
+    }
+    .review-{{ section.id }} .swiper-wrapper {
+        margin-top: 40px;
+        margin-bottom: 30px;
+    }
+    .review-{{ section.id }} .section-header h2 {
+        font-family: DM Sans;
+        font-weight: 700;
+        font-size: 40px;
+        line-height: 1.2;
+        letter-spacing: 0px;
+        text-align: center;
+        color: #000000;
+    }
+    .review-{{ section.id }} .stars {
+       margin-top:5px;
+    }
+    .review-{{ section.id }} .stars img {
+        width: 12px;
+    }
+    .review-{{ section.id }} .review-content p strong {
+        color: #8B7355;
+        font-weight: 400;
+    }
+  @media(max-width:1199px){
+  .review-{{ section.id }}{
+      padding-top:{{section.settings.padding-top | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom | append:'px'}};
+      margin-top:{{section.settings.margin-top | times: 0.5 | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom | times: 0.5 | append:'px'}};
+  }
+  .review-{{ section.id }} .section-header h2 {
+      font-size: 30px;
+  }
+  .review-{{ section.id }} .swiper-wrapper {
+      margin-top: 20px;
+  }
+  .review-{{ section.id }} .reviewer-details-outer,
+  .review-{{ section.id }} .review-extra {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+  }
+  }
+  @media(max-width:750px){
+  .review-{{ section.id }}{
+      padding-top:{{section.settings.padding-top-mob | append:'px'}};
+      padding-bottom:{{section.settings.padding-bottom-mob | append:'px'}};
+      margin-top:{{section.settings.margin-top-mob | append:'px'}};
+      margin-bottom:{{section.settings.margin-bottom-mob | append:'px'}};
+  }
+  .review-{{ section.id }}:after, .review-{{ section.id }}:before {
+      content: unset;
+  }
+  .review-{{ section.id }} .swiper.review-swiper-{{ section.id }} {
+      padding-left: 15px;
+  }
+  .review-{{ section.id }} .reviewer-details-outer,
+  .review-{{ section.id }} .review-extra {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+  }
+  .review-{{ section.id }} .reviewer-details img.review-image {
+      width: 30px;
+      height: 30px;
+  }
+  .review-{{ section.id }} .review-content p{
+    font-size: 12px;
+  }
+  .review-{{ section.id }} .section-header h2 {
+      font-size: 24px;
+  }
+  }
+{% endstyle %}
+
+{% assign review = product.metafields.custom.fm_reviews.value %}
+
+{% if review != blank %}
+  <section class="review-{{ section.id }} gradient isolate">
+    <div class="section-header">
+      <h2>{{ review.heading }}</h2>
+    </div>
+    <div class="swiper review-swiper-{{ section.id }}">
+      <div class="swiper-wrapper">
+        {% for item in review.blocks.value %}
+          <div class="swiper-slide">
+            <div class="reviewer-details-outer">
+              <div class="reviewer-details">
+                {% if item.image.value != blank %}
+                  <img
+                    src="{{ item.image.value | image_url }}"
+                    alt="Image"
+                    loading="lazy"
+                    width="auto"
+                    height="auto"
+                    class="review-image"
+                  >
+                {% endif %}
+                <div class="reviewer-info">
+                  <p class="name">
+                    {{ item.name }}
+                    <img src="https://cdn.shopify.com/s/files/1/0801/8155/9571/files/Background_5.png?v=1774615610" width="14px" height="14px" loading="lazy">
+                </p>
+                  <p class="name-id">{{ item.name_id }}</p>
+                </div>
+              </div>
+              <div class="social" 
+                    style="--c: {{ item.social_color.value }};">{{ item.social_source }}</div>
+            </div>
+            <div class="stars">
+              {% assign rating_value = item.rating | default: 0 %}
+              {% assign full_stars = rating_value | floor %}
+
+              {% for i in (1..5) %}
+                {% if i <= full_stars %}
+                    <img
+                      class="star-icon"
+                      src="https://cdn.shopify.com/s/files/1/0801/8155/9571/files/Vector_4.png?v=1774614991"
+                      width="auto"
+                      height="auto"
+                      loading="lazy"
+                    >
+                {% endif %}
+              {% endfor %}
+            </div>
+            <div class="review-content">{{ item.review | metafield_tag }}</div>
+            <div class="review-extra">
+              <p class="review-one-line">{{ item.review_one_line }}</p>
+              <p class="review-time">{{ item.uses_time }}</p>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+{% endif %}
+
+<script>
+    var swiper_{{section.index}} = new Swiper('.review-swiper-{{ section.id }}', {
+    autoHeight: true,
+    slidesPerView: {{ section.settings.slidemob }},
+    slidesPerGroup: 1,
+    spaceBetween: {{ section.settings.gapmob }},
+    loop: {{ section.settings.loop }},
+    speed: {{ section.settings.speed }},
+    breakpoints: {
+      0: {
+        slidesPerView: {{ section.settings.slidemob }},
+        spaceBetween: {{ section.settings.gapmob }}
+      },
+      750: {
+        slidesPerView: {{ section.settings.slidetab }},
+        spaceBetween: {{ section.settings.gaptab }}
+      },
+      1200: {
+        slidesPerView: {{ section.settings.slidedesk }},
+        spaceBetween: {{ section.settings.gapdesk }}
+      }
+    }
+  })
+
+function setEqualHeight() {
+  let maxHeight = 0;
+  const slides = document.querySelectorAll('.swiper-slide .review-content');
+
+  slides.forEach(slide => {
+    slide.style.height = 'auto';
+    maxHeight = Math.max(maxHeight, slide.offsetHeight);
+  });
+
+  slides.forEach(slide => {
+    slide.style.height = maxHeight + 'px';
+  });
+}
+
+window.addEventListener('load', setEqualHeight);
+window.addEventListener('resize', setEqualHeight);
+</script>
+
+{% schema %}
+{
+  "name": "Reviews",
+  "settings": [
+    {
+      "type": "range",
+      "label": "Padding top",
+      "id": "padding-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom",
+      "id": "padding-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top",
+      "id": "margin-top",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom",
+      "id": "margin-bottom",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Mobile Spacing Settings"
+    },
+    {
+      "type": "range",
+      "label": "Padding top Mobile",
+      "id": "padding-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Padding Bottom Mobile",
+      "id": "padding-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin top Mobile",
+      "id": "margin-top-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "range",
+      "label": "Margin Bottom Mobile",
+      "id": "margin-bottom-mob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#F4F4F4"
+    },
+    {
+      "type": "header",
+      "content": "Slider Settings"
+    },
+    {
+      "type": "range",
+      "label": "No of slides - desktop",
+      "id": "slidedesk",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "default": 4.5
+    },
+    {
+      "type": "range",
+      "label": "Gap between slide - desktop",
+      "id": "gapdesk",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 20
+    },
+    {
+      "type": "range",
+      "label": "No of slides - tablet",
+      "id": "slidetab",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "default": 3.5
+    },
+    {
+      "type": "range",
+      "label": "Gap between slide - tablet",
+      "id": "gaptab",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "range",
+      "label": "No of slides - Mobile",
+      "id": "slidemob",
+      "min": 0,
+      "max": 10,
+      "step": 0.1,
+      "default": 1.5
+    },
+    {
+      "type": "range",
+      "label": "Gap between slide - Mobile",
+      "id": "gapmob",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "default": 15
+    },
+    {
+      "type": "number",
+      "label": "Speed",
+      "id": "speed",
+      "default": 800
+    },
+    {
+      "type": "select",
+      "id": "loop",
+      "label": "Loop",
+      "options": [
+        {
+          "value": "true",
+          "label": "true"
+        },
+        {
+          "value": "false",
+          "label": "false"
+        }
+      ],
+      "default": "false"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Reviews"
+    }
+  ]
+}
+{% endschema %}

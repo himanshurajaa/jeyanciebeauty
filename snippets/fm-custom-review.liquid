@@ -1,0 +1,68 @@
+<style>
+    .fm_custom_rev_{{ block.id }}{
+        font-size:16px;
+        display:flex;
+        align-items:center;
+        padding-bottom:34px;
+        margin-bottom:18px;
+        border-bottom:1px solid #E2D5C8;
+    }
+    .fm_custom_rev_{{ block.id }} .fst_rev{
+        display:flex;
+        gap:14px;
+        font-weight:500;
+        align-items:center;
+    }
+    .fm_custom_rev_{{ block.id }} .thir_rev{
+        display:flex;
+        align-items:center;
+        gap:4px;
+        color:#2E4C3E;
+        font-weight:500;
+        border-left:1px solid #E2D5C8;
+        margin-left:10px;
+        padding-left:10px;
+    }
+    .fm_custom_rev_{{ block.id }} .span{
+        display:block;
+        height:7px;
+        width:7px;
+        border-radius:50px;
+        background:#2E4C3E;
+    }
+    .fm_custom_rev_{{ block.id }} .snd_rev{
+        font-weight:300;
+        color:#9C7B69;
+        border-left:1px solid #E2D5C8;
+        margin-left:10px;
+        padding-left:10px;
+    }
+    @media(max-width:800px){
+        .fm_custom_rev_{{ block.id }} {
+            font-size: 10px;
+            padding-bottom: 16px;
+            margin-bottom: 14px;
+        }
+        .fm_custom_rev_{{ block.id }} .fst_rev {
+            gap: 6px;
+        }
+        .fm_custom_rev_{{ block.id }} .fst_rev img{
+            height: 10px;
+        }
+    }
+</style>
+
+<div class="fm_custom_rev_{{ block.id }}">
+    <span class="fst_rev"><img src="https://cdn.shopify.com/s/files/1/0801/8155/9571/files/ab28715c7240b1e3df945cdf2f537305.svg?v=1774357010"/>{{ product.metafields.reviews.rating.value }}</span>
+    <span class="snd_rev">{{product.metafields.reviews.rating_count }} verified reviews</span>
+    {% if block.settings.fm-custom-review != blank %}
+    <span class="thir_rev">
+        <span></span>
+        {% if product.available %}
+        {{block.settings.fm-custom-review }}
+        {% else %}
+        {{block.settings.fm-custom-review_2 }}
+        {%endif %}
+    </span>
+    {%endif %}
+</div>

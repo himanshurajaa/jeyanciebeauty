@@ -1,0 +1,270 @@
+{% style %}
+  .fm-bgtxt-{{ section.id }} {
+    padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+    margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+  }
+  .fm-bgtxt-{{ section.id }} .container.main-block {
+        position: relative;
+    }
+    .fm-bgtxt-{{ section.id }} .content-div {
+        position: absolute;
+        top: 50%;
+        left: 60px;
+        transform: translateY(-50%);
+    }
+    .fm-bgtxt-{{ section.id }} .content-div h2 {
+        color: #FFF;
+        font-size: 48px;
+        line-height: 1.2;
+        text-transform: capitalize;
+        margin-bottom: 30px;
+    }
+    .fm-bgtxt-{{ section.id }} .content-div p {
+        color: #FFF;
+        font-family: Halant;
+        font-size: 24px;
+        line-height: 1.2;
+        text-transform: capitalize;
+        margin-bottom: 20px;
+    }
+    .fm-bgtxt-{{ section.id }} .content p {
+        color: #FFF;
+        font-family: "DM Sans";
+        font-size: 16px;
+        line-height: 1.5;
+        max-width: 590px;
+    }
+    .fm-bgtxt-{{ section.id }} .logo-div {
+        position: absolute;
+        bottom: 28px;
+        right: 48px;
+    }
+    .fm-bgtxt-{{ section.id }} .logo-div img {
+        width: 160px;
+    }
+    
+  @media only screen and (max-width: 1199px){
+    .container.main-block picture img {
+        min-height: 350px;
+        object-fit: cover;
+    }
+    .fm-bgtxt-{{ section.id }} .content-div h2 {
+        font-size: 38px;
+        margin-bottom: 15px;
+    }
+    .fm-bgtxt-{{ section.id }} .content-div p {
+        font-size: 22px;
+        margin-bottom: 10px;
+    }
+    .fm-bgtxt-{{ section.id }}  .logo-div img {
+        width: 110px;
+    }
+    .fm-bgtxt-{{ section.id }} .content p {
+        font-size: 14px;
+    }
+    .fm-bgtxt-{{ section.id }}  .logo-div {
+        position: absolute;
+        bottom: 15px;
+        right: 28px;
+    }
+    .fm-bgtxt-{{ section.id }}  .content-div {
+        position: absolute;
+        top: 35%;
+        left: 60px;
+        transform: translateY(-50%);
+    }
+  }
+  @media only screen and (max-width: 750px){
+    .fm-bgtxt-{{ section.id }} {
+        padding: {{ section.settings.padding-top-mob | append: 'px' }} 0 {{ section.settings.padding-bottom-mob | append: 'px' }};
+        margin: {{ section.settings.margin-top-mob | append: 'px' }} 0 {{ section.settings.margin-bottom-mob | append: 'px' }};
+    }
+    .container.main-block picture img {
+        min-height: 450px;
+        object-fit: cover;
+    }
+    .fm-bgtxt-{{ section.id }} .content-div h2 {
+        font-size: 28px;
+        margin-bottom: 15px;
+    }
+    .fm-bgtxt-{{ section.id }} .content-div p {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+    .fm-bgtxt-{{ section.id }} .content p {
+        font-size: 14px;
+    }
+    .fm-bgtxt-{{ section.id }}  .content-div {
+        position: absolute;
+        top: 5%;
+        left: 25px;
+        transform: unset;
+        width: 80%;
+    }
+    .fm-bgtxt-{{ section.id }}  .logo-div img {
+        width: 75px;
+    }
+    .fm-bgtxt-{{ section.id }}  .logo-div {
+        bottom: 16px;
+        right: 36px;
+    }
+  }
+{% endstyle %}
+<section class="fm-bgtxt-{{ section.id }}  color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="container main-block">
+    {% if section.settings.image %}
+      <picture>
+        <source media="(max-width: 750px)" srcset="{{ section.settings.image_m | image_url }}">
+        <img
+          src="{{ section.settings.image | image_url }}"
+          width="100%"
+          height="auto"
+          loading="lazy"
+          alt="Image-{{ section.index }}"
+        >
+      </picture>
+    {%  endif %}
+    <div class="content-div">
+        <h2>{{ section.settings.title }}</h2>
+        <p>{{ section.settings.subtitle }}</p>
+        <div class="content">{{ section.settings.content }}</div>
+    </div>
+    <div class="logo-div">
+    {% if section.settings.star_logo %}
+     <img
+        src="{{ section.settings.star_logo | image_url }}"
+        width="auto"
+        height="auto"
+        loading="lazy"
+        alt="Image-{{ section.index }}"
+      >
+    {% endif %}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "FM Text on Image",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Settings for Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding-top",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Settings for Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding-top-mob",
+      "label": "Padding Top Mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom-mob",
+      "label": "Padding Bottom Mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top-mob",
+      "label": "Margin Top Mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom-mob",
+      "label": "Margin Bottom Mobile",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subheading"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+        "type": "image_picker",
+        "id": "image",
+        "label": "Background Image Desktop"
+    },
+    {
+        "type": "image_picker",
+        "id": "image_m",
+        "label": "Background Image Mobile"
+    },
+    {
+        "type": "image_picker",
+        "id": "star_logo",
+        "label": "Star Logo"
+    },
+  ],
+  "presets": [
+    {
+      "name": "FM Text on Image"
+    }
+  ]
+}
+{% endschema %}

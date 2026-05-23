@@ -1,0 +1,150 @@
+{% style %}
+  .fm-breadcrumb-{{ section.id }}{
+    padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+    margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+  }
+  .fm-breadcrumb-{{ section.id }} .container.main-content h1 {
+        color: #212529;
+        text-align: center;
+        font-family: Halant;
+        font-size: 48px;
+        font-style: normal;
+        font-weight: 400;
+        line-height: 1.2;
+        text-transform: capitalize;
+    }
+    .fm-breadcrumb-{{ section.id }} ul.banner-ul {
+        list-style-type: none;
+        display: flex;
+        gap: 8px;
+        margin-bottom: 0px;
+        border-bottom: 1px solid #2125291A;
+        padding: 0px 0px 20px;
+    }
+    .fm-breadcrumb-{{ section.id }} ul.banner-ul li {
+        color: #21252980;
+        text-align: center;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.2;
+    }
+    .fm-breadcrumb-{{ section.id }} ul.banner-ul li.divider {
+        color: #212529;
+    }
+    .fm-breadcrumb-{{ section.id }} ul.banner-ul li.home-li {
+        color: #212529;
+        text-decoration: underline;
+    }
+  @media only screen and (max-width: 1199px){
+    .fm-breadcrumb-{{ section.id }} .container.main-content h1 {
+        font-size: 38px;
+    }
+  }
+  @media only screen and (max-width: 750px){
+    .fm-breadcrumb-{{ section.id }}{
+        padding: {{ section.settings.padding-top | times: 0.5 | append: 'px' }} 0 {{ section.settings.padding-bottom | times: 0.5 | append: 'px' }};
+        margin: {{ section.settings.margin-top | times: 0.5 | append: 'px' }} 0 {{ section.settings.margin-bottom | times: 0.5 | append: 'px' }};
+    }
+    .fm-breadcrumb-{{ section.id }} .container.main-content h1 {
+        font-size: 28px;
+    }
+    .fm-breadcrumb-{{ section.id }} ul.banner-ul li {
+        font-size: 12px;
+    }
+  }
+{% endstyle %}
+<section class="fm-breadcrumb-{{ section.id }} color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="container main-content">
+    <h1>
+      {% if section.settings.title != blank %}
+        {{ section.settings.title }}
+      {% else %}
+        {% if page %}
+          {{ page.title }}
+        {% elsif collection %}
+          {{ collection.title }}
+        {% elsif blog %}
+          {{ blog.title }}
+        {% elsif article %}
+          {{ article.title }}
+        {% endif %}
+      {% endif %}
+    </h1>
+    <ul class="banner-ul">
+      <li class="home-li">{{ 'Home' | link_to: shop.url }}</li>
+      <li class="divider">/</li>
+      {% if collection %}
+        <li>{{ collection.title }}</li>
+      {% elsif page %}
+        <li>{{ page.title }}</li>
+      {% elsif blog %}
+        <li>{{ blog.title }}</li>
+      {% elsif article %}
+        <li>{{ article.title }}</li>
+      {% elsif template.name == 'register' or template.name == 'login' %}
+        <li>{{ template.name }}</li>
+      {% endif %}
+    </ul>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "FM Other Banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Settings"
+    },
+    {
+      "type": "range",
+      "id": "padding-top",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+  ],
+  "presets": [
+    {
+      "name": "FM Media Banner"
+    }
+  ]
+}
+{% endschema %}

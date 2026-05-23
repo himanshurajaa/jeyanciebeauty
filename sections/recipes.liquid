@@ -1,0 +1,944 @@
+{% comment %}
+---------------------------------------------------------
+Copyright © 2024 Ecomify Theme. All rights reserved.
+Unauthorized copying, modification, distribution, or use
+of this code or any portion of it, is strictly prohibited.
+Violators will be prosecuted to the fullest extent of the law.
+---------------------------------------------------------
+{% endcomment %}
+
+{% liquid
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+    assign bg_color = section.settings.bg_color
+  
+    if bg_color contains 'text-white'
+      assign text_color = section.settings.dark_text_color
+      assign info_bg_color = 'rgba(255,255,255,0.1)'
+      assign text_class = 'text-light'
+    else
+      assign text_color = '#333'
+      assign info_bg_color = '#f8f8f8'
+      assign text_class = 'text-dark'
+    endif
+  
+    if customer
+      assign show_section = section.settings.access_members
+    else
+      assign show_section = section.settings.access_guests
+    endif
+  
+    assign visibility = ''
+  
+    if section.settings.visibility_xs == false
+      assign visibility = 'd-none'
+    endif
+  
+    if section.settings.visibility_md
+      assign visibility = ' d-md-block' | prepend: visibility
+    else
+      assign visibility = ' d-md-none' | prepend: visibility
+    endif
+  
+    if section.settings.visibility_lg
+      assign visibility = ' d-lg-block' | prepend: visibility
+    else
+      assign visibility = ' d-lg-none' | prepend: visibility
+    endif
+  %}
+  <style> 
+   .ecomify-recipe-section {
+      color: {{ text_color }};
+      padding: 20px;
+    }
+    .ecomify-recipe-header {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 2rem;
+    }
+    .ecomify-img-container {
+      width: 100%;
+      margin-bottom: 1rem;
+    }
+    .ecomify-recipe-img {
+      width: 100%;
+      height: auto;
+      border-radius: {{ section.settings.image_border_radius }}px;
+    }
+    .ecomify-recipe-content {
+      width: 100%;
+    }
+    .ecomify-recipe-title {
+      font-size: {{ section.settings.title_size_mobile }}px;
+      margin-bottom: 1rem;
+    }
+    .ecomify-recipe-info {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .ecomify-info-grid-item {
+      background-color: {{ info_bg_color }};
+      padding: 0.5rem;
+      border-radius: 4px;
+    }
+    .ecomify-info-grid-item h2 {
+      font-size: 0.9rem;
+      margin-bottom: 0.25rem;
+      padding-left: 10px;
+    }
+    .ecomify-info-grid-item p {
+      font-size: 1rem;
+      font-weight: bold;
+      padding-left: 10px;
+    }
+    .ecomify-short-description {
+      margin-bottom: 1rem;
+    }
+    .ecomify-recipe-body {
+      display: flex;
+      flex-direction: column;
+    }
+    .ecomify-ingredients-container, .ecomify-instructions-container {
+      width: 100%;
+      margin-bottom: 2rem;
+    }
+    .ecomify-ingredients-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ecomify-ingredients-table th, .ecomify-ingredients-table td {
+      padding: 10px;
+      border-bottom: 1px solid #e0e0e0;
+    }
+    .ecomify-ingredients-table th {
+      text-align: left;
+      font-weight: bold;
+    }
+    .ecomify-instructions-list {
+      list-style-type: none;
+      padding: 0;
+      counter-reset: instruction;
+    }
+    .ecomify-instructions-list li {
+      margin-bottom: 1rem;
+      padding-left: 40px;
+      position: relative;
+    }
+    .ecomify-instructions-list li::before {
+      counter-increment: instruction;
+      content: counter(instruction);
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 30px;
+      height: 30px;
+      background-color: {{ section.settings.instructions_color }};
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    .ecomify-print-button {
+      margin-bottom: 1rem;
+    }
+    .ecomify-note-section {
+      margin-top: 2rem;
+      padding: 1rem;
+      background-color: {{ info_bg_color }};
+      border-radius: 8px;
+    }
+    .ecomify-note-title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin-bottom: 1rem;
+    }
+    .ecomify-note-content {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .ecomify-note-image {
+      max-width: 100%;
+      height: auto;
+      margin-top: 1rem;
+      border-radius: 8px;
+    }
+    .ecomify-nutrition-section {
+      width: 300px;
+      border: 2px solid currentColor;
+      padding: 15px;
+      margin-top: 2rem;
+    }
+    .ecomify-nutrition-section.rounded {
+      border-radius: 8px;
+    }
+    .ecomify-nutrition-section.text-light {
+      background-color: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+    .ecomify-nutrition-section.text-dark {
+      background-color: #fff;
+      color: #333;
+    }
+    .ecomify-nutrition-title {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .ecomify-nutrition-serving {
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .ecomify-nutrition-divider {
+      height: 1px;
+      background-color: currentColor;
+      margin: 5px 0;
+    }
+    .ecomify-nutrition-divider.thick {
+      height: 5px;
+    }
+    .ecomify-nutrition-calories {
+      font-size: 30px;
+      font-weight: bold;
+    }
+    .ecomify-nutrition-daily-value {
+      font-size: 12px;
+      text-align: right;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+    .ecomify-nutrition-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 5px 0;
+    }
+    .ecomify-nutrition-sub-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin: 2px 0 2px 20px;
+    }
+    .ecomify-nutrition-footnote {
+      font-size: 10px;
+      margin-top: 10px;
+    }
+    @media (min-width: 768px) {
+      .ecomify-recipe-header {
+        flex-direction: row;
+      }
+      .ecomify-recipe-header.ecomify-image-right {
+        flex-direction: row-reverse;
+      }
+      .ecomify-img-container {
+        width: 50%;
+      }
+      .ecomify-recipe-content {
+        width: 50%;
+      }
+      .ecomify-image-left .ecomify-img-container {
+        margin-right: 2rem;
+      }
+      .ecomify-image-right .ecomify-img-container {
+        margin-left: 2rem;
+      }
+      .ecomify-recipe-body {
+        flex-direction: row;
+      }
+      .ecomify-ingredients-container {
+        width: 40%;
+        margin-right: 2rem;
+      }
+      .ecomify-instructions-container {
+        width: 60%;
+      }
+      .ecomify-recipe-title {
+        font-size: {{ section.settings.title_size_desktop }}px;
+      }
+      .ecomify-note-image-container {
+    float: left;
+    margin-right: 1rem;
+    margin-bottom: 1rem;
+  }
+  
+  .ecomify-note-section::after {
+    content: "";
+    display: table;
+    clear: both;
+  }
+    }
+  </style>
+  
+  {% if show_section %}
+  <section class="ecomify-recipe-section {{ bg_color }} {{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ text_class }} {{ visibility }}">
+    <div class="{{ section.settings.container }}" style="max-width: {{ section.settings.max_width }}px;">
+      <div class="ecomify-recipe-header ecomify-image-{{ section.settings.image_alignment }}">
+        <div class="ecomify-img-container">
+       {% if section.settings.recipe_image != blank %}
+    {% assign recipe_img_width = 1200 %}
+    {% assign recipe_img_height = 1200 %}
+    {% case section.settings.recipe_img_orientation %}
+      {% when 'landscape-4x3' %}
+        {% assign recipe_img_height = 900 %}
+      {% when 'landscape-16x9' %}
+        {% assign recipe_img_height = 675 %}
+      {% when 'landscape-21x9' %}
+        {% assign recipe_img_height = 514 %}
+      {% when 'portrait-3x4' %}
+        {% assign recipe_img_width = 900 %}
+      {% when 'portrait-9x16' %}
+        {% assign recipe_img_width = 675 %}
+      {% when 'portrait-9x21' %}
+        {% assign recipe_img_width = 514 %}
+    {% endcase %}
+    <img
+      class="ecomify-recipe-img img-fluid rounded w-100 {{ section.settings.recipe_img_thumbnail }}"
+      src="{{ section.settings.recipe_image | image_url: width: recipe_img_width, height: recipe_img_height, crop: section.settings.recipe_img_crop }}"
+      alt="{{ section.settings.recipe_title | escape }}"
+      width="{{ recipe_img_width }}"
+      height="{{ recipe_img_height }}"
+      loading="lazy"
+    >
+  {% endif %}
+        </div>
+        <div class="ecomify-recipe-content">
+          <h1 class="ecomify-recipe-title">{{ section.settings.recipe_title }}</h1>
+          <div class="ecomify-recipe-info">
+            <div class="ecomify-info-grid-item {{ text_class }} rounded">
+              <h2>Category</h2>
+              <p>{{ section.settings.recipe_category }}</p>
+            </div>
+            <div class="ecomify-info-grid-item {{ text_class }} rounded">
+              <h2>Servings</h2>
+              <p>{{ section.settings.recipe_servings }}</p>
+            </div>
+            <div class="ecomify-info-grid-item {{ text_class }} rounded">
+              <h2>Prep Time</h2>
+              <p>{{ section.settings.recipe_prep_time }}</p>
+            </div>
+            <div class="ecomify-info-grid-item {{ text_class }} rounded">
+              <h2>Calories</h2>
+              <p>{{ section.settings.recipe_calories }}</p>
+            </div>
+            <div class="ecomify-info-grid-item {{ text_class }} rounded">
+              <h2>Author</h2>
+              {% if section.settings.recipe_author_link != blank %}
+                <p><a href="{{ section.settings.recipe_author_link }}" target="_blank">{{ section.settings.recipe_author }}</a></p>
+              {% else %}
+                <p>{{ section.settings.recipe_author }}</p>
+              {% endif %}
+            </div>
+          </div>
+          <div class="ecomify-short-description">
+            {{ section.settings.recipe_description }}
+          </div>
+          {% if section.settings.print_button_text != blank %}
+            <button class="btn {{ section.settings.print_button_style }} ecomify-print-button" onclick="window.print();">{{ section.settings.print_button_text }}</button>
+          {% endif %}
+        </div>
+      </div>
+      <div class="ecomify-recipe-body">
+        <div class="ecomify-ingredients-container">
+          <h2>Ingredients</h2>
+          <table class="ecomify-ingredients-table">
+            <tbody>
+              {% assign ingredients = section.settings.recipe_ingredients | split: '
+  ' %}
+              {% for ingredient in ingredients %}
+                {% assign ingredient_parts = ingredient | split: '|' %}
+                <tr>
+                  <td>{{ ingredient_parts[0] }}</td>
+                  <td>{{ ingredient_parts[1] }}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="ecomify-instructions-container">
+          <h2>Directions</h2>
+          <ol class="ecomify-instructions-list">
+            {% assign instructions = section.settings.recipe_instructions | split: '
+  ' %}
+            {% for instruction in instructions %}
+              <li>{{ instruction }}</li>
+            {% endfor %}
+          </ol>
+        </div>
+      </div>
+      
+  {% if section.settings.show_note %}
+    <div class="ecomify-note-section {{ text_class }} rounded">
+      <h2 class="ecomify-note-title">{{ section.settings.note_title }}</h2>
+      <div class="ecomify-note-content">
+        {{ section.settings.note_content }}
+      </div>
+      {% if section.settings.note_image != blank %}
+        {% assign note_img_width = 300 %}
+        {% assign note_img_height = 300 %}
+        {% case section.settings.note_img_orientation %}
+          {% when 'landscape-4x3' %}
+            {% assign note_img_height = 225 %}
+          {% when 'landscape-16x9' %}
+            {% assign note_img_height = 169 %}
+          {% when 'landscape-21x9' %}
+            {% assign note_img_height = 129 %}
+          {% when 'portrait-3x4' %}
+            {% assign note_img_width = 225 %}
+          {% when 'portrait-9x16' %}
+            {% assign note_img_width = 169 %}
+          {% when 'portrait-9x21' %}
+            {% assign note_img_width = 129 %}
+        {% endcase %}
+        <div class="ecomify-note-image-container" style="max-width: 300px; margin-top: 1rem;">
+          <img
+            class="ecomify-note-image img-fluid rounded {{ section.settings.note_img_thumbnail }}"
+            src="{{ section.settings.note_image | image_url: width: note_img_width, height: note_img_height, crop: section.settings.note_img_crop }}"
+            alt="{{ section.settings.note_title | escape }}"
+            width="{{ note_img_width }}"
+            height="{{ note_img_height }}"
+            loading="lazy"
+          >
+        </div>
+      {% endif %}
+    </div>
+  {% endif %}
+  
+      {% if section.settings.show_nutrition %}
+        <div class="ecomify-nutrition-section rounded {{ text_class }}">
+          <h2 class="ecomify-nutrition-title">Nutrition Facts</h2>
+          <p class="ecomify-nutrition-serving">Serving Size {{ section.settings.serving_size }}</p>
+          <div class="ecomify-nutrition-divider thick"></div>
+          <p class="ecomify-nutrition-calories">Calories {{ section.settings.calories_per_serving }}</p>
+          <div class="ecomify-nutrition-divider"></div>
+          <p class="ecomify-nutrition-daily-value">% Daily Value*</p>
+          <div class="ecomify-nutrition-item">
+            <span><strong>Total Fat</strong> {{ section.settings.total_fat_grams }}g</span>
+            <span><strong>{{ section.settings.total_fat_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-sub-item">
+            <span>Saturated Fat {{ section.settings.saturated_fat_grams }}g</span>
+            <span><strong>{{ section.settings.saturated_fat_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-sub-item">
+            <span><em>Trans</em> Fat {{ section.settings.trans_fat_grams }}g</span>
+          </div>
+          <div class="ecomify-nutrition-item">
+            <span><strong>Cholesterol</strong> {{ section.settings.cholesterol_mg }}mg</span>
+            <span><strong>{{ section.settings.cholesterol_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-item">
+            <span><strong>Sodium</strong> {{ section.settings.sodium_mg }}mg</span>
+            <span><strong>{{ section.settings.sodium_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-item">
+            <span><strong>Total Carbohydrate</strong> {{ section.settings.carbs_grams }}g</span>
+            <span><strong>{{ section.settings.carbs_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-sub-item">
+            <span>Dietary Fiber {{ section.settings.fiber_grams }}g</span>
+                      <span><strong>{{ section.settings.fiber_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-sub-item">
+            <span>Total Sugars {{ section.settings.sugar_grams }}g</span>
+          </div>
+          <div class="ecomify-nutrition-item">
+            <span><strong>Protein</strong> {{ section.settings.protein_grams }}g</span>
+            <span><strong>{{ section.settings.protein_percent }}%</strong></span>
+          </div>
+          <div class="ecomify-nutrition-divider thick"></div>
+          <p class="ecomify-nutrition-footnote">* The % Daily Value (DV) tells you how much a nutrient in a serving of food contributes to a daily diet. 2,000 calories a day is used for general nutrition advice.</p>
+        </div>
+      {% endif %}
+    </div>
+  </section>
+    {% endif %}
+  
+  {% schema %}
+  {
+    "name": "Recipe",
+    "settings": [
+      {
+    "type": "image_picker",
+    "id": "recipe_image",
+    "label": "Recipe Image",
+    "info": "This depends on if you are wanting your image to be square, landscape or portrait. Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px"
+  },
+  {
+    "type": "select",
+    "id": "recipe_img_orientation",
+    "label": "Recipe Image orientation",
+    "info": "This depends on if you are wanting your image to be square, landscape or portrait. Best practices are around Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px",
+    "default": "adapt",
+    "options": [
+      { "value": "adapt", "label": "Adapt" },
+      { "value": "square", "label": "Square" },
+      { "value": "landscape-4x3", "label": "Landscape 4x3" },
+      { "value": "landscape-16x9", "label": "Landscape 16x9" },
+      { "value": "landscape-21x9", "label": "Landscape 21x9" },
+      { "value": "portrait-3x4", "label": "Portrait 3x4" },
+      { "value": "portrait-9x16", "label": "Portrait 9x16" },
+      { "value": "portrait-9x21", "label": "Portrait 9x21" }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "recipe_img_crop",
+    "label": "Recipe Image crop",
+    "default": "center",
+    "options": [
+      { "value": "top", "label": "Top" },
+      { "value": "center", "label": "Center" },
+      { "value": "bottom", "label": "Bottom" },
+      { "value": "left", "label": "Left" },
+      { "value": "right", "label": "Right" }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "recipe_img_thumbnail",
+    "label": "Recipe Image thumbnail",
+    "default": "img-thumbnail",
+    "options": [
+      { "value": "", "label": "None" },
+      { "value": "img-thumbnail", "label": "Thumbnail" }
+    ]
+  },
+       {
+          "type": "select",
+          "id": "bg_color",
+          "label": "Background color",
+          "default": "bg-body text-body",
+          "options": [
+            { "group": "Light", "value": "bg-body text-body", "label": "Body" },
+            { "group": "Light", "value": "bg-white text-body", "label": "White" },
+            { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+            { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+            { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+            { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" },
+            { "group": "Alert", "value": "bg-success text-white", "label": "Success" },
+            { "group": "Alert", "value": "bg-warning text-white", "label": "Warning" },
+            { "group": "Alert", "value": "bg-danger text-white", "label": "Danger" },
+            { "group": "Alert", "value": "bg-info text-white", "label": "Info" }
+          ]
+        },
+      {
+        "type": "select",
+        "id": "container",
+        "label": "Container",
+        "default": "container",
+        "options": [
+          { "value": "container", "label": "Container" },
+          { "value": "container-fluid", "label": "Fluid" }
+        ]
+      },
+      {
+    "type": "select",
+    "id": "image_alignment",
+    "label": "Image Alignment (Desktop)",
+    "options": [
+      {
+        "value": "left",
+        "label": "Left"
+      },
+      {
+        "value": "right",
+        "label": "Right"
+      }
+    ],
+    "default": "left"
+      },
+      {
+          "type": "text",
+          "id": "max_width",
+          "label": "Max-width (px)"
+        },
+      {
+        "type": "text",
+        "id": "recipe_title",
+        "label": "Recipe Title",
+        "default": "Vegetarian Fajitas"
+      },
+      {
+        "type": "range",
+        "id": "title_size_mobile",
+        "min": 16,
+        "max": 60,
+        "step": 1,
+        "unit": "px",
+        "label": "Title Size (Mobile)",
+        "default": 28
+      },
+      {
+        "type": "range",
+        "id": "title_size_desktop",
+        "min": 20,
+        "max": 80,
+        "step": 1,
+        "unit": "px",
+        "label": "Title Size (Desktop)",
+        "default": 36
+      },
+      {
+        "type": "text",
+        "id": "recipe_category",
+        "label": "Category",
+        "default": "Vegetables"
+      },
+      {
+        "type": "text",
+        "id": "recipe_servings",
+        "label": "Servings",
+        "default": "4"
+      },
+      {
+        "type": "text",
+        "id": "recipe_prep_time",
+        "label": "Prep Time",
+        "default": "35 minutes"
+      },
+      {
+        "type": "text",
+        "id": "recipe_calories",
+        "label": "Calories",
+        "default": "734"
+      },
+  {
+    "type": "text",
+    "id": "recipe_author",
+    "label": "Author",
+    "default": "Chef Nils"
+  },
+  {
+    "type": "url",
+    "id": "recipe_author_link",
+    "label": "Author Link (optional)"
+  },
+      {
+        "type": "richtext",
+        "id": "recipe_description",
+        "label": "Short Description",
+        "default": "<p>Spice up your Fajita!</p>"
+      },
+      {
+        "type": "textarea",
+        "id": "recipe_ingredients",
+        "label": "Ingredients (Amount|Ingredient, one per line)",
+        "default": "2 tsp|Fajita seasoning\n1|sweet potato, peeled and cut into ½-inch cubes\n8|wheat tortillas (around 15 cm in diameter)\n2 Tbsp|olive oil\n1|lime\n1 cup|yogurt\n3|pinches salt\n1-½ cups|cherry tomatoes, quartered\n1|avocado, peeled, chopped\n2|romaine hearts, chopped"
+      },
+      {
+    "type": "textarea",
+    "id": "recipe_instructions",
+    "label": "Instructions (one per line)",
+    "default": "Set up your Ecomify account by visiting our website and clicking on the 'Sign Up' button.\nNavigate to the dashboard and select 'Create New Store' to begin setting up your online shop.\nChoose a theme from our extensive library of customizable templates designed for optimal user experience and conversion rates.\nAdd your products by clicking on 'Inventory' and then 'Add New Product'. Fill in the details including name, description, price, and upload high-quality images.\nSet up your payment gateway by going to 'Settings' and then 'Payment Methods'. We support various options including PayPal, Stripe, and Square.\nCustomize your shipping options under 'Settings' and 'Shipping'. You can set rates based on weight, price, or offer flat-rate shipping.\nPreview your store by clicking on 'Preview' in the top right corner. Make any necessary adjustments to ensure everything looks perfect.\nOnce you're satisfied, hit 'Publish' to make your Ecomify store live and start selling to customers around the world!"
+      },
+      {
+        "type": "color",
+        "id": "instructions_color",
+        "label": "Instructions Number Color",
+        "default": "#b8d94f"
+      },
+      {
+        "type": "text",
+        "id": "print_button_text",
+        "label": "Print Button Text",
+        "default": "Print Recipe"
+      },
+      {
+        "type": "select",
+        "id": "print_button_style",
+        "label": "Print Button Style",
+        "options": [
+          { "value": "btn-primary", "label": "Primary" },
+          { "value": "btn-secondary", "label": "Secondary" },
+          { "value": "btn-success", "label": "Success" },
+          { "value": "btn-danger", "label": "Danger" },
+          { "value": "btn-warning", "label": "Warning" },
+          { "value": "btn-info", "label": "Info" },
+          { "value": "btn-light", "label": "Light" },
+          { "value": "btn-dark", "label": "Dark" }
+        ],
+        "default": "btn-primary"
+      },
+      {
+        "type": "header",
+        "content": "Note Section"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_note",
+        "label": "Show Note Section",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "note_title",
+        "label": "Note Title",
+        "default": "Note"
+      },
+      {
+        "type": "richtext",
+        "id": "note_content",
+        "label": "Note Content",
+       "default": "<p>Once you're satisfied, hit 'Publish' to make your Ecomify store live and start selling to customers around the world!.</p>"       
+      },
+      {
+    "type": "image_picker",
+    "id": "note_image",
+    "label": "Note Image (optional)",
+    "info": "This depends on if you are wanting your image to be square, landscape or portrait. Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px"
+  },
+  {
+    "type": "select",
+    "id": "note_img_orientation",
+    "label": "Note Image orientation",
+    "info": "This depends on if you are wanting your image to be square, landscape or portrait. Best practices are around Square 1200px by 1200px. Landscape 1200px by 650px. Portrait 900px by 1200px",
+    "default": "adapt",
+    "options": [
+      { "value": "adapt", "label": "Adapt" },
+      { "value": "square", "label": "Square" },
+      { "value": "landscape-4x3", "label": "Landscape 4x3" },
+      { "value": "landscape-16x9", "label": "Landscape 16x9" },
+      { "value": "landscape-21x9", "label": "Landscape 21x9" },
+      { "value": "portrait-3x4", "label": "Portrait 3x4" },
+      { "value": "portrait-9x16", "label": "Portrait 9x16" },
+      { "value": "portrait-9x21", "label": "Portrait 9x21" }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "note_img_crop",
+    "label": "Note Image crop",
+    "default": "center",
+    "options": [
+      { "value": "top", "label": "Top" },
+      { "value": "center", "label": "Center" },
+      { "value": "bottom", "label": "Bottom" },
+      { "value": "left", "label": "Left" },
+      { "value": "right", "label": "Right" }
+    ]
+  },
+  {
+    "type": "select",
+    "id": "note_img_thumbnail",
+    "label": "Note Image thumbnail",
+    "default": "img-thumbnail",
+    "options": [
+      { "value": "", "label": "None" },
+      { "value": "img-thumbnail", "label": "Thumbnail" }
+    ]
+  },
+     {
+        "type": "header",
+        "content": "Nutrition Information"
+      },
+      {
+        "type": "checkbox",
+        "id": "show_nutrition",
+        "label": "Show Nutrition Section",
+        "default": true
+      },
+      {
+        "type": "text",
+        "id": "serving_size",
+        "label": "Serving Size",
+        "default": "1 serving"
+      },
+      {
+        "type": "text",
+        "id": "calories_per_serving",
+        "label": "Calories per serving",
+        "default": "734"
+      },
+      {
+        "type": "text",
+        "id": "total_fat_grams",
+        "label": "Total Fat (grams)",
+        "default": "32"
+      },
+      {
+        "type": "text",
+        "id": "total_fat_percent",
+        "label": "Total Fat (% Daily Value)",
+        "default": "41"
+      },
+      {
+        "type": "text",
+        "id": "saturated_fat_grams",
+        "label": "Saturated Fat (grams)",
+        "default": "5"
+      },
+      {
+        "type": "text",
+        "id": "saturated_fat_percent",
+        "label": "Saturated Fat (% Daily Value)",
+        "default": "25"
+      },
+      {
+        "type": "text",
+        "id": "trans_fat_grams",
+        "label": "Trans Fat (grams)",
+        "default": "0"
+      },
+      {
+        "type": "text",
+        "id": "cholesterol_mg",
+        "label": "Cholesterol (mg)",
+        "default": "0"
+      },
+      {
+        "type": "text",
+        "id": "cholesterol_percent",
+        "label": "Cholesterol (% Daily Value)",
+        "default": "0"
+      },
+      {
+        "type": "text",
+        "id": "sodium_mg",
+        "label": "Sodium (mg)",
+        "default": "400"
+      },
+      {
+        "type": "text",
+        "id": "sodium_percent",
+        "label": "Sodium (% Daily Value)",
+        "default": "17"
+      },
+      {
+        "type": "text",
+        "id": "carbs_grams",
+        "label": "Total Carbohydrate (grams)",
+        "default": "94"
+      },
+      {
+        "type": "text",
+        "id": "carbs_percent",
+        "label": "Total Carbohydrate (% Daily Value)",
+        "default": "34"
+      },
+      {
+        "type": "text",
+        "id": "fiber_grams",
+        "label": "Dietary Fiber (grams)",
+        "default": "7"
+      },
+      {
+        "type": "text",
+        "id": "fiber_percent",
+        "label": "Dietary Fiber (% Daily Value)",
+        "default": "25"
+      },
+      {
+        "type": "text",
+        "id": "sugar_grams",
+        "label": "Total Sugars (grams)",
+        "default": "12"
+      },
+      {
+        "type": "text",
+        "id": "protein_grams",
+        "label": "Protein (grams)",
+        "default": "15"
+      },
+      {
+        "type": "text",
+        "id": "protein_percent",
+        "label": "Protein (% Daily Value)",
+        "default": "30"
+      },
+      {
+          "type": "range",
+          "id": "pt",
+          "label": "Padding top",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "pb",
+          "label": "Padding bottom",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "mt",
+          "label": "Margin top",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 0
+        },
+        {
+          "type": "range",
+          "id": "mb",
+          "label": "Margin bottom",
+          "min": 0,
+          "max": 20,
+          "step": 1,
+          "default": 0
+        },
+       {
+          "type": "header",
+          "content": "Access"
+        },
+        {
+          "type": "checkbox",
+          "id": "access_guests",
+          "label": "Guests",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "access_members",
+          "label": "Members",
+          "default": true
+        },
+       {
+              "type": "header",
+              "content": "Visibility"
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_xs",
+              "label": "Show on mobile",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_md",
+              "label": "Show on tablet",
+              "default": true
+          },
+          {
+              "type": "checkbox",
+              "id": "visibility_lg",
+              "label": "Show on desktop",
+              "default": true
+          }
+    ],
+    "presets": [
+      {
+        "name": "Ecomify Recipe",
+        "category": "Ecomify Food",
+        "settings": {
+          "recipe_title": "Ecomify Signature Dish",
+          "recipe_category": "Ecomify Specials",
+          "recipe_servings": "4",
+          "recipe_prep_time": "30 minutes",
+          "recipe_calories": "500",
+          "recipe_author": "Ecomify Chef",
+          "recipe_description": "<p>Experience the taste of Ecomify with our signature dish!</p>"
+        }
+      }
+    ]
+  }
+  {% endschema %}

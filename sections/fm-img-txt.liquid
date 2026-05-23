@@ -1,0 +1,270 @@
+{% style %}
+  .fm-imgtxt-{{ section.id }}{
+    padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+    margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+    background-color: {{ section.settings.bg_color }};
+  }
+  .fm-imgtxt-{{ section.id }} .container.main-content {
+        display: flex;
+        gap: 30px;
+        align-items: center;
+    }
+    .fm-imgtxt-{{ section.id }} .image-part {
+        flex: 40%;
+    }
+    .fm-imgtxt-{{ section.id }} .content-part {
+        flex: 60%;
+    }
+    .fm-imgtxt-{{ section.id }} .content-main p {
+        color: #212529;
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    .fm-imgtxt-{{ section.id }} .content-part h2 {
+        color: #212529;
+        font-size: 48px;
+        font-weight: 400;
+        line-height: 1.2;
+        text-transform: capitalize;
+        margin-bottom: 20px;
+    }
+    .fm-imgtxt-{{ section.id }} a.btn-main {
+        background: #249D8F;
+        padding: 12px 33px;
+        color: #FFF;
+        font-size: 18px;
+        line-height: 1.4;
+        text-decoration: none;
+    }
+    .fm-imgtxt-{{ section.id }} .content-main {
+        margin-bottom: 30px;
+    }
+    .fm-imgtxt-{{ section.id }} .container.main-content.right-side {
+        flex-direction: row-reverse;
+        align-items: flex-start;
+    }
+    .fm-imgtxt-{{ section.id }} .image-part img {
+        border-radius: 8px;
+        object-fit: cover;
+    }
+  @media only screen and (max-width: 1199px){
+  .fm-imgtxt-{{ section.id }}{
+    padding: {{ section.settings.padding-top | append: 'px' }} 0 {{ section.settings.padding-bottom | append: 'px' }};
+    margin: {{ section.settings.margin-top | append: 'px' }} 0 {{ section.settings.margin-bottom | append: 'px' }};
+  }
+  .fm-imgtxt-{{ section.id }} .content-part h2 {
+        font-size: 38px;
+  }
+  .fm-imgtxt-{{ section.id }} .container.main-content,
+  .fm-imgtxt-{{ section.id }} .container.main-content.right-side {
+        flex-direction: column;
+  }
+  }
+  @media only screen and (max-width: 750px){
+    .fm-imgtxt-{{ section.id }}{
+        padding: {{ section.settings.padding-top-mob | append: 'px' }} 0 {{ section.settings.padding-bottom-mob | append: 'px' }};
+        margin: {{ section.settings.margin-top-mob | append: 'px' }} 0 {{ section.settings.margin-bottom-mob | append: 'px' }};
+    }
+    .fm-imgtxt-{{ section.id }} .content-part h2 {
+        font-size: 28px;
+    }
+    .fm-imgtxt-{{ section.id }} .container.main-content,
+    .fm-imgtxt-{{ section.id }} .container.main-content.right-side {
+        flex-direction: column;
+    }
+    .fm-imgtxt-{{ section.id }} a.btn-main {
+        font-size: 14px;
+    }
+  }
+{% endstyle %}
+<section class="fm-imgtxt-{{ section.id }} color-{{ section.settings.color_scheme }} isolate gradient">
+  <div class="container main-content {{ section.settings.image_position }}-side ">
+    <div class="image-part">
+      {% if section.settings.image %}
+      <picture>
+        <source media="(max-width: 750px)" srcset="{{ section.settings.image_m | image_url }}">
+        <img
+          src="{{ section.settings.image | image_url }}"
+          width="100%"
+          height="auto"
+          loading="lazy"
+          alt="Image-{{ section.index }}"
+        >
+      </picture>
+      {% endif %}
+    </div>
+    <div class="content-part">
+      {% if section.settings.title %}
+        <h2>{{ section.settings.title }}</h2>
+      {% endif %}
+      {% if section.settings.content %}
+        <div class="content-main">{{ section.settings.content }}</div>
+      {% endif %}
+      {% if section.settings.btn_txt != blank %}
+        <a href="{{ section.settings.btn_url }}" class="btn-main" target="_blank">{{ section.settings.btn_txt }}</a>
+      {% endif %}
+      {% if section.settings.extra_txt != blank %}
+        <img
+          src="{{ section.settings.extra_txt | image_url }}"
+          width="100%"
+          height="auto"
+          loading="lazy"
+          alt="Image-{{ section.id }}"
+        >
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "FM Image Text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Settings for Desktop"
+    },
+    {
+      "type": "range",
+      "id": "padding-top",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Settings for Mobile"
+    },
+    {
+      "type": "range",
+      "id": "padding-top-mob",
+      "label": "Padding Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding-bottom-mob",
+      "label": "Padding Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-top-mob",
+      "label": "Margin Top",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "margin-bottom-mob",
+      "label": "Margin Bottom",
+      "default": 0,
+      "min": 0,
+      "max": 100,
+      "unit": "px"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_m",
+      "label": "Background Image Mobile"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "Content"
+    },
+    {
+      "type": "text",
+      "id": "btn_txt",
+      "label": "Button Text"
+    },
+    {
+      "type": "url",
+      "id": "btn_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "extra_txt",
+      "label": "Extra Image"
+    },
+    {
+      "type": "select",
+      "id": "image_position",
+      "label": "Image Position",
+      "options": [
+        {
+          "value": "left",
+          "label": "left"
+        },
+        {
+          "value": "right",
+          "label": "right"
+        }
+      ],
+      "default": "left"
+    }
+  ],
+  "presets": [
+    {
+      "name": "FM Image Text"
+    }
+  ]
+}
+{% endschema %}

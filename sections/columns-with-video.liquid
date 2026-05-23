@@ -1,0 +1,816 @@
+{% comment %}
+  ---------------------------------------------------------
+  Copyright © 2024 Ecomify Theme. All rights reserved.
+  Unauthorized copying, modification, distribution, or use
+  of this code or any portion of it, is strictly prohibited.
+  Violators will be prosecuted to the fullest extent of the law.
+  ---------------------------------------------------------
+{% endcomment %}
+
+{% liquid 
+    assign pt = section.settings.pt | prepend: 'pt-'
+    assign pb = section.settings.pb | prepend: 'pb-'
+    assign mt = section.settings.mt | prepend: 'mt-'
+    assign mb = section.settings.mb | prepend: 'mb-'
+    
+    assign row_xs = section.settings.row_xs | prepend: 'row-cols-'
+    assign row_sm = section.settings.row_sm | prepend: 'row-cols-sm-'
+    assign row_lg = section.settings.row_lg | prepend: 'row-cols-lg-'
+
+    assign bg_color = section.settings.bg_color
+    if section.settings.bg_gradient
+        assign bg_color = bg_color | append: ' bg-gradient'
+    endif
+
+      if customer
+        assign show_section = section.settings.access_members
+    else
+        assign show_section = section.settings.access_guests
+    endif
+
+       assign visibility = ''
+
+    if section.settings.visibility_xs == false
+        assign visibility = 'd-none'
+    endif
+
+    if section.settings.visibility_md
+        assign visibility = ' d-md-block' | prepend: visibility
+    else 
+        assign visibility = ' d-md-none' | prepend: visibility
+    endif
+
+    if section.settings.visibility_lg
+        assign visibility = ' d-lg-block' | prepend: visibility
+    else 
+        assign visibility = ' d-lg-none' | prepend: visibility
+    endif
+
+
+%}
+
+{% unless section.settings.bg_image_desktop == blank %}
+    <style>
+        @media (min-width: 768px) {
+            #columns-with-video-{{ section.id }} {
+                background-image: url({{ section.settings.bg_image_desktop | img_url: '1600x' }});
+                background-size: cover;
+                background-attachment: fixed;
+            }
+        }
+    </style>
+{% endunless %}
+
+{% unless section.settings.bg_image_mobile == blank %}
+    <style>
+        @media (max-width: 767px) {
+            #columns-with-video-{{ section.id }} {
+                background-image: url({{ section.settings.bg_image_mobile | img_url: '800x' }});
+                background-size: cover;
+                background-attachment: scroll;
+            }
+        }
+    </style>
+{% endunless %}
+
+
+<style>
+.image-with-video-modal {
+    position: relative;
+    display: block;
+}
+
+.image-with-video-modal a.img-wrapper {
+    position: relative;
+    display: block;
+}
+
+.entered .image-with-video-modal a.img-wrapper::after {
+    opacity: 1;
+}
+
+.image-with-video-modal a.img-wrapper:hover::after {
+    width: {{ section.settings.play_button_size | plus: 40 }}px;
+    height: {{ section.settings.play_button_size | plus: 40 }}px;
+}
+
+.image-with-video-modal a.img-wrapper img,
+.image-with-video-modal a.img-wrapper video {
+    transition: all .2s ease-out;
+}
+
+.image-with-video-modal a.img-wrapper:hover img,
+.image-with-video-modal a.img-wrapper:hover video {
+    opacity: .75;
+}
+  /* Only show play button when there's both a video and a custom play button image */
+{% if section.settings.play_button_image != blank %}
+.image-with-video-modal a.img-wrapper .video-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: {{ section.settings.play_button_size }}px;
+    height: {{ section.settings.play_button_size }}px;
+    background-size: cover;
+    background-image: url("{{ section.settings.play_button_image | img_url: 'master' }}");
+    opacity: 0;
+    transition: all .2s ease-out;
+    z-index: 1;
+}
+
+@media (min-width: 576px) {
+    .image-with-video-modal a.img-wrapper .video-wrapper::after {
+        width: {{ section.settings.play_button_size | plus: 20 }}px;
+        height: {{ section.settings.play_button_size | plus: 20 }}px;
+    }
+}
+
+.entered .image-with-video-modal a.img-wrapper .video-wrapper::after {
+    opacity: 1;
+}
+
+.image-with-video-modal a.img-wrapper:hover .video-wrapper::after {
+    width: {{ section.settings.play_button_size | plus: 40 }}px;
+    height: {{ section.settings.play_button_size | plus: 40 }}px;
+}
+{% endif %}
+  
+  
+{% if section.settings.play_button_image != blank %}
+.image-with-video-modal a.img-wrapper::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: {{ section.settings.play_button_size }}px;
+    height: {{ section.settings.play_button_size }}px;
+    background-size: cover;
+    background-image: url("{{ section.settings.play_button_image | img_url: 'master' }}");
+    opacity: 0;
+    transition: all .2s ease-out;
+}
+{% endif %}
+
+  
+@media (min-width: 576px) {
+    .image-with-video-modal a.img-wrapper::after {
+        width: {{ section.settings.play_button_size | plus: 20 }}px;
+        height: {{ section.settings.play_button_size | plus: 20 }}px;
+    }
+}
+
+.image-with-video-modal a.img-wrapper:hover::after {
+    width: {{ section.settings.play_button_size | plus: 40 }}px;
+    height: {{ section.settings.play_button_size | plus: 40 }}px;
+}
+  
+.columns-with-video .video-wrapper {
+    position: relative;
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%; /* Default 16:9 ratio */
+    overflow: hidden;
+}
+
+.columns-with-video .video-wrapper.square {
+    padding-bottom: 100%; /* 1:1 ratio */
+}
+
+.columns-with-video .video-wrapper.portrait {
+    padding-bottom: 133.33%; /* 3:4 ratio */
+}
+
+.columns-with-video .video-wrapper video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Modal Styling */
+.columns-with-video-modal.video-modal {
+   background: rgba(0, 0, 0, 0.15); /* Changed from 0.85 to 0.65 for less darkness */
+}
+
+.columns-with-video-modal .modal-content {
+    background: transparent;
+    border: none;
+    overflow: hidden;
+}
+
+.columns-with-video-modal .modal-header {
+    padding: 1rem;
+    position: absolute;
+    top: 0;
+    right: 0;
+    z-index: 1;
+}
+
+.columns-with-video-modal .btn-close {
+    background-color: rgba(255, 255, 255, 0.3);
+    padding: 0.75rem;
+    margin: 0;
+    opacity: 1;
+    transition: background-color 0.3s ease;
+}
+
+.columns-with-video-modal .btn-close:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+}
+
+.columns-with-video-modal .modal-body {
+    padding: 0;
+}
+
+.columns-with-video-modal .ratio {
+    background: #000;
+    overflow: hidden;
+}
+
+.columns-with-video-modal .ratio video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+</style>
+
+{% if show_section %}
+<section 
+    id="columns-with-video-{{ section.id }}"
+    class="columns-with-video overflow-hidden enter-view {{ section.settings.border_top_bottom }} {{ bg_color }} {{ pt }} {{ pb }} {{ mt }} {{ mb }} {{ visibility }} ">
+    <div class="{{ section.settings.container }}">
+        <div class="text-center">
+            {% unless section.settings.subtitle == blank %}
+                <p 
+                    class="subtitle mb-2 text-uppercase animate__animated animate__faster opacity-0 {{ section.settings.description_font_size_mobile | prepend: 'fs-' }} {{ section.settings.description_font_size_desktop | prepend: 'fs-lg-' }}"
+                    data-animate-class="animate__fadeInUp"
+                    style="animation-delay: 400ms; letter-spacing: 2px; color: {{ section.settings.subtitle_color }}">
+                    {{ section.settings.subtitle }}
+                </p>
+            {% endunless %}
+            {% unless section.settings.title == blank %}
+                <h2 
+                    class="title mb-4 animate__animated animate__faster opacity-0 {{ section.settings.title_font_size_mobile | prepend: 'fs-' }} {{ section.settings.title_font_size_desktop | prepend: 'fs-lg-' }}"
+                    data-animate-class="animate__fadeInUp"
+                    style="animation-delay: 200ms; color: {{ section.settings.title_color }}">
+                    {{ section.settings.title }}
+                </h2>
+            {% endunless %}
+        </div>
+        <ul class="list-unstyled row justify-content-center mx-n4 mt-nt-4 mb-n2 {{ row_xs }} {{ row_sm }} {{ row_lg }}">
+            {% for block in section.blocks %}
+                <li 
+                    class="p-4 text-center animate__animated animate__faster opacity-0"
+                    data-animate-class="animate__fadeIn"
+                    style="animation-delay: {{ forloop.index | times: 200 }}ms">
+<div class="image-with-video-modal {% if section.settings.enable_border %}{{ section.settings.border_width }} rounded{% endif %} p-2"
+    style="{% if section.settings.enable_border %}
+        border: {{ section.settings.border_width | replace: 'border-', '' }}px {{ section.settings.border_style }} {{ section.settings.border_color }};
+    {% endif %}">
+  <a 
+        href="#columns-with-video-modal-{{ block.id }}"
+        data-bs-toggle="modal"
+        role="button" 
+        class="img-wrapper">
+        {% if block.settings.video != blank %}
+           <div class="video-wrapper {{ block.settings.video_ratio }}">
+    {{- block.settings.video | video_tag: 
+        class: 'rounded', 
+        autoplay: block.settings.autoplay, 
+        loop: block.settings.loop, 
+        muted: block.settings.muted, 
+        controls: block.settings.controls,
+        playsinline: true
+    -}}
+</div>
+          
+        {% elsif block.settings.img != blank %}
+            {% assign img_size = section.settings.img_width | append: 'x' | append: section.settings.img_height %}
+          <img
+    class="img-fluid w-100 rounded"
+    src="{{ block.settings.img | img_url: img_size, crop: 'center' }}"
+    alt="{{ block.settings.img.alt | escape }}"
+    width="{{ block.settings.img_width }}"
+    height="{{ block.settings.img_height }}"
+    loading="eager">
+        {% endif %}
+    </a>
+</div>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</section>
+
+{% for block in section.blocks %}
+<div 
+    id="columns-with-video-modal-{{ block.id }}"
+    class="columns-with-video-modal video-modal modal fade"  
+    tabindex="-1" 
+    aria-labelledby="columns-with-video-modal-{{ block.id }}-label" 
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button 
+                    type="button" 
+                    class="btn-close" 
+                    data-bs-dismiss="modal" 
+                    aria-label="Close">
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="ratio ratio-16x9">
+                    {% if block.settings.video != blank %}
+                        {{- block.settings.video | video_tag: 
+                            class: 'rounded',
+                            autoplay: block.settings.autoplay, 
+                            loop: block.settings.loop, 
+                            muted: block.settings.muted, 
+                            controls: block.settings.controls,
+                            playsinline: true
+                        -}}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+  {% endif %}
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the specific section by ID to ensure we only target elements in this section
+        const section = document.getElementById('columns-with-video-{{ section.id }}');
+        if (!section) return;
+    
+        // Handle videos in the main section and modals
+        const videoWrappers = section.querySelectorAll('.image-with-video-modal');
+        
+        // Ensure all videos start muted
+        const allVideos = section.querySelectorAll('video');
+        allVideos.forEach(video => {
+            video.muted = true;
+        });
+        
+        videoWrappers.forEach(wrapper => {
+            const thumbnailVideo = wrapper.querySelector('video');
+            const modalId = wrapper.querySelector('a').getAttribute('href');
+            const modal = document.querySelector(modalId);
+            const modalVideo = modal?.querySelector('video');
+            
+            if (thumbnailVideo && modalVideo) {
+                // Set up thumbnail video behavior
+                thumbnailVideo.addEventListener('play', () => {
+                    thumbnailVideo.muted = true; // Always ensure thumbnail is muted
+                });
+    
+                // When clicking the thumbnail
+                wrapper.querySelector('a').addEventListener('click', (e) => {
+                    const currentTime = thumbnailVideo.currentTime;
+                    // Immediately pause and mute thumbnail video
+                    thumbnailVideo.pause();
+                    thumbnailVideo.muted = true;
+                    
+                    // Handle modal opening
+                    modal.addEventListener('shown.bs.modal', () => {
+                        modalVideo.currentTime = currentTime;
+                        modalVideo.muted = false; // Unmute modal video
+                        modalVideo.play();
+                    }, { once: true });
+                });
+    
+                // Handle modal closing
+                modal.addEventListener('hide.bs.modal', () => {
+                    modalVideo.pause();
+                    modalVideo.muted = true;
+                });
+    
+                // Handle modal hidden (after animation)
+                modal.addEventListener('hidden.bs.modal', () => {
+                    modalVideo.pause();
+                    modalVideo.muted = true;
+                });
+    
+                // Handle page visibility change (when user switches tabs or minimizes window)
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden) {
+                        thumbnailVideo.pause();
+                        modalVideo.pause();
+                    }
+                });
+    
+                // Handle modal video controls
+                modalVideo.addEventListener('pause', () => {
+                    thumbnailVideo.pause(); // Ensure thumbnail stays paused when modal video is paused
+                });
+            }
+        });
+    
+        // Handle escape key to ensure videos are properly handled when closing modal
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                const openModals = section.querySelectorAll('.columns-with-video-modal.show');
+                openModals.forEach(modal => {
+                    const modalVideo = modal.querySelector('video');
+                    if (modalVideo) {
+                        modalVideo.pause();
+                        modalVideo.muted = true;
+                    }
+                });
+            }
+        });
+    });
+    </script>
+    
+
+{% schema %}
+{
+    "name": "Columns with Video",
+    "settings": [
+        {
+            "type": "header",
+            "content": "General"
+        },
+         {
+            "type": "select",
+            "id": "bg_color",
+            "label": "Background color",
+            "default": "bg-dark text-white",
+            "options": [
+                { "group": "Light", "value": "bg-body text-body", "label": "Body" },
+                { "group": "Light", "value": "bg-white text-body", "label": "White" },
+                { "group": "Light", "value": "bg-light text-body", "label": "Light" },
+                { "group": "Dark", "value": "bg-primary text-white", "label": "Primary" },
+                { "group": "Dark", "value": "bg-secondary text-white", "label": "Secondary" },
+                { "group": "Dark", "value": "bg-dark text-white", "label": "Dark" },
+                { "group": "Alert", "value": "bg-success text-white", "label": "Success" },
+                { "group": "Alert", "value": "bg-warning text-white", "label": "Warning" },
+                { "group": "Alert", "value": "bg-danger text-white", "label": "Danger" },
+                { "group": "Alert", "value": "bg-info text-white", "label": "Info" }
+            ]
+        },
+        {
+            "type": "checkbox",
+            "id": "bg_gradient",
+            "label": "Enable gradient",
+            "default": false
+        },
+        {
+            "type": "header",
+            "content": "Background Images"
+        },
+        {
+            "type": "image_picker",
+            "id": "bg_image_desktop",
+            "label": "Background image (Desktop)"
+        },
+        {
+            "type": "image_picker",
+            "id": "bg_image_mobile",
+            "label": "Background image (Mobile)"
+        },
+        {
+            "type": "select",
+            "id": "container",
+            "label": "Container",
+            "default": "container",
+            "options": [
+                { "value": "", "label": "Full width" }, 
+                { "value": "container-fluid", "label": "Fluid" },
+                { "value": "container", "label": "Container" }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "border_top_bottom",
+            "label": "Border top/bottom",
+            "default": "",
+            "options": [
+                { "value": "", "label": "None" }, 
+                { "value": "border-top", "label": "Border top" },
+                { "value": "border-bottom", "label": "Border bottom" },
+                { "value": "border-top border-bottom", "label": "Border top and bottom" }
+            ]
+        },
+        {
+            "type": "header",
+            "content": "Video Player"
+        },
+        {
+            "type": "image_picker",
+            "id": "play_button_image",
+            "label": "Play Button Image",
+            "info": "Recommended size: 120px x 120px"
+        },
+        {
+            "type": "range",
+            "id": "play_button_size",
+            "min": 40,
+            "max": 120,
+            "step": 20,
+            "default": 80,
+            "label": "Play Button Size",
+            "unit": "px"
+        },
+        {
+            "type": "header",
+            "content": "Header"
+        },
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "Columns with Video"
+        },
+        {
+            "type": "color",
+            "id": "title_color",
+            "label": "Title color",
+            "default": "#ffffff"
+        },
+        {
+            "type": "range",
+            "id": "title_font_size_mobile",
+            "label": "Title font-size | mobile",
+            "min": 1,
+            "max": 12,
+            "default": 6
+        },
+        {
+            "type": "range",
+            "id": "title_font_size_desktop",
+            "label": "Title font-size | desktop",
+            "min": 1,
+            "max": 12,
+            "default": 8
+        },
+        {
+            "type": "text",
+            "id": "subtitle",
+            "label": "Subtitle",
+            "default": "Subtitle goes here"
+        },
+        {
+            "type": "color",
+            "id": "subtitle_color",
+            "label": "Subtitle color",
+            "default": "#ffffff"
+        },
+        {
+            "type": "range",
+            "id": "description_font_size_mobile",
+            "label": "Description font-size | mobile",
+            "min": 1,
+            "max": 12,
+            "default": 2
+        },
+        {
+            "type": "range",
+            "id": "description_font_size_desktop",
+            "label": "Description font-size | desktop",
+            "min": 1,
+            "max": 12,
+            "default": 3
+        },
+       {
+            "type": "header",
+            "content": "Border Settings"
+        },
+        {
+            "type": "checkbox",
+            "id": "enable_border",
+            "label": "Enable border",
+            "default": true
+        },
+        {
+            "type": "select",
+            "id": "border_style",
+            "label": "Border style",
+            "default": "solid",
+            "options": [
+                { "value": "solid", "label": "Solid" },
+                { "value": "dashed", "label": "Dashed" },
+                { "value": "dotted", "label": "Dotted" }
+            ]
+        },
+        {
+            "type": "select",
+            "id": "border_width",
+            "label": "Border width",
+            "default": "border-1",
+            "options": [
+                { "value": "border-1", "label": "1px" },
+                { "value": "border-2", "label": "2px" },
+                { "value": "border-3", "label": "3px" },
+                { "value": "border-4", "label": "4px" },
+                { "value": "border-5", "label": "5px" }
+            ]
+        },
+        {
+            "type": "color",
+            "id": "border_color",
+            "label": "Border color",
+            "default": "#ffffff"
+        },
+        {
+            "type": "header",
+            "content": "Items per row"
+        },
+        {
+            "type": "range",
+            "id": "row_xs",
+            "label": "Items per row - mobile",
+            "min": 1,
+            "max": 3,
+            "step": 1,
+            "default": 1
+        },
+        {
+            "type": "range",
+            "id": "row_sm",
+            "label": "Items per row - tablet",
+            "min": 1,
+            "max": 4,
+            "step": 1,
+            "default": 2
+        },
+        {
+            "type": "range",
+            "id": "row_lg",
+            "label": "Items per row - desktop",
+            "min": 1,
+            "max": 6,
+            "step": 1,
+            "default": 2
+        },
+        {
+            "type": "checkbox",
+            "id": "access_guests",
+            "label": "Guests",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "access_members",
+            "label": "Members",
+            "default": true
+        },
+       {
+            "type": "checkbox",
+            "id": "visibility_xs",
+            "label": "Show on mobile",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "visibility_md",
+            "label": "Show on tablet",
+            "default": true
+        },
+        {
+            "type": "checkbox",
+            "id": "visibility_lg",
+            "label": "Show on desktop",
+            "default": true
+        },
+        {
+            "type": "header",
+            "content": "Spacing",
+            "info": "Based on Bootstrap spacing utility classes [Learn more](https://getbootstrap.com/docs/5.0/utilities/spacing/)"
+        },
+        {
+            "type": "range",
+            "id": "pt",
+            "label": "Padding top",
+            "min": 0,
+            "max": 16,
+            "step": 1,
+            "default": 10
+        },
+        {
+            "type": "range",
+            "id": "pb",
+            "label": "Padding bottom",
+            "min": 0,
+            "max": 16,
+            "step": 1,
+            "default": 10
+        },
+        {
+            "type": "range",
+            "id": "mt",
+            "label": "Margin top",
+            "min": 0,
+            "max": 16,
+            "step": 1,
+            "default": 0
+        },
+        {
+            "type": "range",
+            "id": "mb",
+            "label": "Margin bottom",
+            "min": 0,
+            "max": 16,
+            "step": 1,
+            "default": 0
+        }
+      
+    ],
+"blocks": [
+    {
+        "type": "text",
+        "name": "Item",
+        "settings": [
+            {
+                "type": "header",
+                "content": "Media"
+            },
+            {
+                "type": "image_picker",
+                "id": "img",
+                "label": "Image"
+            },
+            {
+                "type": "video",
+                "id": "video",
+                "label": "Video",
+                "info": "MP4 format. Max 20MB"
+            },
+            {
+                "type": "select",
+                "id": "video_ratio",
+                "label": "Video ratio",
+                "default": "",
+                "options": [
+                    { "value": "", "label": "16:9 (Landscape)" },
+                    { "value": "square", "label": "1:1 (Square)" },
+                    { "value": "portrait", "label": "3:4 (Portrait)" }
+                ]
+            },
+            {
+                "type": "checkbox",
+                "id": "autoplay",
+                "label": "Autoplay",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "loop",
+                "label": "Loop",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "muted",
+                "label": "Muted",
+                "default": true
+            },
+            {
+                "type": "checkbox",
+                "id": "controls",
+                "label": "Controls",
+                "default": true
+            }
+        ]
+    }
+],
+    "presets": [
+        {
+            "name": "Columns with Video",
+            "category": "Video",
+            "blocks": [
+                {
+                    "type": "text",
+                    "settings": {
+                        "autoplay": true,
+                        "loop": true,
+                        "muted": true,
+                        "controls": true
+                    }
+                },
+                {
+                    "type": "text",
+                    "settings": {
+                        "autoplay": true,
+                        "loop": true,
+                        "muted": true,
+                        "controls": true
+                    }
+                }
+            ]
+        }
+    ]
+}
+{% endschema %}
+
