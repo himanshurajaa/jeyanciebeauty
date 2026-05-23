@@ -19,7 +19,7 @@
                     <a href="{{ product.url }}" class="">
                         <img 
                             class="product-item-img img-fluid me-3 rounded {{ settings.offcanvas_img_thumbnail }}"
-                            src="{{ product.featured_image | image_url: width: img_width, height: img_height, crop: 'center' }}"
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{{ product.featured_image | image_url: width: img_width, height: img_height, crop: 'center' }}"
                             alt="{{ product.featured_image.alt }}"
                             width="{{ img_width }}"
                             height="{{ img_height }}"

@@ -32,7 +32,7 @@ Violators will be prosecuted to the fullest extent of the law.
                 {% assign logo_height_x2 = section.settings.about_logo_height | times: 2 %}
                 <img
                   class="img-fluid"
-                  src="{{ section.settings.about_logo | image_url: height: logo_height_x2 }}"
+                  src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{{ section.settings.about_logo | image_url: height: logo_height_x2 }}"
                   alt="{{ shop.name }}"
                   width="{{ section.settings.about_logo_height | times: section.settings.about_logo.aspect_ratio | round }}"
                   height="{{ section.settings.about_logo_height }}"

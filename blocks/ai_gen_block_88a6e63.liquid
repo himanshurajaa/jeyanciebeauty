@@ -165,7 +165,7 @@
     <div class="ai-two-column-image-wrapper-{{ ai_gen_id }}">
       {% if block.settings.image %}
         <img
-          src="{{ block.settings.image | image_url: width: 800 }}"
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="{{ block.settings.image | image_url: width: 800 }}"
           alt="{{ block.settings.image.alt | escape }}"
           loading="lazy"
           width="{{ block.settings.image.width }}"

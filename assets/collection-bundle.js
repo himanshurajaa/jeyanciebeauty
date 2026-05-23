@@ -241,7 +241,7 @@ function initBundleContents () {
                     <div class="col-4 px-3">
                         <img 
                             class="product-item-img img-fluid rounded ${list.dataset.imgThumbnail}" 
-                            src="${Shopify.resizeImage(elem.variant_image || 'no-image.gif', `${list.dataset.imgWidth}x${list.dataset.imgHeight}`, 'center')}"
+                            src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="${Shopify.resizeImage(elem.variant_image || 'no-image.gif', `${list.dataset.imgWidth}x${list.dataset.imgHeight}`, 'center')}"
                             alt="" 
                             width="${list.dataset.imgWidth}"
                             height="${list.dataset.imgHeight}"

@@ -1,3 +1,4 @@
+{% capture lazyloadcss %}
 {% assign restricted_tag = 'restricted' %}
 {% assign is_customer_restricted = false %}
 {% if customer and customer.tags contains restricted_tag %}
@@ -10,12 +11,13 @@
     dir="{% if settings.rtl_languages contains request.locale.iso_code %}rtl{% else %}ltr{% endif %}" 
     lang="{{ request.locale.iso_code }}">
 <head>
+    {% render 'head-content' %}
     {% if collection.handle == 'shop' 
-  or collection.handle == 'new-products' 
-  or collection.handle == 'top-rated' 
-  or collection.handle == 'frontpage' %}
-  <meta name="robots" content="noindex, follow">
-{% endif %}
+    or collection.handle == 'new-products' 
+    or collection.handle == 'top-rated' 
+    or collection.handle == 'frontpage' %}
+    <meta name="robots" content="noindex, follow">
+    {% endif %}
     <meta name="google-site-verification" content="t20Kzl3o2l0zWZVyyltq2l7mzVRGrMBghGf7JJV-etU" />
     <meta name="facebook-domain-verification" content="i68nywdvsfsy8oz7zq1y2gze756ugw" />
     <meta charset="utf-8">
@@ -45,11 +47,35 @@
 
     {% render 'meta-tags' %}
     {% render 'breadcrumb-json-ld' %}
-    {{ content_for_header }}
+    {%- if request.design_mode or template contains 'cart' or template contains 'checkout' -%}
+        {{ content_for_header }}
+    {%- else -%}
+        {% capture content_for_header2 %}{{ content_for_header }}{% endcapture %}
+        {{ content_for_header2 | replace: ' async="async" ', ' type="load" ' | replace: ' defer="defer" ', ' type="load" ' | replace: " src=", " d-src="| replace: "DOMContentLoaded", "xDOMContentLoaded" | replace: "window.addEventListener('load', asyncLoad, false);", "window.addEventListener('xDOMContentLoaded', asyncLoad, false);" | replace: "addEventListener('load', prefetchAssets);", "addEventListener('xDOMContentLoaded', prefetchAssets);" | replace: "type='text/javascript' async=''", "type='load' " | replace: 'type="module" d-', 'dxt="module" type="load" d-' | replace: 'async dxt="module" type="load"', 'dxt="module"' | replace: '<script type="module">', '<script dxt="module" type="load">'| replace: "type='text/javascript' defer='defer' d-src", "type='load' d-src" | replace: '<script>' , '<script type="load">' | replace: 'type="load" d-src="https://shop.app/checkouts/internal/preloads.js', 'type="lload" d-src="https://shop.app/checkouts/internal/preloads.js' | replace: '<script type="load">var Shopify', '<script>var Shopify' | replace: '<script type="load">!function(o)', '<script>!function(o)' }}
+        <script>var trekkie=[];trekkie.integrations=!0;window.BOOMR={},window.BOOMR.version=true;</script>
+    {%- endif -%}
 
     {{ settings.social_tiktok_link }}
     {{ settings.social_instagram_link }}
     {{ settings.social_facebook_link }}
+
+    {% if template contains "index" %}
+        {% render "index-css" %}
+    {% elsif template contains "collection" %}
+        {% if template contains "list-collection" %}
+            {% render 'list-collection-css' %}
+        {% else %}
+            {% render "collection-css" %}
+        {% endif %}
+    {% elsif template contains "product" %}
+        {% if template.suffix == "fm-product" %}
+            {% render 'fm-product-css' %}
+        {% elsif template.suffix == "coming-soon-collagen" %}
+            {% render 'coming-soon-collagen-css' %}
+        {% else %}
+            {% render 'product-css' %}
+        {% endif %}
+    {% endif %}
 
     {% if settings.rtl_languages contains request.locale.iso_code %}
         <link href="{{ 'vendor-bootstrap-rtl.min.css' | asset_url }}" rel="stylesheet">
@@ -74,6 +100,39 @@
 
     <link href="{{ 'vendor-splide.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
     <link href="{{ 'vendor-animate.min.css' | asset_url }}" rel="stylesheet" media="print" onload="this.media='all'">
+    <style>
+        @font-face {
+            font-family: Raleway;
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+            src: url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.2c76ddd103ff0f30b1230f13e160330ff8b2c68a.woff2) format("woff2"), url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.c057757dddc39994ad5d9c9f58e7c2c2a72359a9.woff) format("woff")
+        }
+
+        @font-face {
+            font-family: Raleway;
+            font-weight: 400;
+            font-style: normal;
+            font-display: swap;
+            src: url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.2c76ddd103ff0f30b1230f13e160330ff8b2c68a.woff2) format("woff2"), url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n4.c057757dddc39994ad5d9c9f58e7c2c2a72359a9.woff) format("woff")
+        }
+
+        @font-face {
+            font-family: Raleway;
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+            src: url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n7.740cf9e1e4566800071db82eeca3cca45f43ba63.woff2) format("woff2"), url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_n7.84943791ecde186400af8db54cf3b5b5e5049a8f.woff) format("woff")
+        }
+
+        @font-face {
+            font-family: Raleway;
+            font-weight: 400;
+            font-style: italic;
+            font-display: swap;
+            src: url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_i4.aaa73a72f55a5e60da3e9a082717e1ed8f22f0a2.woff2) format("woff2"), url(//jeyanciebeauty.com/cdn/fonts/raleway/raleway_i4.650670cc243082f8988ecc5576b6d613cfd5a8ee.woff) format("woff")
+        }        
+    </style>
     <link href="{{ 'variables.css' | asset_url }}" rel="stylesheet">
     <link href="{{ 'base.css' | asset_url }}" rel="stylesheet">
     <link href="{{ 'general.css' | asset_url }}" rel="stylesheet">
@@ -88,10 +147,11 @@
     {% endif %}
 
     <link href="{{ 'custom.css' | asset_url }}" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
-    <script src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link d-rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css" media="print" onload="this.media='all'">
+    <script type="load" d-src="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.umd.js"></script>
+    {% render 'swiper-css' %}
+    {% comment %} <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"> {% endcomment %}
+    <script type="load" d-src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script>
         Shopify.money_format = '{{ shop.money_format }}'
         window.theme = {
@@ -141,15 +201,12 @@
         <script src="{{ 'wishlist.js' | asset_url }}" defer></script>
     {% endif %}
   
-  <script src="https://js.afterpay.com/afterpay-1.x.js" async></script>
+  <script type="load" d-src="https://js.afterpay.com/afterpay-1.x.js"></script>
 
 
   {% if template contains 'blog' and current_tags %}
-<meta name="robots" content="noindex, follow">
-{% endif %}
-
-
-
+    <meta name="robots" content="noindex, follow">
+  {% endif %}
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -176,11 +233,7 @@
  }
 }
 </script>
-
-
-
-
-
+{% render 'custom-css' %}
 </head>
 
 <body class="{{ request.page_type | prepend: 'page-type-' }}" data-theme-version="production-3.4.2" data-shopify-editor="5712354869330:344">
@@ -212,15 +265,24 @@
     {% endif %}
 
 
-   <script type="text/javascript">
+   <script type="load">
     (function(c,l,a,r,i,t,y){
       c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
       t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
       y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "rqpk7ctob0");
   </script>
-
-  
+  {% render 'foot-content' %}
 </body>
 </html>
 {% endunless %}
+{% endcapture %}
+{% if template contains 'index' or template contains 'collection' or template contains "product" %}
+    {% if settings.enable_critical == true %}
+        {{ lazyloadcss | replace: '<link href', '<link d-href' }}
+    {% else %}
+        {{ lazyloadcss }}
+    {% endif %}
+{% else %}
+    {{ lazyloadcss }}
+{% endif %}

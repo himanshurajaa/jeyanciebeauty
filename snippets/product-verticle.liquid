@@ -310,7 +310,7 @@ overflow: hidden;
                     <div class="easyzoom easyzoom--overlay">
                     <a href="{{ media | image_url }}" class="">
                     {% comment %} <a href="{{ media | image_url }}" class="slider__image relative" data-fancybox="product-gallery" data-caption="{{ media.alt | escape }}"> {% endcomment %}
-                      <img width="100%" src="{{ media | image_url }}" alt="{{ product.title }}" />
+                      <img {% if forloop.first %} loading="eager" fetchpriority="high" {% else %} loading="lazy" {% endif %} width="100%" {% unless forloop.first %}src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-{% endunless %}src="{{ media | image_url }}" alt="{{ product.title }}" />
                       {% comment %} <img class="icon_zoom onlyDesktop" src="https://cdn.shopify.com/s/files/1/0670/5351/9018/files/maximize_11862330_3.svg?v=1761113304"> {% endcomment %}
                     </a>
                   </div>
@@ -338,7 +338,7 @@ overflow: hidden;
   </div>
 </section>
 
-<script>
+<script type="load">
 // Инициализация превью слайдера
 const sliderThumbs = new Swiper(".slider__thumbs .swiper-container", {
   // ищем слайдер превью по селектору

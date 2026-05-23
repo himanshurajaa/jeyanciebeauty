@@ -112,7 +112,7 @@ const initWishlist = () => {
                             <a class="" href="${product.url}" tabindex="-1">
                                 <img 
                                     class="product-item-img img-fluid rounded ${productList.dataset.imgThumbnail}" 
-                                    src="${Shopify.resizeImage(product.featured_image || 'no-image.gif', `${productList.dataset.imgWidth}x${productList.dataset.imgHeight}`, 'center')}"
+                                    src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=" data-li="st" d-src="${Shopify.resizeImage(product.featured_image || 'no-image.gif', `${productList.dataset.imgWidth}x${productList.dataset.imgHeight}`, 'center')}"
                                     alt="" 
                                     width="${productList.dataset.imgWidth}"
                                     height="${productList.dataset.imgHeight}"

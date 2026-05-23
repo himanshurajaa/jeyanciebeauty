@@ -785,12 +785,12 @@ ul.countdown-timer li {
   .product-progress-block .progress-circle-text {
     flex: 1;
     margin: 0;
-    font-size: {{ block.settings.description_font_size_mobile }}px;
+    /* font-size: {{ block.settings.description_font_size_mobile }}px; */
   }
   
   @media (min-width: 768px) {
     .product-progress-block .progress-circle-text {
-      font-size: {{ block.settings.description_font_size_desktop }}px;
+      /* font-size: {{ block.settings.description_font_size_desktop }}px; */
     }
   }
 

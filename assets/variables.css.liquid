@@ -113,7 +113,7 @@
 {% endcomment %}
 body .btn {
     letter-spacing: {{ settings.buttons_letter_spacing }}rem;
-    text-transform: {{ settings.buttons_text_transform }};
+    {% if settings.buttons_text_transform != '' %}text-transform: {{ settings.buttons_text_transform }};{% endif %}
     font-weight: {{ settings.buttons_font_weight }};
 }
 

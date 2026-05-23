@@ -8,6 +8,17 @@
     "theme_support_url": "https://ecomgraduates.com/pages/contact-us"
   },
   {
+    "name": "Speed Optimization",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_critical",
+        "label": "Critical CSS",
+        "default": true
+      }
+    ]
+  },
+  {
     "name": "Dear Ecomify Fans!",
     "settings": [
       {
